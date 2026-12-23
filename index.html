@@ -508,6 +508,7 @@ body{background:radial-gradient(ellipse at 12% 0%,#dbeafe 0%,#f8fbff 52%,#eaf3ff
 <button class="tab" data-tab="smartquiz">آزمون هوشمند 🧠</button>
 <button class="tab" data-tab="molecule3d">مولکول سه‌بعدی 🧬</button>
 <button class="tab" data-tab="progress">پرونده پیشرفت 📊</button>
+<button class="tab" data-tab="leaderboard">رتبه‌بندی آنلاین 🏆</button>
 
 </nav>
 
@@ -565,6 +566,21 @@ body{background:radial-gradient(ellipse at 12% 0%,#dbeafe 0%,#f8fbff 52%,#eaf3ff
   <p class="hint" id="progressAccuracy">هنوز آزمون هوشمندی کامل نکرده‌ای.</p>
   <h3 style="margin-top:20px">آخرین فعالیت</h3><p class="note" id="progressLast">هنوز آزمون هوشمندی ثبت نشده است.</p>
   <button class="advanced-btn" id="progressRefresh" type="button">به‌روزرسانی آمار ↻</button>
+ </div>
+</section>
+
+<section class="view" id="leaderboard">
+ <div class="panel">
+  <h2>🏆 رتبه‌بندی آنلاین مولکولا</h2>
+  <p class="hint">۱۰ نفر برتر بر اساس امتیاز ثبت‌شده در حساب ناشناس این دستگاه. برای نمایش رتبه‌ها اتصال اینترنت لازم است.</p>
+  <p class="note" id="leaderboardStatus" aria-live="polite">در حال اتصال به رتبه‌بندی آنلاین…</p>
+  <div class="tablewrap" style="margin-top:14px">
+   <table style="min-width:0">
+    <thead><tr><th>رتبه</th><th>نام بازیکن</th><th>امتیاز</th></tr></thead>
+    <tbody id="leaderboardRows"><tr><td colspan="3">در حال دریافت اطلاعات…</td></tr></tbody>
+   </table>
+  </div>
+  <button class="advanced-btn" id="leaderboardRefresh" type="button">به‌روزرسانی رتبه‌ها ↻</button>
  </div>
 </section>
 
@@ -812,6 +828,7 @@ const THEMES=[
 ];
 function saveProgress(){
 try{localStorage.setItem('molLab',JSON.stringify({playerName,score,builds,quizUnlocked,level,ownedThemes,activeTheme,built:[...builtSet],earnedBadges,quizCorrect,dailyDone,certShown,racePoints,missionDay,missionProgress,missionClaimed}));}catch(e){}
+try{window.dispatchEvent(new CustomEvent('molecula:progress',{detail:{playerName,score}}));}catch(e){}
 }
 function loadProgress(){
 try{
@@ -1509,6 +1526,95 @@ if ("serviceWorker" in navigator) {
  document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.tab==='progress')refreshProgress();}));
  render3d();refreshProgress();
 })();
+</script>
+
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getDatabase, ref, set, onValue, query, orderByChild, limitToLast, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyAU5CrszsCQZ_dI7YsaBTj1avu5xBmLZH4",
+ authDomain: "worldwarf2.firebaseapp.com",
+ databaseURL: "https://worldwarf2-default-rtdb.asia-southeast1.firebasedatabase.app",
+ projectId: "worldwarf2",
+ storageBucket: "worldwarf2.firebasestorage.app",
+ messagingSenderId: "809792350546",
+ appId: "1:809792350546:web:3a1ff757369d8918f7b28b",
+ measurementId: "G-1F22X08H9H"
+};
+const statusEl=document.getElementById("leaderboardStatus");
+const rowsEl=document.getElementById("leaderboardRows");
+const refreshBtn=document.getElementById("leaderboardRefresh");
+const say=(message,isBad=false)=>{
+ if(statusEl){statusEl.textContent=message;statusEl.style.borderColor=isBad?"#e74c3c":"";statusEl.style.color=isBad?"#e74c3c":"";}
+};
+let database=null,currentUser=null,stopListening=null,lastPayload=null;
+function localProgress(){
+ try{
+  const p=JSON.parse(localStorage.getItem("molLab")||"null");
+  if(p&&p.playerName)return {playerName:String(p.playerName).slice(0,20),score:Math.max(0,Number(p.score)||0)};
+ }catch(e){}
+ return null;
+}
+function renderRows(data){
+ if(!rowsEl)return;
+ const list=Object.entries(data||{}).map(([uid,v])=>({uid,name:String(v?.name||"دانش‌آموز").slice(0,20),score:Number(v?.score)||0}))
+  .sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name)).slice(0,10);
+ rowsEl.replaceChildren();
+ if(!list.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=3;td.textContent="هنوز امتیازی ثبت نشده است.";tr.append(td);rowsEl.append(tr);return;}
+ list.forEach((item,index)=>{
+  const tr=document.createElement("tr");
+  const rank=document.createElement("td");rank.textContent=["🥇","🥈","🥉"][index]||String(index+1);
+  const name=document.createElement("td");name.textContent=item.name+(item.uid===currentUser?.uid?" (شما)":"");
+  const score=document.createElement("td");score.textContent=item.score.toLocaleString("fa-IR");
+  tr.append(rank,name,score);rowsEl.append(tr);
+ });
+}
+async function publishProgress(payload){
+ if(!database||!currentUser||!payload)return;
+ const name=String(payload.playerName||"بازیکن").trim().slice(0,20)||"بازیکن";
+ const score=Math.max(0,Math.min(1000000,Math.floor(Number(payload.score)||0)));
+ try{
+  await set(ref(database,"leaderboard/"+currentUser.uid),{name,score,updatedAt:serverTimestamp()});
+  say("آنلاین شدی! امتیازت با موفقیت همگام‌سازی شد. ✅");
+ }catch(error){
+  console.error("Firebase leaderboard write failed",error);
+  say("اتصال برقرار شد، اما اجازهٔ ثبت امتیاز داده نشد. قوانین Realtime Database را تنظیم کن.",true);
+ }
+}
+async function startFirebase(){
+ try{
+  const app=initializeApp(firebaseConfig);
+  const auth=getAuth(app);
+  database=getDatabase(app);
+  const credential=await signInAnonymously(auth);
+  currentUser=credential.user;
+  const rankingQuery=query(ref(database,"leaderboard"),orderByChild("score"),limitToLast(50));
+  stopListening=onValue(rankingQuery,snapshot=>{
+   const data=snapshot.val()||{};
+   renderRows(data);
+   say("اتصال آنلاین برقرار است؛ رتبه‌ها به‌روز هستند. 🟢");
+  },error=>{
+   console.error("Firebase leaderboard read failed",error);
+   say("ورود انجام شد، اما خواندن رتبه‌ها مجاز نیست. قوانین دیتابیس را بررسی کن.",true);
+  });
+  const saved=localProgress();
+  if(saved)await publishProgress(saved);
+  window.addEventListener("molecula:progress",event=>{
+   lastPayload=event.detail||localProgress();
+   publishProgress(lastPayload);
+  });
+  refreshBtn?.addEventListener("click",()=>publishProgress(localProgress()));
+ }catch(error){
+  console.error("Firebase initialization failed",error);
+  const code=error?.code||"";
+  if(code.includes("operation-not-allowed"))say("ورود ناشناس فعال نیست؛ در Firebase Authentication گزینه Anonymous را روشن کن.",true);
+  else say("اتصال Firebase برقرار نشد؛ اینترنت، تنظیمات پروژه و مجوزها را بررسی کن.",true);
+ }
+}
+startFirebase();
 </script>
 
 </body>
