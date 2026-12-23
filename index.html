@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>آزمایشگاه مولکول‌ها | علوم نهم</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--cyan:#54e4df;--blue:#85b5ff;--gold:#ffd166;--bg:#071426;--panel:#0e1c31;--text:#f4f7ff;--muted:#a9bdd2;--ok:#2ecc71;--bad:#e74c3c;--accent2:#85b5ff}
+body.theme-forest{--cyan:#3dd68c;--blue:#6bcb77;--gold:#c6f91f;--bg:#0a1f14;--panel:#0d2b1c;--muted:#9ab8a8;--accent2:#5eead4}
+body.theme-fire{--cyan:#ff7b54;--blue:#ffb26b;--gold:#ffd56b;--bg:#1a0f0a;--panel:#2a1510;--muted:#c9a99a;--accent2:#ff9f7a}
+body.theme-space{--cyan:#c084fc;--blue:#a78bfa;--gold:#f0abfc;--bg:#0f0a1a;--panel:#1a1030;--muted:#b8a9d4;--accent2:#818cf8}
+body.theme-gold{--cyan:#fbbf24;--blue:#f59e0b;--gold:#fde68a;--bg:#1a1408;--panel:#2a1f0c;--muted:#c9b896;--accent2:#fcd34d}
+body.theme-ocean{--cyan:#22d3ee;--blue:#38bdf8;--gold:#67e8f9;--bg:#06141f;--panel:#0c2233;--muted:#8eb4c9;--accent2:#7dd3fc}
+
+body{background:var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden;position:relative}
+.bg-orbs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;animation:float 18s ease-in-out infinite}
+.orb1{width:420px;height:420px;background:#1b4b7a;top:-80px;right:-100px}
+.orb2{width:320px;height:320px;background:#0d3d4a;bottom:10%;left:-80px;animation-delay:-6s}
+.orb3{width:260px;height:260px;background:#2a1f5c;top:40%;right:15%;animation-delay:-12s}
+.orb4{width:180px;height:180px;background:#1a5c4a;bottom:-40px;right:30%;animation-delay:-3s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-40px) scale(1.08)}66%{transform:translate(-25px,20px) scale(.95)}}
+.particles{position:fixed;inset:0;pointer-events:none;z-index:0}
+.particle{position:absolute;width:3px;height:3px;background:var(--cyan);border-radius:50%;opacity:.4;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(100vh) scale(0);opacity:0}10%{opacity:.5}90%{opacity:.3}100%{transform:translateY(-20px) scale(1);opacity:0}}
+#intro{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 20%,#12304a 0%,#071426 70%);padding:20px;transition:opacity .6s,visibility .6s}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+.intro-card{width:100%;max-width:480px;background:linear-gradient(160deg,#152a45ee,#0c1a2eee);border:1px solid #54e4df44;border-radius:28px;padding:32px 28px;box-shadow:0 20px 60px #0008,0 0 40px #54e4df15;animation:cardIn .7s cubic-bezier(.2,1.1,.3,1);position:relative;overflow:hidden}
+@keyframes cardIn{from{opacity:0;transform:translateY(40px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+.intro-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--gold),var(--blue))}
+.intro-logo{width:64px;height:64px;border-radius:20px;margin:0 auto 16px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;font-size:32px;color:var(--bg);box-shadow:0 0 30px #54e4df55;animation:pulse-logo 3s ease-in-out infinite}
+@keyframes pulse-logo{0%,100%{box-shadow:0 0 18px #54e4df44}50%{box-shadow:0 0 36px #54e4df88}}
+.intro-title{text-align:center;font-size:24px;font-weight:900;margin-bottom:6px}
+.intro-sub{text-align:center;color:var(--muted);font-size:13px;margin-bottom:24px;line-height:1.8}
+.step{display:none}.step.active{display:block;animation:fadeUp .45s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.name-input{width:100%;background:#09182b;border:1px solid #ffffff30;border-radius:14px;padding:14px 16px;font:inherit;color:white;text-align:center;font-size:17px;font-weight:700;transition:border .2s,box-shadow .2s;margin-bottom:16px}
+.name-input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px #54e4df25}
+.name-input::placeholder{color:#6a7f9a;font-weight:500}
+.intro-btn{width:100%;border:0;border-radius:14px;padding:14px;font:inherit;font-weight:900;cursor:pointer;transition:transform .2s,box-shadow .2s;font-size:15px}
+.intro-btn.primary{background:linear-gradient(100deg,var(--cyan),var(--blue));color:var(--bg)}
+.intro-btn.primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px #54e4df44}
+.intro-btn.ghost{background:#ffffff10;color:var(--text);border:1px solid #ffffff25;margin-top:10px}
+.tutorial-step{text-align:center}
+.tut-icon{font-size:42px;margin-bottom:12px;display:block}
+.tut-title{font-size:18px;font-weight:800;margin-bottom:10px;color:var(--gold)}
+.tut-text{color:#c5d4e8;font-size:14px;line-height:2;margin-bottom:20px}
+.progress-dots{display:flex;justify-content:center;gap:8px;margin-bottom:20px}
+.dot{width:8px;height:8px;border-radius:50%;background:#ffffff30;transition:all .3s}
+.dot.on{background:var(--cyan);width:22px;border-radius:4px}
+.greeting{text-align:center;font-size:15px;color:var(--cyan);margin-bottom:12px;font-weight:700}
+#app{display:none;position:relative;z-index:1}
+#app.show{display:block;animation:fadeUp .5s ease}
+.wrap{max-width:1100px;margin:auto;padding:17px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;color:var(--bg);font-size:24px;box-shadow:0 0 24px #54e4df55;animation:pulse-logo 3s ease-in-out infinite}
+.brand b{font-size:18px}.brand small{display:block;color:var(--muted);font-size:12px}
+.user-score{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.user-name{background:#ffffff0c;border:1px solid #ffffff20;border-radius:30px;padding:6px 14px;font-size:13px;font-weight:700;color:var(--cyan)}
+.score-box{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#1a2f4a,#0f2438);border:1px solid #54e4df44;border-radius:40px;padding:8px 16px 8px 10px;box-shadow:0 0 20px #54e4df22}
+.score-icon{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#ff9f43);display:grid;place-items:center;font-size:18px;box-shadow:0 0 12px #ffd16655}
+.score-label{font-size:11px;color:var(--muted)}.score-value{font-size:20px;font-weight:900;color:var(--gold);line-height:1}
+.score-value.pop{animation:scorePop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes scorePop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+.hero,.panel{background:linear-gradient(145deg,#142d4bcc,#0e1c31ee);border:1px solid #ffffff18;border-radius:22px;padding:22px;backdrop-filter:blur(12px)}
+.hero{border-color:#54e4df44;margin-bottom:16px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,#54e4df11 50%,transparent 70%);animation:shimmer 6s linear infinite}
+@keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.eyebrow{color:var(--cyan);font-weight:800;font-size:13px;position:relative}
+.hero h1{font-size:clamp(24px,4.5vw,36px);margin:8px 0;position:relative}
+.hero p,.hint{color:#c1d2e6;line-height:2;font-size:13px;position:relative}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+.tab{border:1px solid #ffffff25;border-radius:14px;padding:10px 16px;color:#e6effb;background:#ffffff08;font-weight:700;cursor:pointer;font:inherit;transition:all .25s ease;position:relative;overflow:hidden}
+.tab:hover{border-color:#54e4df66;background:#54e4df12}
+.tab.active{color:var(--cyan);border-color:var(--cyan);background:#54e4df18;box-shadow:0 0 16px #54e4df33}
+.tab .badge{position:absolute;top:-6px;left:-6px;background:var(--gold);color:#071426;font-size:10px;font-weight:900;padding:2px 6px;border-radius:20px}
+.view{display:none}.view.active{display:block;animation:fadeUp .4s ease}
+.grid{display:grid;grid-template-columns:minmax(270px,.8fr) minmax(0,1.4fr);gap:14px}
+.panel h2{font-size:18px;margin:0 0 14px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
+.field input,.field select{width:100%;background:#09182b;border:1px solid #ffffff30;color:white;border-radius:12px;padding:12px;font:inherit;transition:border .2s,box-shadow .2s}
+.field input:focus,.field select:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px #54e4df22}
+.primary{width:100%;border:0;border-radius:14px;padding:14px;margin-top:12px;background:linear-gradient(100deg,var(--cyan),var(--blue));color:var(--bg);font-weight:900;font:inherit;cursor:pointer;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
+.primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px #54e4df44}
+.primary.ripple::after{content:'';position:absolute;inset:0;background:radial-gradient(circle,white 10%,transparent 10%);background-size:1000% 1000%;background-position:center;animation:ripple .5s ease-out;opacity:.3}
+@keyframes ripple{from{background-size:0% 0%}to{background-size:1000% 1000%}}
+.note{background:#54e4df10;border:1px solid #54e4df33;padding:12px;border-radius:12px;color:#cce7ed;line-height:1.9;font-size:13px;margin-top:12px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.formula{direction:ltr;text-align:center;color:var(--gold);font-size:28px;font-weight:900;margin:8px 0;text-shadow:0 0 20px #ffd16644;animation:formulaIn .5s ease}
+@keyframes formulaIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+.molecule{width:100%;display:block;min-height:220px;background:#0b1a2d;border:1px solid #ffffff15;border-radius:16px;transition:box-shadow .4s}
+.molecule.glow{box-shadow:0 0 30px #54e4df33}
+.atom{stroke:#ffffff55;stroke-width:2;filter:drop-shadow(0 4px 6px #0009)}
+.bond{stroke:#dcebf5;stroke-width:6;stroke-linecap:round}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.info div{background:#ffffff08;border-radius:12px;padding:10px;text-align:center;transition:transform .25s,background .25s}
+.info div:hover{background:#ffffff12;transform:translateY(-2px)}
+.info small{display:block;color:var(--muted);font-size:11px}.info b{color:var(--cyan);font-size:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.molcard{background:#ffffff08;border:1px solid #ffffff18;border-radius:14px;color:white;padding:13px;text-align:right;cursor:pointer;transition:all .25s ease}
+.molcard:hover{border-color:var(--cyan);transform:translateY(-3px);box-shadow:0 8px 20px #54e4df22}
+.molcard span{display:block;direction:ltr;text-align:right;color:var(--gold);margin:4px 0;font-weight:700}
+.molcard small{color:var(--muted);font-size:11px}
+.tablewrap{overflow:auto;border:1px solid #ffffff18;border-radius:14px;margin-bottom:18px}
+table{width:100%;min-width:440px;border-collapse:collapse;text-align:center}
+th,td{padding:11px;border-bottom:1px solid #ffffff12}
+th{color:var(--cyan);background:#54e4df12;font-weight:800}td{color:#dce7f5}.ltr{direction:ltr;color:var(--gold)}
+.quiz-panel{display:none;margin-top:16px;background:linear-gradient(145deg,#1a2a45,#122033);border:1px solid #ffd16655;border-radius:20px;padding:20px;position:relative;overflow:hidden;animation:quizIn .5s cubic-bezier(.2,1.1,.3,1)}
+.quiz-panel.show{display:block}
+@keyframes quizIn{from{opacity:0;transform:translateY(30px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.quiz-panel::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--cyan),var(--blue))}
+.quiz-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+.quiz-title{font-size:17px;font-weight:800;color:var(--gold)}
+.quiz-q{font-size:16px;line-height:1.8;margin-bottom:16px;color:#e8f0ff}
+.quiz-options{display:grid;gap:10px}
+.q-opt{background:#ffffff0a;border:1px solid #ffffff22;border-radius:14px;padding:13px 16px;cursor:pointer;font:inherit;color:white;text-align:right;transition:all .2s;font-weight:600}
+.q-opt:hover{border-color:var(--cyan);background:#54e4df15}
+.q-opt.correct{border-color:var(--ok);background:#2ecc7122;color:var(--ok)}
+.q-opt.wrong{border-color:var(--bad);background:#e74c3c22;color:var(--bad)}
+.q-opt:disabled{cursor:default;opacity:.9}
+.feedback{margin-top:14px;padding:12px 16px;border-radius:12px;font-weight:700;text-align:center;display:none;animation:fadeUp .35s ease}
+.feedback.ok{display:block;background:#2ecc7122;color:var(--ok);border:1px solid #2ecc7155}
+.feedback.bad{display:block;background:#e74c3c22;color:var(--bad);border:1px solid #e74c3c55}
+.next-q{margin-top:14px;width:100%;border:0;border-radius:12px;padding:12px;background:linear-gradient(100deg,var(--gold),#ff9f43);color:#071426;font-weight:900;font:inherit;cursor:pointer;display:none}
+.next-q.show{display:block}
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(80px);background:linear-gradient(135deg,#1a3a2a,#0f2a1f);border:1px solid var(--ok);color:var(--ok);padding:12px 24px;border-radius:40px;font-weight:800;box-shadow:0 10px 30px #0008;z-index:100;opacity:0;transition:all .4s cubic-bezier(.2,1.2,.3,1);pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.bad{background:linear-gradient(135deg,#3a1a1a,#2a0f0f);border-color:var(--bad);color:var(--bad)}
+.confetti-piece{position:fixed;width:8px;height:8px;top:-10px;z-index:99;border-radius:2px;animation:confettiFall 2.2s ease-in forwards;pointer-events:none}
+@keyframes confettiFall{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+.build-progress{height:4px;background:#ffffff15;border-radius:4px;margin-top:10px;overflow:hidden}
+.build-progress span{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--cyan),var(--gold));border-radius:4px;transition:width .5s ease}
+.credits{text-align:center;margin-top:24px;padding:20px;border:1px solid #ffd16644;border-radius:20px;background:linear-gradient(120deg,#302a25aa,#14243baa);backdrop-filter:blur(8px)}
+.credits strong{color:var(--gold);font-size:20px}
+.names{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.names span{border:1px solid #ffd16655;background:#ffd16612;border-radius:30px;padding:8px 16px;font-weight:800}
+footer{text-align:center;color:#8ea6c2;font-size:12px;margin:22px 0 10px}
+
+/* Enhanced beauty & micro-interactions */
+.panel{box-shadow:0 10px 40px #0005, inset 0 1px 0 #ffffff12}
+.hero{box-shadow:0 12px 48px #0006, 0 0 40px #54e4df15}
+.field input,.field select{background:linear-gradient(180deg,#0c1e33,#09182b)}
+.field input:focus,.field select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #54e4df33,0 0 20px #54e4df22}
+.primary{box-shadow:0 6px 20px #54e4df33}
+.primary:hover{box-shadow:0 10px 28px #54e4df55}
+.molcard{backdrop-filter:blur(6px)}
+.info div{border:1px solid #ffffff08}
+.formula.success-flash{animation:successFlash .7s ease}
+@keyframes successFlash{0%{transform:scale(1);text-shadow:0 0 20px #ffd16644}40%{transform:scale(1.12);text-shadow:0 0 40px #ffd166aa,0 0 60px #54e4df66}100%{transform:scale(1);text-shadow:0 0 20px #ffd16644}}
+.panel.success-glow{animation:panelGlow .8s ease}
+@keyframes panelGlow{0%{box-shadow:0 10px 40px #0005}40%{box-shadow:0 10px 40px #0005,0 0 50px #54e4df44,0 0 80px #ffd16622}100%{box-shadow:0 10px 40px #0005}}
+.build-burst{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:22px}
+.burst-dot{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--gold);animation:burstOut .7s ease-out forwards}
+@keyframes burstOut{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--tx),var(--ty)) scale(0);opacity:0}}
+.score-box{transition:transform .25s,box-shadow .25s}
+.score-box.bump{transform:scale(1.08);box-shadow:0 0 28px #ffd16655}
+.hint.fun{color:#9ec9e8}
+.live-hint{margin-top:10px;padding:10px 12px;border-radius:12px;background:#54e4df12;border:1px dashed #54e4df44;color:#b8e0e8;font-size:12px;line-height:1.8;display:none}
+.live-hint.show{display:block;animation:fadeUp .35s ease}
+
+/* Shop & Level */
+.level-box{display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#1a2f4a,#0f2438);border:1px solid var(--cyan);border-radius:40px;padding:6px 14px 6px 8px}
+.level-icon{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;font-size:14px;font-weight:900;color:var(--bg)}
+.level-label{font-size:10px;color:var(--muted)}.level-value{font-size:16px;font-weight:900;color:var(--cyan);line-height:1}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:14px}
+.theme-card{background:#ffffff08;border:1px solid #ffffff18;border-radius:16px;padding:14px;text-align:center;cursor:pointer;transition:all .25s;position:relative}
+.theme-card:hover{border-color:var(--cyan);transform:translateY(-3px);box-shadow:0 8px 20px #0004}
+.theme-card.owned{border-color:#2ecc7155}
+.theme-card.active-theme{border-color:var(--gold);box-shadow:0 0 20px #ffd16633}
+.theme-preview{height:48px;border-radius:10px;margin-bottom:10px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.theme-card b{display:block;font-size:14px;margin-bottom:4px}
+.theme-card .price{font-size:12px;color:var(--gold);font-weight:700}
+.theme-card .owned-tag{font-size:11px;color:#2ecc71;font-weight:700}
+.theme-card .use-btn,.theme-card .buy-btn{margin-top:8px;width:100%;border:0;border-radius:10px;padding:8px;font:inherit;font-weight:800;font-size:12px;cursor:pointer}
+.theme-card .buy-btn{background:linear-gradient(100deg,var(--cyan),var(--blue));color:var(--bg)}
+.theme-card .use-btn{background:#2ecc7133;color:#2ecc71;border:1px solid #2ecc7155}
+.theme-card.locked .buy-btn{opacity:.5;cursor:not-allowed}
+.xp-bar{height:6px;background:#ffffff15;border-radius:6px;margin-top:8px;overflow:hidden}
+.xp-bar span{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--gold));border-radius:6px;transition:width .5s ease}
+.shop-note{margin-top:16px}
+
+/* Badges, Challenge, Certificate, LevelUp, Race */
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.badge-item{background:#ffffff0c;border:1px solid #ffffff22;border-radius:12px;padding:8px 12px;font-size:12px;display:flex;align-items:center;gap:6px;opacity:.45;transition:.3s}
+.badge-item.earned{opacity:1;border-color:var(--gold);box-shadow:0 0 12px #ffd16633}
+.challenge-box{background:linear-gradient(135deg,#1a2a45,#122033);border:1px solid var(--gold);border-radius:16px;padding:14px 16px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.challenge-box b{color:var(--gold)}
+.challenge-box.done{border-color:#2ecc71;opacity:.85}
+.challenge-btn{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:800;font-size:12px;cursor:pointer;background:linear-gradient(100deg,var(--gold),#ff9f43);color:#071426}
+#levelUpOverlay,#certOverlay,#raceOverlay{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;background:#000a;backdrop-filter:blur(6px)}
+#levelUpOverlay.show,#certOverlay.show,#raceOverlay.show{display:flex;animation:fadeUp .35s ease}
+.levelup-card,.cert-card,.race-card{background:linear-gradient(160deg,#1a2f4a,#0e1c31);border:1px solid var(--cyan);border-radius:24px;padding:28px;text-align:center;max-width:420px;width:90%;box-shadow:0 20px 60px #0009}
+.levelup-card h2{font-size:28px;color:var(--gold);margin:10px 0}
+.cert-card{border-color:var(--gold);background:linear-gradient(160deg,#2a2418,#14243b)}
+.cert-title{font-size:22px;color:var(--gold);font-weight:900;margin-bottom:8px}
+.cert-name{font-size:26px;font-weight:900;color:var(--cyan);margin:12px 0}
+.cert-desc{color:var(--muted);font-size:13px;line-height:1.9}
+.race-timer{font-size:42px;font-weight:900;color:var(--gold);margin:10px 0}
+.race-score{font-size:18px;color:var(--cyan);font-weight:800}
+.close-overlay{margin-top:16px;border:0;border-radius:12px;padding:12px 20px;font:inherit;font-weight:800;cursor:pointer;background:linear-gradient(100deg,var(--cyan),var(--blue));color:var(--bg);width:100%}
+
+@media(max-width:720px){.wrap{padding:12px}.grid{grid-template-columns:1fr}.hero,.panel{padding:16px}.score-box{padding:6px 12px 6px 8px}.score-value{font-size:17px}.intro-card{padding:24px 18px}}
+
+
+/* Bright blue reward edition */
+:root{--cyan:#2563eb;--blue:#60a5fa;--gold:#f59e0b;--bg:#edf4ff;--panel:#ffffff;--text:#172554;--muted:#64748b;--ok:#16a34a;--bad:#dc2626;--accent2:#3b82f6}
+body{background:radial-gradient(ellipse at 15% 0%,#dbeafe 0%,#f8fbff 48%,#eaf2ff 100%);color:#172554}
+.bg-orbs{opacity:.42}.orb{filter:blur(75px);opacity:.28}.orb1{background:#60a5fa}.orb2{background:#93c5fd}.orb3{background:#a5b4fc}.orb4{background:#fcd34d}
+.particle{background:#2563eb;opacity:.32}
+.hero,.panel{background:linear-gradient(145deg,#ffffffef,#f4f8ff);border:1px solid #bfdbfe;box-shadow:0 12px 34px #1e40af12,inset 0 1px 0 #fff;color:#172554}
+.hero{border-color:#93c5fd;box-shadow:0 14px 40px #2563eb18}.hero p,.hint{color:#526783}.eyebrow{color:#2563eb}
+.brand b{color:#1e3a8a}.brand small{color:#64748b}
+.logo,.intro-logo{background:linear-gradient(135deg,#2563eb,#60a5fa);color:white;box-shadow:0 8px 24px #2563eb44}
+.user-name{background:#dbeafe;border:1px solid #93c5fd;color:#1d4ed8}
+.score-box,.level-box{background:linear-gradient(135deg,#fff7d6,#ffedaa);border:1px solid #fbbf24;box-shadow:0 6px 20px #f59e0b22}
+.score-label,.level-label{color:#805b13}.score-value{color:#b45309}.level-value{color:#1d4ed8}.level-icon{background:linear-gradient(135deg,#2563eb,#60a5fa);color:white}
+.tab{background:#ffffffc9;border-color:#bfdbfe;color:#31527f;box-shadow:0 3px 10px #1e40af08}.tab.active{background:linear-gradient(100deg,#dbeafe,#eff6ff);color:#1d4ed8;border-color:#60a5fa;box-shadow:0 5px 16px #3b82f622}
+.primary,.intro-btn.primary{background:linear-gradient(105deg,#2563eb,#60a5fa);color:white;box-shadow:0 7px 18px #2563eb30}.primary:hover,.intro-btn.primary:hover{box-shadow:0 10px 24px #2563eb45}
+.intro-card{background:linear-gradient(155deg,#ffffff,#edf5ff);border:1px solid #93c5fd;box-shadow:0 24px 70px #1e40af25;color:#172554}.intro-sub,.tut-text{color:#526783}.tut-title{color:#1d4ed8}.greeting{color:#2563eb}
+.name-input,.field input,.field select{background:#f8fbff;color:#172554;border:1px solid #bfdbfe}.name-input::placeholder{color:#94a3b8}.field label{color:#526783}
+.note{background:#eff6ff;border-color:#bfdbfe;color:#31527f}.info div{background:#eff6ff;border:1px solid #dbeafe}.info small{color:#64748b}.info b{color:#1d4ed8}
+.molcard{background:#f8fbff;border-color:#dbeafe;color:#1e3a8a}.molcard small{color:#64748b}.molcard span{color:#b45309}
+.challenge-box{background:linear-gradient(120deg,#fff7df,#eff6ff);border-color:#fbbf24;color:#1e3a8a}.challenge-box b{color:#b45309}
+.quiz-panel{background:linear-gradient(145deg,#eff6ff,#fff);border-color:#fbbf24;color:#172554}.quiz-q{color:#1e3a8a}.q-opt{background:#f8fbff;border-color:#bfdbfe;color:#1e3a8a}.q-opt:hover{background:#eff6ff;border-color:#60a5fa}.quiz-title{color:#b45309}
+.tablewrap{border-color:#dbeafe}th{background:#dbeafe;color:#1d4ed8}td{color:#334155;border-color:#e2e8f0}
+.theme-card{background:#f8fbff;border-color:#dbeafe;color:#1e3a8a}.theme-card .price{color:#b45309}.theme-card .owned-tag{color:#15803d}
+.credits{background:linear-gradient(120deg,#fff7df,#eff6ff);border-color:#fbbf24}.credits strong{color:#b45309}.names span{background:#fff7df;border-color:#fbbf24;color:#805b13}
+.levelup-card,.cert-card,.race-card{background:linear-gradient(160deg,#fff,#eff6ff);color:#172554;border-color:#60a5fa;box-shadow:0 24px 70px #1e40af35}.cert-card{border-color:#fbbf24}.cert-desc{color:#64748b}
+.close-overlay{background:linear-gradient(100deg,#2563eb,#60a5fa);color:white}.race-timer{color:#b45309}.race-score{color:#1d4ed8}
+.toast{background:linear-gradient(135deg,#dcfce7,#f0fdf4);border-color:#22c55e;color:#166534;box-shadow:0 10px 30px #1e40af20}.toast.bad{background:#fee2e2;border-color:#ef4444;color:#991b1b}
+.build-progress,.xp-bar{background:#dbeafe}.build-progress span,.xp-bar span{background:linear-gradient(90deg,#2563eb,#fbbf24)}
+.score-icon{background:linear-gradient(135deg,#fbbf24,#f97316)}
+.sound-toggle{border:1px solid #93c5fd;background:#fff;color:#1d4ed8;border-radius:14px;padding:9px 13px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 4px 12px #2563eb12;white-space:nowrap}
+.sound-toggle.off{background:#f1f5f9;color:#64748b;border-color:#cbd5e1}
+.reward-pop{animation:rewardPop .65s cubic-bezier(.2,1.5,.4,1)}@keyframes rewardPop{0%{transform:scale(.7) rotate(-5deg)}65%{transform:scale(1.13) rotate(2deg)}100%{transform:scale(1)}}
+@media(max-width:720px){header{align-items:flex-start}.user-score{justify-content:flex-start}.sound-toggle{width:100%}}
+
+
+/* Final polish: match the supplied light-blue welcome banner */
+#intro{background:radial-gradient(ellipse at 50% 12%,#ffffff 0%,#eaf2ff 62%,#dbeafe 100%)}
+.intro-card::before{height:5px;background:linear-gradient(90deg,#2563eb,#60a5fa,#fbbf24)}
+.intro-logo{background:linear-gradient(135deg,#2563eb,#60a5fa);color:#fff;box-shadow:0 10px 28px #2563eb40}
+.intro-title{color:#1d4ed8}
+.name-input{background:#f8fbff;color:#172554;border-color:#bfdbfe}
+.name-input::placeholder{color:#94a3b8}
+.intro-btn.primary{background:linear-gradient(100deg,#2563eb,#60a5fa);color:#fff}
+.intro-btn.ghost{background:#eff6ff;color:#1e40af;border-color:#bfdbfe}
+.progress-dots .dot{background:#bfdbfe}.progress-dots .dot.on{background:#2563eb}
+.confetti-piece{box-shadow:0 2px 5px #1e3a8a22}
+
+
+/* Bright ice-blue guess-game edition */
+:root{--cyan:#2563eb;--blue:#60a5fa;--gold:#d97706;--bg:#edf5ff;--panel:#fff;--text:#172554;--muted:#64748b}
+body{background:radial-gradient(ellipse at 12% 0%,#dbeafe 0%,#f8fbff 52%,#eaf3ff 100%);color:#172554}
+.hero,.panel{background:linear-gradient(145deg,#fff,#f2f7ff);border:1px solid #bfdbfe;box-shadow:0 12px 34px #1e40af12;color:#172554}
+.hero p,.hint{color:#526783}
+.guess-game{background:linear-gradient(145deg,#f8fbff,#eaf3ff);border:1px solid #bfdbfe;border-radius:18px;padding:16px;margin:12px 0}
+.guess-top{display:flex;justify-content:space-between;align-items:center;color:#1d4ed8;font-size:12px;font-weight:800}
+.guess-instruction{text-align:center;color:#526783;font-size:13px;margin:12px 0 4px}
+.guess-formula{direction:ltr;text-align:center;font-size:38px;font-weight:900;color:#1d4ed8;letter-spacing:1px;padding:12px;background:#fff;border:1px dashed #93c5fd;border-radius:15px;margin:10px 0 14px}
+.guess-options{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.guess-option{border:1px solid #bfdbfe;background:#fff;color:#1e3a8a;border-radius:12px;padding:12px 8px;font:inherit;font-weight:800;cursor:pointer;transition:.2s}
+.guess-option:hover:not(:disabled){background:#dbeafe;border-color:#60a5fa;transform:translateY(-2px)}
+.guess-option.correct{background:#dcfce7;border-color:#22c55e;color:#166534}
+.guess-option.wrong{background:#fee2e2;border-color:#ef4444;color:#991b1b}
+.guess-option:disabled{cursor:default}
+.guess-feedback{display:none;margin-top:12px;padding:11px;border-radius:12px;text-align:center;font-weight:800;line-height:1.8}
+.guess-feedback.good{display:block;background:#dcfce7;color:#166534;border:1px solid #86efac}
+.guess-feedback.bad{display:block;background:#fff7ed;color:#9a3412;border:1px solid #fdba74}
+.guess-next{margin-top:12px}
+.guess-reward{margin-top:12px;text-align:center;color:#805b13;font-size:12px;line-height:2}
+.guess-reward span{display:block;color:#1d4ed8}
+#moleculeResultPanel .formula{color:#1d4ed8;text-shadow:none}
+#moleculeResultPanel .molecule{background:#eff6ff;border-color:#bfdbfe}
+#moleculeResultPanel .note{background:#eff6ff;border-color:#bfdbfe;color:#31527f}
+#moleculeResultPanel .info div{background:#eff6ff;border-color:#dbeafe}
+#moleculeResultPanel .info b{color:#1d4ed8}
+#legacyBuilder{display:none!important}
+.quiz-panel{background:linear-gradient(145deg,#eff6ff,#fff);border-color:#bfdbfe}
+.quiz-q{color:#1e3a8a}
+.q-opt{background:#fff;border-color:#bfdbfe;color:#1e3a8a}
+.q-opt:hover{background:#eff6ff;border-color:#60a5fa}
+@media(max-width:480px){.guess-options{grid-template-columns:1fr}.guess-formula{font-size:34px}}
+
+
+.guess-modes{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.guess-mode{flex:1;min-width:130px;border:1px solid #bfdbfe;background:#fff;color:#1e40af;border-radius:12px;padding:10px;font:inherit;font-weight:800;cursor:pointer}
+.guess-mode.active{background:#2563eb;color:#fff;border-color:#2563eb;box-shadow:0 5px 14px #2563eb33}
+.guess-structure-wrap{background:#fff;border:1px dashed #93c5fd;border-radius:15px;padding:10px;margin:10px 0 14px}
+.guess-structure-wrap svg{width:100%;height:auto;max-height:220px;display:block}
+.structure-caption{text-align:center;color:#526783;font-size:12px;margin:3px 0 8px}
+.tab.locked{opacity:.35;filter:grayscale(1);cursor:not-allowed;pointer-events:none}
+</style>
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101c32">
+<meta name="description" content="مولکولا؛ آزمایشگاه تعاملی شیمی و مولکول‌ها برای علوم نهم">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+
+</head>
+<body>
+<div class="bg-orbs"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div><div class="orb orb4"></div></div>
+<div class="particles" id="particles"></div>
+
+<div id="intro">
+<div class="intro-card">
+<div class="step active" id="step0">
+<div class="intro-logo">⚛</div>
+<div class="intro-title">آزمایشگاه مولکول‌ها</div>
+<div class="intro-sub">علوم تجربی پایه نهم · شیمی کربن<br>اول اسمت رو بنویس تا شروع کنیم</div>
+<input class="name-input" id="playerName" type="text" placeholder="اسمت چیه؟" maxlength="20" autocomplete="off">
+<button class="intro-btn primary" id="btnName">بزن بریم 🚀</button>
+</div>
+<div class="step" id="step1">
+<div class="progress-dots"><div class="dot on"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+<div class="tutorial-step">
+<span class="tut-icon">👋</span>
+<div class="greeting" id="greet1"></div>
+<div class="tut-title">خوش اومدی به آزمایشگاه!</div>
+<div class="tut-text">اینجا فرمول یک مولکول را می‌بینی و باید نام درستش را حدس بزنی؛ با پاسخ‌های درست امتیاز و جایزه می‌گیری.</div>
+<button class="intro-btn primary" data-next="2">متوجه شدم ←</button>
+</div></div>
+<div class="step" id="step2">
+<div class="progress-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot"></div><div class="dot"></div></div>
+<div class="tutorial-step">
+<span class="tut-icon">🔬</span>
+<div class="tut-title">چطور مولکول بسازی؟</div>
+<div class="tut-text">۱. فرمول مولکول را با دقت نگاه کن<br>۲. از بین گزینه‌ها نام درست را انتخاب کن<br>۳. برای پاسخ درست امتیاز و صدای جایزه می‌گیری؛ بعد سؤال بعدی را بزن.</div>
+<button class="intro-btn primary" data-next="3">باشه، بعدی ←</button>
+</div></div>
+<div class="step" id="step3">
+<div class="progress-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div></div>
+<div class="tutorial-step">
+<span class="tut-icon">⭐</span>
+<div class="tut-title">امتیاز و آزمون</div>
+<div class="tut-text">هر پاسخ درست = <b style="color:var(--gold)">۱۰ امتیاز</b><br>با ۳ پاسخ درست پیاپی، ۵ امتیاز جایزه می‌گیری.<br>در تب «آزمون» هم سؤال‌های بیشتری وجود دارد.</div>
+<button class="intro-btn primary" data-next="4">عالی، بعدی ←</button>
+</div></div>
+<div class="step" id="step4">
+<div class="progress-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div></div>
+<div class="tutorial-step">
+<span class="tut-icon">📚</span>
+<div class="tut-title">کتابخانه و جدول‌ها</div>
+<div class="tut-text">در بخش <b>کتابخانه</b> می‌توانی مولکول‌های معروف و عناصر ۱ تا ۲۰ را ببینی.<br>در بخش <b>جدول‌های کتاب</b> هم لیست آلکان‌ها، آلکن‌ها و آلکین‌ها آماده است.</div>
+<button class="intro-btn primary" id="btnStart">شروع آزمایشگاه ✨</button>
+</div></div>
+</div></div>
+
+<div id="app">
+<div class="wrap">
+<header>
+<div class="brand"><div class="logo">⚛</div><div><b>آزمایشگاه مولکول‌ها</b><small>علوم تجربی پایه نهم · شیمی کربن</small></div></div>
+<div class="user-score">
+<button class="sound-toggle" id="soundToggle" type="button">🔊 صدا روشن</button>
+<span class="user-name" id="displayName">بازیکن</span>
+<div class="level-box" title="سطح شما"><div class="level-icon" id="levelIcon">۱</div><div><div class="level-label">سطح</div><div class="level-value" id="levelVal">۱</div></div></div>
+<div class="score-box"><div class="score-icon">⭐</div><div><div class="score-label">امتیاز</div><div class="score-value" id="score">۰</div></div></div>
+</div>
+</header>
+<section class="hero">
+<div class="eyebrow">🧪 آزمایشگاه تعاملی شیمی</div>
+<h1 id="heroTitle">نام مولکول را حدس بزن!</h1>
+<p>فرمول را ببین، نام مولکول را حدس بزن و با جواب درست امتیاز و جایزه بگیر.</p>
+</section>
+<nav class="tabs">
+<button class="tab active" data-tab="builder">حدس مولکول</button>
+<button class="tab" data-tab="library">کتابخانه</button>
+<button class="tab" data-tab="tables">جدول‌های کتاب</button>
+<button class="tab" data-tab="quiz" id="quizTab">آزمون <span class="badge" id="quizBadge" style="display:none">!</span></button>
+<button class="tab" data-tab="shop">فروشگاه 🛍️</button>
+</nav>
+<section class="view active" id="builder">
+<div class="grid">
+<div class="panel">
+<h2>🎯 حدس نام مولکول</h2>
+<div id="guessGame" class="guess-game">
+  <div class="guess-top"><span>مرحلهٔ حدس</span><b id="guessProgress">سؤال ۱</b></div>
+  <div class="guess-modes"><button type="button" class="guess-mode active" id="guessNameMode">حدس نام مولکول</button><button type="button" class="guess-mode" id="guessCountMode">حدس تعداد اتم‌ها</button></div>
+  <p class="guess-instruction" id="guessInstruction">فرمول را ببین و نام درست مولکول را حدس بزن!</p>
+  <div class="guess-formula" id="guessFormula">CH₄</div>
+  <div class="guess-structure-wrap" id="guessStructureWrap" hidden><div class="structure-caption">ساختار مولکول را ببین و تعداد اتم‌ها را حدس بزن</div><svg id="guessStructure" viewBox="0 0 700 300" role="img" aria-label="ساختار مولکول"></svg></div>
+  <div class="guess-options" id="guessOptions"></div>
+  <div class="guess-feedback" id="guessFeedback" aria-live="polite"></div>
+  <button class="primary guess-next" id="guessNext" type="button" hidden>سؤال بعدی ←</button>
+  <div class="guess-reward">⭐ پاسخ درست: ۲۰ امتیاز <span>🎁 هر ۳ پاسخ درست پیاپی: ۱۵ امتیاز اضافه؛ ۵ و ۱۰ پاسخ پیاپی جایزه ویژه دارند!</span></div>
+</div>
+<div id="legacyBuilder" hidden>
+<h2>🔬 تعداد اتم‌ها</h2>
+<div class="fields">
+<div class="field"><label>تعداد کربن (C)</label><input id="carbon" type="number" min="1" max="12" value="3"></div>
+<div class="field"><label>تعداد هیدروژن (H)</label><input id="hydrogen" type="number" min="0" max="26" value="8"></div>
+</div>
+<div class="field" style="margin-top:12px"><label>نوع پیوند</label>
+<select id="family"><option value="auto">تشخیص خودکار</option><option value="alkane">آلکان · یگانه</option><option value="alkene">آلکن · دوگانه</option><option value="alkyne">آلکین · سه‌گانه</option></select>
+</div>
+<button class="primary" id="build">ساخت مولکول ✨</button>
+<p class="hint">محدوده: ۱ تا ۱۲ کربن · مدل‌ها زنجیری و ساده‌شده هستند.</p>
+<div class="note"><b>فرمول‌های عمومی:</b><br>آلکان: CₙH₂ₙ₊₂ &nbsp;·&nbsp; آلکن: CₙH₂ₙ &nbsp;·&nbsp; آلکین: CₙH₂ₙ₋₂</div>
+<div class="build-progress"><span id="buildBar"></span></div>
+<p class="hint fun" style="margin-top:6px" id="buildHint">بعد از ۲ ساخت جدید موفق، آزمون فعال می‌شود.</p>
+<div class="live-hint" id="liveHint">هر مولکول جدید = امتیاز + سرگرمی بیشتر ✨</div>
+<div class="challenge-box" id="challengeBox">
+<div>
+<div style="font-size:11px;color:var(--muted)">چالش امروز</div>
+<b id="challengeText">...</b>
+</div>
+<button class="challenge-btn" id="challengeInfoBtn">جزئیات</button>
+</div>
+<div class="badge-row" id="badgeRow"></div>
+</div>
+</div>
+<div class="panel" id="moleculeResultPanel">
+<div class="head"><h2>🧬 مدل گلوله‌و‌میله‌ای</h2><b class="eyebrow" id="kind">آلکان</b></div>
+<div class="formula" id="formula">C₃H₈</div>
+<svg id="molecule" class="molecule" viewBox="0 0 700 300"></svg>
+<div class="info">
+<div><small>نام</small><b id="name">پروپان</b></div>
+<div><small>کربن</small><b id="cCount">۳</b></div>
+<div><small>هیدروژن</small><b id="hCount">۸</b></div>
+</div>
+<div class="note" id="explain">پروپان از خانواده آلکان‌هاست و پیوندهای کربن آن یگانه است.</div>
+<div class="quiz-panel" id="miniQuiz">
+<div class="quiz-header"><span class="quiz-title">🎯 سوال سریع</span><span style="color:var(--muted);font-size:12px" id="qNum">سوال ۱</span></div>
+<div class="quiz-q" id="qText"></div>
+<div class="quiz-options" id="qOpts"></div>
+<div class="feedback" id="qFeed"></div>
+<button class="next-q" id="nextQ">سوال بعدی ←</button>
+</div>
+</div></div>
+</section>
+<section class="view" id="library">
+<div class="panel">
+<h2>📚 کتابخانه مولکول‌ها و عناصر</h2>
+<p class="hint">روی هر مورد بزن تا مدل نمایش داده شود. شامل مولکول‌های معروف و عناصر ۱ تا ۲۰.</p>
+<div class="cards" id="libraryCards"></div>
+<div class="grid" style="margin-top:16px">
+<div><div class="formula" id="libFormula">H₂O</div><h2 id="libName">آب</h2><p class="hint" id="libDesc"></p></div>
+<svg id="libMolecule" class="molecule" viewBox="0 0 700 300"></svg>
+</div></div>
+</section>
+<section class="view" id="tables">
+<div class="panel">
+<h2>جدول آلکان‌ها · پیوند یگانه</h2>
+<div class="tablewrap"><table><thead><tr><th>تعداد کربن</th><th>نام</th><th>فرمول مولکولی</th></tr></thead><tbody id="alkaneRows"></tbody></table></div>
+<h2>جدول آلکن‌ها · یک پیوند دوگانه</h2>
+<div class="tablewrap"><table><thead><tr><th>تعداد کربن</th><th>نام</th><th>فرمول مولکولی</th><th>نمونه ساختاری</th></tr></thead><tbody id="alkeneRows"></tbody></table></div>
+<h2>جدول آلکین‌ها · یک پیوند سه‌گانه</h2>
+<div class="tablewrap"><table><thead><tr><th>تعداد کربن</th><th>نام</th><th>فرمول مولکولی</th></tr></thead><tbody id="alkyneRows"></tbody></table></div>
+<div class="note">جدول، زنجیرهای ساده و راست‌زنجیر را نشان می‌دهد؛ بعضی فرمول‌ها می‌توانند ایزومر داشته باشند.</div>
+</div></section>
+<section class="view" id="quiz">
+<div class="panel">
+<h2>🎯 آزمون شیمی کربن</h2>
+<p class="hint">سوالات از فرمول‌های عمومی، نام‌گذاری و تشخیص خانواده هستند. هر پاسخ درست = ۱۰ امتیاز.</p>
+<div id="quizArea"><div style="display:flex;gap:10px;flex-wrap:wrap">
+<button class="primary" id="startQuiz" style="max-width:280px">شروع آزمون 🚀</button>
+<button class="primary" id="startRace" style="max-width:280px;background:linear-gradient(100deg,var(--gold),#ff9f43)">مسابقه ۶۰ ثانیه‌ای ⏱️</button>
+</div></div>
+<div class="quiz-panel show" id="mainQuiz" style="display:none;margin-top:0">
+<div class="quiz-header"><span class="quiz-title">سوال آزمون</span><span style="color:var(--muted);font-size:12px" id="mainQNum"></span></div>
+<div class="quiz-q" id="mainQText"></div>
+<div class="quiz-options" id="mainQOpts"></div>
+<div class="feedback" id="mainQFeed"></div>
+<button class="next-q" id="mainNextQ">سوال بعدی ←</button>
+</div></div>
+</section>
+
+<section class="view" id="shop">
+<div class="panel">
+<h2>🛍️ فروشگاه تم و پاداش</h2>
+<p class="hint">با امتیازهایی که از ساخت مولکول و آزمون می‌گیری، تم جدید بخر و ظاهر آزمایشگاه را عوض کن.</p>
+<div style="margin-bottom:12px">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+<span style="font-size:13px;color:var(--muted)">پیشرفت سطح</span>
+<span style="font-size:13px;font-weight:700;color:var(--cyan)" id="xpText">۰ / ۵۰ XP</span>
+</div>
+<div class="xp-bar"><span id="xpBar" style="width:0%"></span></div>
+</div>
+<div class="shop-grid" id="shopGrid"></div>
+<div class="note shop-note">
+<b>چطور امتیاز بگیرم؟</b><br>
+• ساخت مولکول جدید: ۵ امتیاز<br>
+• پاسخ درست در آزمون: ۱۰ امتیاز<br>
+• هر ۵۰ امتیاز ≈ یک سطح بالاتر
+</div>
+</div>
+</section>
+<div class="credits"><strong>✦ سازندگان بازی ✦</strong><div class="names"><span>عرشیا علیپور</span><span>مرتضی صفایی</span></div><div style="color:#c9b98f;font-size:12px;margin-top:10px">پروژه آموزشی علوم تجربی نهم</div></div>
+<footer>آزمایشگاه مولکول‌ها · مدل آموزشی ساختار مولکول‌ها</footer>
+</div></div>
+
+<div id="levelUpOverlay"><div class="levelup-card"><div style="font-size:48px">🚀</div><h2 id="levelUpTitle">سطح جدید!</h2><p style="color:var(--muted)" id="levelUpDesc"></p><button class="close-overlay" id="levelUpClose">ادامه</button></div></div>
+<div id="certOverlay"><div class="cert-card"><div class="cert-title">📜 گواهی پایان</div><div style="font-size:13px;color:var(--muted)">آزمایشگاه مولکول‌ها · علوم نهم</div><div class="cert-name" id="certName">نام</div><div class="cert-desc" id="certDesc">با موفقیت در یادگیری هیدروکربن‌ها شرکت کرد.</div><button class="close-overlay" id="certClose">بستن</button></div></div>
+<div id="raceOverlay"><div class="race-card"><div style="font-size:36px">⏱️</div><h2 style="color:var(--gold);margin:8px 0">مسابقه سرعت</h2><div class="race-timer" id="raceTimer">۶۰</div><div class="race-score" id="raceScore">امتیاز مسابقه: ۰</div><div id="raceQArea" style="margin-top:14px;text-align:right"></div><button class="close-overlay" id="raceClose" style="display:none">پایان</button></div></div>
+
+<div class="toast" id="toast"></div>
+<script>
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const sub=n=>String(n).replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]);
+
+const $=id=>document.getElementById(id);
+let soundEnabled=true,audioCtx=null;
+function playTone(freq=660,duration=.12,type='sine',volume=.045,delay=0){
+ if(!soundEnabled)return;
+ try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();
+ const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type=type;osc.frequency.setValueAtTime(freq,audioCtx.currentTime+delay);gain.gain.setValueAtTime(.0001,audioCtx.currentTime+delay);gain.gain.exponentialRampToValueAtTime(volume,audioCtx.currentTime+delay+.015);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+delay+duration);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(audioCtx.currentTime+delay);osc.stop(audioCtx.currentTime+delay+duration+.03);
+ }catch(e){}
+}
+function playReward(){playTone(523,.13,'sine',.05);playTone(659,.13,'sine',.05,.11);playTone(784,.2,'sine',.055,.22);playTone(1047,.28,'triangle',.045,.36)}
+function playClick(){playTone(480,.045,'triangle',.018)}
+function playWrong(){playTone(220,.16,'triangle',.035);playTone(165,.2,'triangle',.03,.12)}
+const soundToggle=document.getElementById('soundToggle');
+if(soundToggle)soundToggle.onclick=()=>{soundEnabled=!soundEnabled;soundToggle.textContent=soundEnabled?'🔊 صدا روشن':'🔇 صدا خاموش';soundToggle.classList.toggle('off',!soundEnabled);if(soundEnabled)playReward();};
+document.addEventListener('click',e=>{if(e.target.closest('button')&& !e.target.closest('#soundToggle'))playClick();});
+
+const alk=['','متان','اتان','پروپان','بوتان','پنتان','هگزان','هپتان','اوکتان','نونان','دکان','آندکان','دودکان'];
+const ene=['','','اتن (اتیلن)','پروپن (پروپیلن)','بوتن','پنتن','هگزن','هپتن','اوکتن','نونن','دکن','آندکن','دودکن'];
+const yne=['','','اتین (استیلن)','پروپین','بوتین','پنتین','هگزین','هپتین','اوکتین','نونین','دکین','آندکین','دودکین'];
+let playerName='',score=0,builds=0,quizUnlocked=false,currentQ=null,qIndex=0,builtSet=new Set(),lastKey='';
+let level=1, ownedThemes=['default'], activeTheme='default';
+let earnedBadges=[], quizCorrect=0, dailyDone='', raceActive=false, raceTime=0, racePoints=0, raceInterval=null, certShown=false;
+const BADGES=[
+{id:'first',name:'اولین مولکول',emoji:'🧪',check:()=>builds>=1},
+{id:'five',name:'۵ مولکول',emoji:'🔬',check:()=>builds>=5},
+{id:'points10',name:'۱۰ امتیاز',emoji:'⭐',check:()=>score>=10},
+{id:'points50',name:'۵۰ امتیاز',emoji:'🌟',check:()=>score>=50},
+{id:'level3',name:'سطح ۳',emoji:'🚀',check:()=>level>=3},
+{id:'quiz5',name:'۵ پاسخ درست',emoji:'🎯',check:()=>quizCorrect>=5},
+{id:'theme',name:'خرید تم',emoji:'🎨',check:()=>ownedThemes.length>1},
+{id:'daily',name:'چالش روزانه',emoji:'📅',check:()=>!!dailyDone},
+{id:'race',name:'مسابقه',emoji:'⏱️',check:()=>racePoints>=20}
+];
+const CHALLENGES=[
+{c:1,h:4,name:'متان'},{c:2,h:6,name:'اتان'},{c:3,h:8,name:'پروپان'},{c:2,h:4,name:'اتن'},{c:2,h:2,name:'اتین'},{c:4,h:10,name:'بوتان'},{c:3,h:6,name:'پروپن'}
+];
+function todayKey(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function getDailyChallenge(){const day=new Date().getDate();return CHALLENGES[day%CHALLENGES.length];}
+
+const THEMES=[
+{id:'default',name:'کلاسیک',emoji:'🌊',price:0,desc:'تم اصلی فیروزه‌ای'},
+{id:'forest',name:'جنگل',emoji:'🌿',price:25,desc:'سبز و تازه',cls:'theme-forest'},
+{id:'fire',name:'آتش',emoji:'🔥',price:35,desc:'گرم و پرانرژی',cls:'theme-fire'},
+{id:'space',name:'فضا',emoji:'🌌',price:45,desc:'بنفش کهکشانی',cls:'theme-space'},
+{id:'gold',name:'طلایی',emoji:'✨',price:55,desc:'لوکس و درخشان',cls:'theme-gold'},
+{id:'ocean',name:'اقیانوس',emoji:'🌊',price:30,desc:'آبی عمیق',cls:'theme-ocean'}
+];
+function saveProgress(){
+try{localStorage.setItem('molLab',JSON.stringify({playerName,score,builds,quizUnlocked,level,ownedThemes,activeTheme,built:[...builtSet],earnedBadges,quizCorrect,dailyDone,certShown,racePoints}));}catch(e){}
+}
+function loadProgress(){
+try{
+const d=JSON.parse(localStorage.getItem('molLab')||'null');
+if(!d)return false;
+playerName=d.playerName||'';score=d.score||0;builds=d.builds||0;quizUnlocked=!!d.quizUnlocked;
+level=d.level||1;ownedThemes=d.ownedThemes||['default'];activeTheme=d.activeTheme||'default';
+if(d.built)builtSet=new Set(d.built);
+earnedBadges=d.earnedBadges||[];quizCorrect=d.quizCorrect||0;dailyDone=d.dailyDone||'';certShown=!!d.certShown;racePoints=d.racePoints||0;
+return !!playerName;
+}catch(e){return false;}
+}
+function calcLevel(){
+const newLevel=Math.floor(score/50)+1;
+if(newLevel>level){
+level=newLevel;
+confetti();
+const ov=$('levelUpOverlay');
+if(ov){ov.classList.add('show');$('levelUpTitle').textContent='سطح '+fa(level)+'!';$('levelUpDesc').textContent=playerName+'، به سطح جدید رسیدی 🎉';}
+else toast('🚀 سطح جدید! سطح '+fa(level));
+if(level>=3 && !certShown){setTimeout(showCertificate,1200);}
+}
+updateLevelUI();
+checkBadges();
+}
+function showCertificate(){
+certShown=true;saveProgress();
+const ov=$('certOverlay');
+if(!ov)return;
+$('certName').textContent=playerName||'دانش‌آموز';
+$('certDesc').textContent='با موفقیت در آزمایشگاه مولکول‌ها شرکت کرد و به سطح '+fa(level)+' رسید.\nامتیاز کل: '+fa(score);
+ov.classList.add('show');
+confetti();
+}
+function checkBadges(){
+let newOnes=false;
+BADGES.forEach(b=>{
+if(!earnedBadges.includes(b.id) && b.check()){
+earnedBadges.push(b.id);
+newOnes=true;
+toast(b.emoji+' نشان جدید: '+b.name);
+}
+});
+if(newOnes){saveProgress();renderBadges();}
+else renderBadges();
+}
+function renderBadges(){
+const row=$('badgeRow');
+if(!row)return;
+row.innerHTML=BADGES.map(b=>{
+const on=earnedBadges.includes(b.id);
+return `<div class="badge-item ${on?'earned':''}" title="${b.name}">${b.emoji} ${b.name}</div>`;
+}).join('');
+}
+function updateChallengeUI(){
+const ch=getDailyChallenge();
+const box=$('challengeBox');
+const txt=$('challengeText');
+if(!txt)return;
+const done=dailyDone===todayKey();
+txt.textContent=done ? ('✓ انجام شد: '+ch.name) : ('بساز: '+ch.name+' (C='+fa(ch.c)+' ، H='+fa(ch.h)+') · پاداش +۱۵');
+if(box){box.classList.toggle('done',done);}
+}
+function tryCompleteDaily(c,h){
+const ch=getDailyChallenge();
+if(dailyDone===todayKey())return;
+if(c===ch.c && h===ch.h){
+dailyDone=todayKey();
+addScore(15);
+toast('📅 چالش روزانه کامل شد! +۱۵');
+updateChallengeUI();
+checkBadges();
+saveProgress();
+}
+}
+
+function updateLevelUI(){
+const el=$('levelVal'),icon=$('levelIcon');
+if(el)el.textContent=fa(level);
+if(icon)icon.textContent=fa(level);
+const xp=score%50;
+const bar=$('xpBar'),txt=$('xpText');
+if(bar)bar.style.width=(xp/50*100)+'%';
+if(txt)txt.textContent=fa(xp)+' / ۵۰ XP · سطح '+fa(level);
+}
+function applyTheme(id){
+document.body.classList.remove('theme-forest','theme-fire','theme-space','theme-gold','theme-ocean');
+const t=THEMES.find(x=>x.id===id);
+if(t&&t.cls)document.body.classList.add(t.cls);
+activeTheme=id;
+saveProgress();
+renderShop();
+}
+function renderShop(){
+const grid=$('shopGrid');
+if(!grid)return;
+grid.innerHTML=THEMES.map(t=>{
+const owned=ownedThemes.includes(t.id);
+const active=activeTheme===t.id;
+const canBuy=!owned && score>=t.price;
+let action='';
+if(active) action='<button class="use-btn" disabled>در حال استفاده</button>';
+else if(owned) action=`<button class="use-btn" data-use="${t.id}">انتخاب تم</button>`;
+else action=`<button class="buy-btn" data-buy="${t.id}" ${canBuy?'':'disabled'}>خرید · ${fa(t.price)}⭐</button>`;
+return `<div class="theme-card ${owned?'owned':''} ${active?'active-theme':''} ${!owned&&!canBuy?'locked':''}">
+<div class="theme-preview" style="background:linear-gradient(135deg,var(--cyan),var(--blue))">${t.emoji}</div>
+<b>${t.name}</b>
+<small style="color:var(--muted);font-size:11px">${t.desc}</small>
+<div class="${owned?'owned-tag':'price'}">${owned?(active?'✓ فعال':'مالک شده'):fa(t.price)+' امتیاز'}</div>
+${action}
+</div>`;
+}).join('');
+}
+
+(function(){const box=$('particles');for(let i=0;i<28;i++){const p=document.createElement('div');p.className='particle';p.style.left=Math.random()*100+'%';p.style.animationDuration=(8+Math.random()*12)+'s';p.style.animationDelay=(Math.random()*10)+'s';p.style.width=p.style.height=(2+Math.random()*3)+'px';box.appendChild(p);}})();
+$('btnName').onclick=()=>{const name=$('playerName').value.trim();if(!name){$('playerName').style.borderColor='#e74c3c';$('playerName').focus();return;}playerName=name;$('greet1').textContent=`سلام ${playerName}!`;$('displayName').textContent=playerName;$('heroTitle').textContent=`${playerName}، نام مولکول را حدس بزن!`;saveProgress();goStep(1);};
+$('playerName').onkeydown=e=>{if(e.key==='Enter')$('btnName').click();};
+document.querySelectorAll('[data-next]').forEach(btn=>{btn.onclick=()=>goStep(+btn.dataset.next);});
+$('btnStart').onclick=()=>{$('intro').classList.add('hide');setTimeout(()=>{$('intro').style.display='none';$('app').classList.add('show');applyTheme(activeTheme);renderShop();updateLevelUI();
+
+(function boot(){
+if(loadProgress()){
+$('displayName').textContent=playerName;
+$('heroTitle').textContent=playerName+'، نام مولکول را حدس بزن!';
+$('score').textContent=fa(score);
+$('playerName').value=playerName;
+applyTheme(activeTheme);
+updateLevelUI();
+if(quizUnlocked){$('quizBadge').style.display='inline';}
+// skip straight to app if returning player
+$('intro').classList.add('hide');
+$('intro').style.display='none';
+$('app').classList.add('show');
+renderShop();
+toast('دوباره خوش اومدی '+playerName+'! 👋');
+}
+})();
+$('score').textContent=fa(score);toast(`خوش اومدی ${playerName}! بزن بریم بسازیم ✨`);},550);};
+function goStep(n){document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));$('step'+n).classList.add('active');}
+function addScore(n){score+=n;const el=$('score');el.textContent=fa(score);el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');const box=document.querySelector('.score-box');if(box){box.classList.remove('bump');void box.offsetWidth;box.classList.add('bump');setTimeout(()=>box.classList.remove('bump'),300);}calcLevel();saveProgress();}
+function burst(panel){if(!panel)return;const b=document.createElement('div');b.className='build-burst';panel.style.position='relative';panel.appendChild(b);const colors=['#54e4df','#ffd166','#85b5ff','#2ecc71'];for(let i=0;i<14;i++){const d=document.createElement('div');d.className='burst-dot';d.style.background=colors[i%colors.length];d.style.left='50%';d.style.top='40%';const ang=Math.random()*Math.PI*2,dist=40+Math.random()*70;d.style.setProperty('--tx',Math.cos(ang)*dist+'px');d.style.setProperty('--ty',Math.sin(ang)*dist+'px');b.appendChild(d);}setTimeout(()=>b.remove(),800);}
+function toast(msg,bad=false){const t=$('toast');t.textContent=msg;t.className='toast show'+(bad?' bad':'');if(bad)playWrong();else if(/امتیاز|فعال شد|خریداری شد|چالش.*کامل|سطح جدید|نشان جدید|آفرین/.test(msg)){playReward();t.classList.add('reward-pop');setTimeout(()=>t.classList.remove('reward-pop'),700);}setTimeout(()=>t.classList.remove('show'),2800);}
+function confetti(){playReward();const colors=['#2563eb','#60a5fa','#fbbf24','#22c55e','#fb7185','#a78bfa'];for(let i=0;i<72;i++){const c=document.createElement('div');c.className='confetti-piece';c.style.left=Math.random()*100+'vw';c.style.background=colors[i%colors.length];c.style.animationDelay=(Math.random()*0.6)+'s';c.style.animationDuration=(1.6+Math.random()*1.2)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3000);}}
+document.querySelectorAll('.tab').forEach(b=>{b.onclick=()=>{if(b.classList.contains('locked'))return;const target=b.dataset.tab;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===target));const exam=target==='quiz';document.querySelectorAll('.tab[data-tab="builder"],.tab[data-tab="library"],.tab[data-tab="tables"]').forEach(x=>{x.classList.toggle('locked',exam);x.setAttribute('aria-disabled',exam?'true':'false');});};});
+function fml(c,h){return 'C'+(c===1?'':sub(c))+'H'+(h===1?'':sub(h));}
+const colors={H:'#eef4f8',He:'#d0e7ff',Li:'#cc80ff',Be:'#c2ff00',B:'#ffb5b5',C:'#303944',N:'#4c8df5',O:'#ed5b61',F:'#90e050',Ne:'#b3e3f5',Na:'#ab5cf2',Mg:'#8aff00',Al:'#bfa6a6',Si:'#f0c8a0',P:'#ff8000',S:'#e9c84b',Cl:'#1ff01f',Ar:'#80d1e3',K:'#8f40d4',Ca:'#3dff00'};
+function atom(x,y,a,r){const isLight=a==='H'||a==='He'||a==='Ne'||a==='Ar';const fs=a.length>1?15:(a==='H'?17:20);return `<circle class="atom" cx="${x}" cy="${y}" r="${r||22}" fill="${colors[a]||'#899'}"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="${fs}" fill="${isLight?'#172333':'white'}" font-weight="900">${a}</text>`;}
+function bond(p,q,o=1){let dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy)||1,px=-dy/l*5,py=dx/l*5,s='';for(let k=0;k<o;k++){let z=(k-(o-1)/2)*8;s+=`<line class="bond" x1="${p[0]+px*z/5}" y1="${p[1]+py*z/5}" x2="${q[0]+px*z/5}" y2="${q[1]+py*z/5}"/>`;}return s;}
+function setSvg(el,s){el.innerHTML='<defs><radialGradient id="molbg"><stop stop-color="#1c3c5c"/><stop offset="1" stop-color="#0b1a2d"/></radialGradient></defs><rect width="700" height="300" rx="16" fill="url(#molbg)"/>'+s;el.classList.remove('glow');void el.offsetWidth;el.classList.add('glow');}
+function chain(c,o){let pts=[],step=Math.min(115,570/Math.max(1,c-1)),start=(700-(c-1)*step)/2;for(let i=0;i<c;i++)pts.push([start+i*step,150+(i%2?24:-24)]);let val=pts.map(()=>4),s='';for(let i=0;i<c-1;i++){let z=o===1?1:(i===0?o:1);val[i]-=z;val[i+1]-=z;s+=bond(pts[i],pts[i+1],z);}pts.forEach((p,i)=>{for(let j=0;j<val[i];j++){let a=-Math.PI/2+2*Math.PI*j/val[i]+(i%2?.2:0);let q=[p[0]+Math.cos(a)*54,p[1]+Math.sin(a)*54];s+=bond(p,q)+atom(q[0],q[1],'H',16);}});pts.forEach(p=>s+=atom(p[0],p[1],'C',23));return s;}
+function build(){const btn=$('build');btn.classList.remove('ripple');void btn.offsetWidth;btn.classList.add('ripple');let c=+$('carbon').value,h=+$('hydrogen').value,k=$('family').value;if(!Number.isInteger(c)||!Number.isInteger(h)||c<1||c>12||h<0||h>26){alert('تعداد اتم‌ها را بین محدوده مجاز وارد کن.');return;}let o=0,kind='',nm='';if((k==='auto'||k==='alkane')&&h===2*c+2){o=1;kind='آلکان';nm=alk[c];}else if(c>=2&&(k==='auto'||k==='alkene')&&h===2*c){o=2;kind='آلکن';nm=ene[c];}else if(c>=2&&(k==='auto'||k==='alkyne')&&h===2*c-2){o=3;kind='آلکین';nm=yne[c];}$('formula').textContent=fml(c,h);$('cCount').textContent=fa(c);$('hCount').textContent=fa(h);$('kind').textContent=kind||'فرمول نامنطبق';$('name').textContent=nm||'قابل تشخیص نیست';if(!o){$('explain').textContent='این فرمول با فرمول عمومی آلکان، آلکن یا آلکین زنجیری ساده مطابق نیست.';setSvg($('molecule'),'<text x="350" y="160" fill="#ffd166" font-size="24" text-anchor="middle">فرمول را بررسی کن</text>');return;}$('explain').textContent=kind+'؛ '+(o===1?'تمام پیوندهای کربن-کربن یگانه‌اند.':o===2?'یک پیوند دوگانه در ابتدای زنجیر قرار دارد.':'یک پیوند سه‌گانه در ابتدای زنجیر قرار دارد.')+' هر کربن در مجموع چهار پیوند تشکیل می‌دهد.';setSvg($('molecule'),chain(c,o));
+$('formula').classList.remove('success-flash');void $('formula').offsetWidth;$('formula').classList.add('success-flash');
+const rightPanel=$('molecule').closest('.panel');if(rightPanel){rightPanel.classList.remove('success-glow');void rightPanel.offsetWidth;rightPanel.classList.add('success-glow');burst(rightPanel);}
+const lh=$('liveHint');if(lh){lh.classList.add('show');lh.textContent='مدل ساخته شد! اگر مولکول جدید باشه امتیاز می‌گیری 🌟';}
+const key=c+'-'+h+'-'+o;
+if(key===lastKey){return;}
+lastKey=key;
+const isNew=!builtSet.has(key);
+if(isNew){builtSet.add(key);builds++;}
+$('buildBar').style.width=Math.min(100,(builds/2)*100)+'%';
+if(isNew){
+if(builds===1){$('buildHint').textContent='عالی '+playerName+'! یک مولکول جدید دیگه بساز تا آزمون باز بشه.';addScore(5);toast('🎉 +۵ امتیاز · ساخت جدید');tryCompleteDaily(c,h);if($('liveHint'))$('liveHint').textContent='آفرین! مولکول جدید ثبت شد و امتیاز گرفتی';}
+if(builds>=2&&!quizUnlocked){quizUnlocked=true;$('quizBadge').style.display='inline';$('buildHint').textContent='آزمون باز شد! برو تب آزمون یا همین‌جا به سوال جواب بده.';toast('🎯 آزمون فعال شد · '+playerName);if($('liveHint'))$('liveHint').textContent='حالا وقتشه با سوال‌ها امتیاز بیشتری بگیری!';setTimeout(showMiniQuiz,700);}
+else if(quizUnlocked&&builds>=2&&isNew){setTimeout(showMiniQuiz,600);}
+}
+}
+$('build').onclick=build;
+const questions=[{q:'فرمول عمومی آلکان‌ها کدام است؟',opts:['CₙH₂ₙ₊₂','CₙH₂ₙ','CₙH₂ₙ₋₂','CₙHₙ'],ans:0},{q:'فرمول عمومی آلکن‌ها کدام است؟',opts:['CₙH₂ₙ₊₂','CₙH₂ₙ','CₙH₂ₙ₋₂','CₙHₙ'],ans:1},{q:'فرمول عمومی آلکین‌ها کدام است؟',opts:['CₙH₂ₙ₊₂','CₙH₂ₙ','CₙH₂ₙ₋₂','CₙHₙ'],ans:2},{q:'نام مولکول C₃H₈ چیست؟',opts:['پروپان','پروپن','پروپین','بوتان'],ans:0},{q:'نام مولکول C₂H₄ چیست؟',opts:['اتان','اتن (اتیلن)','اتین','متان'],ans:1},{q:'نام مولکول C₂H₂ چیست؟',opts:['اتان','اتن','اتین (استیلن)','پروپان'],ans:2},{q:'متان چند اتم هیدروژن دارد؟',opts:['۲','۳','۴','۶'],ans:2},{q:'در آلکان‌ها نوع پیوند کربن-کربن چگونه است؟',opts:['یگانه','دوگانه','سه‌گانه','چهارگانه'],ans:0},{q:'کدام مولکول آلکن است؟',opts:['C₃H₈','C₂H₄','C₂H₆','CH₄'],ans:1},{q:'کدام مولکول آلکین است؟',opts:['C₂H₆','C₂H₄','C₂H₂','C₃H₈'],ans:2},{q:'فرمول مولکولی بوتان چیست؟',opts:['C₄H₁₀','C₄H₈','C₄H₆','C₃H₈'],ans:0},{q:'هر کربن حداکثر چند پیوند تشکیل می‌دهد؟',opts:['۲','۳','۴','۵'],ans:2},{q:'نام C₅H₁₂ چیست؟',opts:['پنتان','پنتن','پنتین','بوتان'],ans:0},{q:'اتیلن (اتن) چه کاربردی دارد؟',opts:['سوخت اصلی','ماده اولیه پلاستیک‌ها','گاز نجیب','اسید'],ans:1},{q:'ساده‌ترین هیدروکربن کدام است؟',opts:['اتان','متان','پروپان','اتن'],ans:1}];
+function shuffle(a){return a.map(v=>({v,s:Math.random()})).sort((x,y)=>x.s-y.s).map(x=>x.v);}
+function pickQuestion(){return questions[Math.floor(Math.random()*questions.length)];}
+function renderQuestion(target,qObj){const {q,opts,ans}=qObj;const area=target==='mini'?{text:$('qText'),opts:$('qOpts'),feed:$('qFeed'),next:$('nextQ'),num:$('qNum')}:{text:$('mainQText'),opts:$('mainQOpts'),feed:$('mainQFeed'),next:$('mainNextQ'),num:$('mainQNum')};area.text.textContent=q;area.feed.className='feedback';area.feed.style.display='none';area.next.classList.remove('show');area.num.textContent='سوال '+fa(++qIndex);const order=shuffle([0,1,2,3]);area.opts.innerHTML='';order.forEach(i=>{const btn=document.createElement('button');btn.className='q-opt';btn.textContent=opts[i];btn.onclick=()=>{[...area.opts.children].forEach(b=>b.disabled=true);if(i===ans){btn.classList.add('correct');playReward();area.feed.textContent=`آفرین ${playerName}! درست بود 🎉`;area.feed.className='feedback ok';quizCorrect++;addScore(10);toast('+۱۰ امتیاز');confetti();checkBadges();}else{playWrong();btn.classList.add('wrong');const correctBtn=[...area.opts.children][order.indexOf(ans)];if(correctBtn)correctBtn.classList.add('correct');area.feed.textContent='اشتباه بود. پاسخ درست مشخص شده.';area.feed.className='feedback bad';toast('این بار نشد، ادامه بده!',true);}area.next.classList.add('show');};area.opts.appendChild(btn);});}
+function showMiniQuiz(){$('miniQuiz').classList.add('show');currentQ=pickQuestion();renderQuestion('mini',currentQ);$('miniQuiz').scrollIntoView({behavior:'smooth',block:'nearest'});}
+$('nextQ').onclick=()=>{currentQ=pickQuestion();renderQuestion('mini',currentQ);};
+$('startQuiz').onclick=()=>{$('startQuiz').style.display='none';$('mainQuiz').style.display='block';qIndex=0;currentQ=pickQuestion();renderQuestion('main',currentQ);};
+$('mainNextQ').onclick=()=>{currentQ=pickQuestion();renderQuestion('main',currentQ);};
+const mols=[['آب','H₂O','دو اتم هیدروژن و یک اتم اکسیژن. مایع حیات.',['O','H','H'],[[350,145],[265,205],[435,205]],[[0,1,1],[0,2,1]]],['آمونیاک (گاز)','NH₃','یک اتم نیتروژن و سه اتم هیدروژن.',['N','H','H','H'],[[350,145],[350,55],[265,205],[435,205]],[[0,1,1],[0,2,1],[0,3,1]]],['اسید سولفوریک','H₂SO₄','یک گوگرد، چهار اکسیژن و دو هیدروژن؛ نمایش آموزشی ساده‌شده.',['S','O','O','O','O','H','H'],[[350,145],[260,90],[440,90],[260,205],[440,205],[185,235],[515,235]],[[0,1,2],[0,2,2],[0,3,1],[0,4,1],[3,5,1],[4,6,1]]],['دی‌اکسید کربن','CO₂','ساختار خطی O=C=O.',['O','C','O'],[[230,145],[350,145],[470,145]],[[0,1,2],[1,2,2]]],['متان','CH₄','ساده‌ترین هیدروکربن.',['C','H','H','H','H'],[[350,145],[350,55],[260,145],[440,145],[350,235]],[[0,1,1],[0,2,1],[0,3,1],[0,4,1]]],['اتان','C₂H₆','دو کربن با پیوند یگانه.',['C','C','H','H','H','H','H','H'],[[300,145],[400,145],[300,55],[235,205],[300,235],[400,55],[465,205],[400,235]],[[0,1,1],[0,2,1],[0,3,1],[0,4,1],[1,5,1],[1,6,1],[1,7,1]]],['اتن (اتیلن)','C₂H₄','دو کربن با پیوند دوگانه.',['C','C','H','H','H','H'],[[300,145],[400,145],[300,55],[300,235],[400,55],[400,235]],[[0,1,2],[0,2,1],[0,3,1],[1,4,1],[1,5,1]]],['اتین (استیلن)','C₂H₂','دو کربن با پیوند سه‌گانه.',['C','C','H','H'],[[300,145],[400,145],[210,145],[490,145]],[[0,1,3],[0,2,1],[1,3,1]]],['اتیلن گلیکول','C₂H₆O₂','ساختار ساده‌شده HO–CH₂–CH₂–OH.',['C','C','O','O','H','H','H','H','H','H'],[[300,145],[400,145],[210,145],[490,145],[300,65],[300,225],[250,195],[400,65],[400,225],[540,195]],[[0,1,1],[0,2,1],[1,3,1],[0,4,1],[0,5,1],[0,6,1],[1,7,1],[1,8,1],[3,9,1]]],['هیدروژن','H','عنصر شماره ۱ · سبک‌ترین عنصر.',['H'],[[350,150]],[]],['هلیوم','He','عنصر شماره ۲ · گاز نجیب.',['He'],[[350,150]],[]],['لیتیوم','Li','عنصر شماره ۳ · فلز قلیایی.',['Li'],[[350,150]],[]],['بریلیوم','Be','عنصر شماره ۴.',['Be'],[[350,150]],[]],['بور','B','عنصر شماره ۵ · شبه‌فلز.',['B'],[[350,150]],[]],['کربن','C','عنصر شماره ۶ · پایه شیمی آلی.',['C'],[[350,150]],[]],['نیتروژن','N','عنصر شماره ۷.',['N'],[[350,150]],[]],['اکسیژن','O','عنصر شماره ۸.',['O'],[[350,150]],[]],['فلوئور','F','عنصر شماره ۹.',['F'],[[350,150]],[]],['نئون','Ne','عنصر شماره ۱۰.',['Ne'],[[350,150]],[]],['سدیم','Na','عنصر شماره ۱۱.',['Na'],[[350,150]],[]],['منیزیم','Mg','عنصر شماره ۱۲.',['Mg'],[[350,150]],[]],['آلومینیوم','Al','عنصر شماره ۱۳.',['Al'],[[350,150]],[]],['سیلیسیم','Si','عنصر شماره ۱۴.',['Si'],[[350,150]],[]],['فسفر','P','عنصر شماره ۱۵.',['P'],[[350,150]],[]],['گوگرد','S','عنصر شماره ۱۶.',['S'],[[350,150]],[]],['کلر','Cl','عنصر شماره ۱۷.',['Cl'],[[350,150]],[]],['آرگون','Ar','عنصر شماره ۱۸.',['Ar'],[[350,150]],[]],['پتاسیم','K','عنصر شماره ۱۹.',['K'],[[350,150]],[]],['کلسیم','Ca','عنصر شماره ۲۰ · در استخوان و دندان.',['Ca'],[[350,150]],[]]];
+function model(m){let s='';m[5].forEach(([a,b,o])=>s+=bond(m[4][a],m[4][b],o));const isSingle=m[3].length===1;m[3].forEach((a,i)=>{const r=isSingle?38:(a==='H'?17:24);s+=atom(...m[4][i],a,r);});return s;}
+function selectMol(i){const m=mols[i];$('libFormula').textContent=m[1];$('libName').textContent=m[0];$('libDesc').textContent=m[2];setSvg($('libMolecule'),model(m));}
+$('libraryCards').innerHTML=mols.map((m,i)=>`<button class="molcard" data-i="${i}"><b>${m[0]}</b><span>${m[1]}</span><small>نمایش مدل ←</small></button>`).join('');
+$('libraryCards').onclick=e=>{const b=e.target.closest('[data-i]');if(b)selectMol(+b.dataset.i);};
+function tables(){let a='',e='',y='';for(let n=1;n<=10;n++){a+=`<tr><td>${fa(n)}</td><td>${alk[n]}</td><td class="ltr">C${sub(n)}H${sub(2*n+2)}</td></tr>`;if(n>1){e+=`<tr><td>${fa(n)}</td><td>${ene[n]}</td><td class="ltr">C${sub(n)}H${sub(2*n)}</td><td class="ltr">${n===2?'CH₂=CH₂':n===3?'CH₃–CH=CH₂':'CH₃–(CH₂)'+sub(n-2)+'–CH=CH₂'}</td></tr>`;y+=`<tr><td>${fa(n)}</td><td>${yne[n]}</td><td class="ltr">C${sub(n)}H${sub(2*n-2)}</td></tr>`;}}$('alkaneRows').innerHTML=a;$('alkeneRows').innerHTML=e;$('alkyneRows').innerHTML=y;}
+
+$('shopGrid').onclick=e=>{
+const buy=e.target.closest('[data-buy]');
+const use=e.target.closest('[data-use]');
+if(buy){
+const id=buy.dataset.buy;
+const t=THEMES.find(x=>x.id===id);
+if(!t||ownedThemes.includes(id))return;
+if(score<t.price){toast('امتیاز کافی نداری!',true);return;}
+score-=t.price;
+$('score').textContent=fa(score);
+ownedThemes.push(id);
+applyTheme(id);
+updateLevelUI();
+toast('تم «'+t.name+'» خریداری شد! 🎨');
+confetti();
+checkBadges();
+saveProgress();
+}
+if(use){
+applyTheme(use.dataset.use);
+toast('تم عوض شد ✨');
+}
+};
+
+tables();selectMol(0);
+renderShop();updateLevelUI();
+
+(function boot(){
+if(loadProgress()){
+$('displayName').textContent=playerName;
+$('heroTitle').textContent=playerName+'، نام مولکول را حدس بزن!';
+$('score').textContent=fa(score);
+$('playerName').value=playerName;
+applyTheme(activeTheme);
+updateLevelUI();
+if(quizUnlocked){$('quizBadge').style.display='inline';}
+// skip straight to app if returning player
+$('intro').classList.add('hide');
+$('intro').style.display='none';
+$('app').classList.add('show');
+renderShop();
+toast('دوباره خوش اومدی '+playerName+'! 👋');
+}
+})();
+
+
+$('levelUpClose')&&($('levelUpClose').onclick=()=>$('levelUpOverlay').classList.remove('show'));
+$('certClose')&&($('certClose').onclick=()=>$('certOverlay').classList.remove('show'));
+$('challengeInfoBtn')&&($('challengeInfoBtn').onclick=()=>{const ch=getDailyChallenge();alert('چالش امروز: مولکول '+ch.name+'\nکربن: '+ch.c+'\nهیدروژن: '+ch.h+'\nاگر درست بسازی +۱۵ امتیاز می‌گیری.');});
+
+function startRace(){
+if(raceActive)return;
+raceActive=true;raceTime=60;racePoints=0;
+$('raceOverlay').classList.add('show');
+$('raceClose').style.display='none';
+$('raceTimer').textContent=fa(60);
+$('raceScore').textContent='امتیاز مسابقه: ۰';
+nextRaceQuestion();
+raceInterval=setInterval(()=>{
+raceTime--;
+$('raceTimer').textContent=fa(Math.max(0,raceTime));
+if(raceTime<=0)endRace();
+},1000);
+}
+function nextRaceQuestion(){
+const q=pickQuestion();
+const area=$('raceQArea');
+area.innerHTML='<div style="margin-bottom:10px;font-weight:700">'+q.q+'</div>';
+const order=[0,1,2,3].sort(()=>Math.random()-0.5);
+order.forEach(i=>{
+const btn=document.createElement('button');
+btn.className='q-opt';
+btn.style.marginBottom='6px';
+btn.textContent=q.opts[i];
+btn.onclick=()=>{
+if(!raceActive)return;
+if(i===q.ans){racePoints+=10;$('raceScore').textContent='امتیاز مسابقه: '+fa(racePoints);btn.style.borderColor='#2ecc71';}
+else{btn.style.borderColor='#e74c3c';}
+setTimeout(()=>{if(raceActive)nextRaceQuestion();},400);
+};
+area.appendChild(btn);
+});
+}
+function endRace(){
+raceActive=false;
+clearInterval(raceInterval);
+$('raceQArea').innerHTML='<div style="font-size:18px;font-weight:800;color:var(--gold)">زمان تمام!</div><p style="margin-top:8px">امتیاز این مسابقه: '+fa(racePoints)+'</p>';
+$('raceClose').style.display='block';
+if(racePoints>0){addScore(racePoints);toast('مسابقه: +'+fa(racePoints)+' امتیاز');}
+checkBadges();
+}
+$('raceClose')&&($('raceClose').onclick=()=>$('raceOverlay').classList.remove('show'));
+$('startRace')&&($('startRace').onclick=startRace);
+
+
+/* Guess-first game: name mode + visual atom-count mode. */
+(function setupGuessGame(){
+  const bank = [
+    {formula:'CH₄',name:'متان',family:'آلکان',c:1,h:4,bond:1,options:['متان','اتان','پروپان','بوتان']},
+    {formula:'C₂H₆',name:'اتان',family:'آلکان',c:2,h:6,bond:1,options:['اتن','اتان','اتین','متان']},
+    {formula:'C₃H₈',name:'پروپان',family:'آلکان',c:3,h:8,bond:1,options:['پروپن','بوتان','پروپان','پروپین']},
+    {formula:'C₄H₁₀',name:'بوتان',family:'آلکان',c:4,h:10,bond:1,options:['بوتان','بوتن','پنتان','پروپان']},
+    {formula:'C₂H₄',name:'اتن',family:'آلکن',c:2,h:4,bond:2,options:['اتان','اتین','اتن','متان']},
+    {formula:'C₃H₆',name:'پروپن',family:'آلکن',c:3,h:6,bond:2,options:['پروپان','پروپن','پروپین','بوتن']},
+    {formula:'C₂H₂',name:'اتین',family:'آلکین',c:2,h:2,bond:3,options:['اتان','اتن','اتین','متان']},
+    {formula:'C₃H₄',name:'پروپین',family:'آلکین',c:3,h:4,bond:3,options:['پروپان','پروپن','پروپین','بوتین']},
+    {formula:'C₅H₁₂',name:'پنتان',family:'آلکان',c:5,h:12,bond:1,options:['پنتان','پنتن','هگزان','بوتان']},
+    {formula:'C₆H₁₄',name:'هگزان',family:'آلکان',c:6,h:14,bond:1,options:['هپتان','هگزان','پنتان','هگزن']}
+  ];
+  let current=null, questionNo=0, streak=0, answered=false, mode='name';
+  const el=id=>document.getElementById(id), formula=el('guessFormula'), options=el('guessOptions');
+  if(!formula||!options)return;
+  const faNum=n=>typeof fa==='function'?fa(n):String(n);
+  function setMode(next){
+    mode=next;
+    el('guessNameMode').classList.toggle('active',mode==='name');
+    el('guessCountMode').classList.toggle('active',mode==='count');
+    el('guessInstruction').textContent=mode==='name'?'فرمول را ببین و نام درست مولکول را حدس بزن!':'ساختار مولکول را ببین و تعداد اتم‌های کربن و هیدروژن را حدس بزن!';
+    formula.hidden=mode==='count';
+    el('guessStructureWrap').hidden=mode!=='count';
+    nextQuestion();
+  }
+  function countOptions(){
+    const correct=`${faNum(current.c)} کربن و ${faNum(current.h)} هیدروژن`;
+    const pool=bank.filter(x=>x!==current).map(x=>`${faNum(x.c)} کربن و ${faNum(x.h)} هیدروژن`);
+    return [correct,...[...new Set(pool)].filter(x=>x!==correct).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
+  }
+  function nextQuestion(){
+    let next;
+    do{next=bank[Math.floor(Math.random()*bank.length)];}while(bank.length>1&&next===current);
+    current=next;answered=false;questionNo++;
+    el('guessProgress').textContent='سؤال '+faNum(questionNo);
+    formula.textContent=current.formula;
+    if(mode==='count')setSvg(el('guessStructure'),chain(current.c,current.bond));
+    el('guessFeedback').className='guess-feedback';el('guessFeedback').textContent='';
+    el('guessNext').hidden=true;options.innerHTML='';
+    const choices=mode==='name'?current.options.slice():countOptions();
+    choices.forEach(label=>{
+      const b=document.createElement('button');b.type='button';b.className='guess-option';b.textContent=label;
+      b.onclick=()=>answer(label,b);options.appendChild(b);
+    });
+    el('formula').textContent='؟';el('name').textContent='منتظر حدس تو';
+    el('kind').textContent='نامشخص';el('cCount').textContent='؟';el('hCount').textContent='؟';
+    el('explain').textContent='اول پاسخ را حدس بزن؛ بعد از پاسخ، نام و ساختار کامل نمایش داده می‌شود.';
+    setSvg(el('molecule'),'<text x="350" y="160" fill="#2563eb" font-size="26" text-anchor="middle" font-weight="800">؟</text>');
+  }
+  function reveal(){
+    el('formula').textContent=current.formula;el('name').textContent=current.name;
+    el('kind').textContent=current.family;el('cCount').textContent=faNum(current.c);el('hCount').textContent=faNum(current.h);
+    el('explain').textContent=current.name+' از خانوادهٔ '+current.family+' است. تعداد اتم‌ها: '+faNum(current.c)+' کربن و '+faNum(current.h)+' هیدروژن.';
+    setSvg(el('molecule'),chain(current.c,current.bond));
+  }
+  function answer(label,button){
+    if(answered)return;answered=true;[...options.children].forEach(b=>b.disabled=true);
+    const correct=mode==='name'?current.name:`${faNum(current.c)} کربن و ${faNum(current.h)} هیدروژن`;
+    const feedback=el('guessFeedback');
+    if(label===correct){
+      button.classList.add('correct');streak++;addScore(20);playReward();
+      feedback.className='guess-feedback good';feedback.textContent='عالی بود! پاسخ درست است 🎉  +۲۰ امتیاز';
+      if(streak%3===0){addScore(15);feedback.textContent+=' 🎁 جایزهٔ سه پاسخ پیاپی: +۱۵ امتیاز!';confetti();}
+      if(streak%5===0){addScore(25);feedback.textContent+=' 🏆 جایزهٔ پنج پاسخ پیاپی: +۲۵ امتیاز!';confetti();}
+      if(streak%10===0){addScore(50);feedback.textContent+=' 👑 جایزهٔ ویژهٔ ده پاسخ پیاپی: +۵۰ امتیاز!';confetti();}
+      else if(streak%3!==0){burst(el('guessGame'));}
+      reveal();checkBadges();saveProgress();
+    }else{
+      streak=0;button.classList.add('wrong');
+      [...options.children].forEach(b=>{if(b.textContent===correct)b.classList.add('correct');});
+      feedback.className='guess-feedback bad';feedback.textContent='این پاسخ درست نبود؛ جواب صحیح «'+correct+'» است. دوباره تلاش کن!';
+      reveal();playWrong();
+    }
+    el('guessNext').hidden=false;
+  }
+  el('guessNext').onclick=nextQuestion;
+  el('guessNameMode').onclick=()=>setMode('name');
+  el('guessCountMode').onclick=()=>setMode('count');
+  nextQuestion();
+})();
+
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(err => console.warn("PWA offline support:", err));
+  });
+}
+</script>
+
+</body>
+</html>
