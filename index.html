@@ -405,9 +405,12 @@ body{background:radial-gradient(ellipse at 12% 0%,#dbeafe 0%,#f8fbff 52%,#eaf3ff
 
 
 /* MOLECULA: new learning features */
-#fcCard{background:linear-gradient(145deg,#163452,#10243a);border:1px solid #54e4df55;color:var(--text);cursor:pointer;border-radius:18px}
+#fcCard{background:linear-gradient(145deg,#163452,#10243a);border:1px solid #54e4df55;color:#f8fbff!important;cursor:pointer;border-radius:18px;opacity:1!important}
 #fcCard:focus-visible,.tab:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-#fcAnswer{color:#e8f5ff;white-space:normal}
+#fcQuestion,#fcLabel,#fcTap{color:#f8fbff!important;opacity:1!important;text-shadow:0 1px 3px #0008}
+#fcQuestion{font-size:21px;font-weight:900;line-height:2}
+#fcLabel,#fcTap{color:#c9e8ff!important;font-size:13px;font-weight:700}
+#fcAnswer{color:#f8fbff!important;background:#23425e;border-color:#6b9bc4;white-space:normal;opacity:1!important}
 #fcAgain,#fcKnow{font-size:13px}
 #fcAgain{background:linear-gradient(100deg,#fbbf24,#fb923c);color:#18202a}
 #fcKnow{background:linear-gradient(100deg,#34d399,#22c55e);color:#08251b}
@@ -1615,13 +1618,15 @@ if ("serviceWorker" in navigator) {
  let queue=[],pos=0,revealed=false;
  const shuffle=a=>{const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;};
  function renderCard(){
-  if(!queue.length){$('fcQuestion').textContent='همه کارت‌های این دور تمام شدند! 🎉';$('fcAnswer').hidden=true;$('fcTap').textContent='می‌توانی دوباره شروع کنی';$('fcCounter').textContent='پایان دور';$('fcAgain').disabled=true;$('fcKnow').disabled=true;$('fcBar').style.width='100%';return;}
-  const c=cards[queue[pos]];$('fcCounter').textContent='کارت '+fa(pos+1)+' از '+fa(queue.length);$('fcMastered').textContent='بلدم: '+fa(data.cardsDone.length);$('fcQuestion').textContent=c[1];$('fcAnswer').textContent=c[2];$('fcAnswer').hidden=true;$('fcLabel').textContent='سؤال';$('fcTap').textContent='برای دیدن پاسخ لمس کن';$('fcBar').style.width=(pos/queue.length*100)+'%';revealed=false;$('fcAgain').disabled=false;$('fcKnow').disabled=false;
+  if(pos>=queue.length){queue=[];$('fcQuestion').textContent='همه کارت‌های این دور تمام شدند! 🎉';$('fcAnswer').hidden=true;$('fcLabel').textContent='آفرین!';$('fcTap').textContent='برای مرور دوباره، شروع دوباره را بزن';$('fcCounter').textContent='پایان دور';$('fcMastered').textContent='بلدم: '+fa(data.cardsDone.length);$('fcAgain').disabled=true;$('fcKnow').disabled=true;$('fcBar').style.width='100%';return;}
+  const c=cards[queue[pos]];
+  if(!c){queue=[];renderCard();return;}
+  $('fcCounter').textContent='کارت '+fa(pos+1)+' از '+fa(queue.length);$('fcMastered').textContent='بلدم: '+fa(data.cardsDone.length);$('fcQuestion').textContent=c[1];$('fcAnswer').textContent=c[2];$('fcAnswer').hidden=true;$('fcLabel').textContent='سؤال';$('fcTap').textContent='برای دیدن پاسخ لمس کن';$('fcBar').style.width=(pos/queue.length*100)+'%';revealed=false;$('fcAgain').disabled=false;$('fcKnow').disabled=false;
  }
  function startCards(){queue=shuffle(cards.map((_,i)=>i));pos=0;renderCard();$('fcMessage').textContent='کارت‌های این دور مخلوط شدند. کارت‌هایی که نیاز به مرور دارند دوباره می‌آیند.';}
- $('fcCard').addEventListener('click',()=>{if(!queue.length)return;revealed=!revealed;$('fcAnswer').hidden=!revealed;$('fcLabel').textContent=revealed?'پاسخ':'سؤال';$('fcTap').textContent=revealed?'حالا بگو بلدی یا نیاز به مرور داری':'برای دیدن پاسخ لمس کن';});
- $('fcKnow').addEventListener('click',()=>{if(!queue.length||!revealed)return;const id=cards[queue[pos]][0];if(!data.cardsDone.includes(id)){data.cardsDone.push(id);if(window.addScore)window.addScore(2);}persist();pos++;renderCard();updateStory();});
- $('fcAgain').addEventListener('click',()=>{if(!queue.length||!revealed)return;const current=queue[pos];queue.push(current);pos++;renderCard();$('fcMessage').textContent='این کارت به انتهای صف برگشت تا دوباره مرورش کنی.';});
+ $('fcCard').addEventListener('click',()=>{if(!queue.length||pos>=queue.length)return;revealed=!revealed;$('fcAnswer').hidden=!revealed;$('fcLabel').textContent=revealed?'پاسخ':'سؤال';$('fcTap').textContent=revealed?'حالا بگو بلدی یا نیاز به مرور داری':'برای دیدن پاسخ لمس کن';});
+ $('fcKnow').addEventListener('click',()=>{if(!queue.length||pos>=queue.length||!revealed)return;const id=cards[queue[pos]][0];if(!data.cardsDone.includes(id)){data.cardsDone.push(id);if(window.addScore)window.addScore(2);}persist();pos++;renderCard();updateStory();});
+ $('fcAgain').addEventListener('click',()=>{if(!queue.length||pos>=queue.length||!revealed)return;const current=queue[pos];queue.push(current);pos++;renderCard();$('fcMessage').textContent='این کارت به انتهای صف برگشت تا دوباره مرورش کنی.';});
  $('fcRestart').addEventListener('click',startCards);
  const tiers=[{min:0,max:99,name:'برنزی',icon:'🥉'},{min:100,max:249,name:'نقره‌ای',icon:'🥈'},{min:250,max:499,name:'طلایی',icon:'🥇'},{min:500,max:Infinity,name:'الماسی',icon:'💎'}];
  function scoreNow(){try{return Math.max(0,Number(JSON.parse(localStorage.getItem('molLab')||'{}').score)||0);}catch(e){return 0;}}
