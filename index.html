@@ -1121,42 +1121,70 @@ if ("serviceWorker" in navigator) {
 
 
 <script>
-/* AI provider endpoint is intentionally blank until a secure backend is deployed.
-   Never put a private API key in this public GitHub Pages file. */
+/* MOLECULA AI — offline Grade 9 chemistry knowledge assistant.
+   This is a curated educational Q&A engine, not a generative LLM. */
 (()=>{
- const endpoint="";
  const chat=document.getElementById("aiChat"),form=document.getElementById("aiForm");
  const input=document.getElementById("aiInput"),send=document.getElementById("aiSend");
  const notice=document.getElementById("aiNotice");
  if(!chat||!form||!input||!send)return;
- const history=[];
+ if(notice)notice.textContent="حالت آفلاین آموزشی فعال است؛ پاسخ‌ها از دانش‌نامهٔ علوم نهم انتخاب می‌شوند و برای کارکردن به اینترنت یا API نیاز ندارند.";
+ const knowledge=[
+  {keys:["اتم","ساختار اتم","ذرات سازنده"],answer:"اتم کوچک‌ترین ذرهٔ سازندهٔ یک عنصر است که ویژگی‌های شیمیایی آن عنصر را حفظ می‌کند. اتم از سه ذرهٔ اصلی ساخته شده است: پروتون با بار مثبت و نوترون بدون بار در هسته قرار دارند؛ الکترون با بار منفی در اطراف هسته حضور دارد. مثال: اتم کربن ۶ پروتون دارد."},
+  {keys:["پروتون","نوترون","الکترون"],answer:"سه ذرهٔ اصلی اتم این‌ها هستند:\n• پروتون: بار مثبت دارد و در هسته است.\n• نوترون: بار الکتریکی ندارد و در هسته است.\n• الکترون: بار منفی دارد و اطراف هسته قرار می‌گیرد.\nدر یک اتم خنثی، تعداد پروتون‌ها و الکترون‌ها برابر است."},
+  {keys:["عدد اتمی","شماره اتمی"],answer:"عدد اتمی برابر تعداد پروتون‌های هسته است. این عدد هویت عنصر را مشخص می‌کند. مثلاً هر اتمی که ۶ پروتون داشته باشد، کربن است. در اتم خنثی، تعداد الکترون‌ها هم با عدد اتمی برابر است."},
+  {keys:["عدد جرمی","جرم اتمی","جرمی"],answer:"در سطح علوم نهم، عدد جرمی از جمع تعداد پروتون‌ها و نوترون‌ها به دست می‌آید. مثال: اگر اتمی ۶ پروتون و ۶ نوترون داشته باشد، عدد جرمی آن ۱۲ است. فرمول: عدد جرمی = پروتون + نوترون."},
+  {keys:["عنصر و ترکیب","تفاوت عنصر","ترکیب چیست","عنصر چیست"],answer:"عنصر ماده‌ای خالص است که فقط از یک نوع اتم ساخته شده؛ مثل آهن (Fe) یا اکسیژن (O₂). ترکیب ماده‌ای خالص است که از اتصال شیمیایی دو یا چند نوع عنصر با نسبت معین تشکیل می‌شود؛ مثل آب (H₂O) که از هیدروژن و اکسیژن ساخته شده است."},
+  {keys:["مولکول آب","آب چگونه","h2o","آب چیست"],answer:"هر مولکول آب از ۲ اتم هیدروژن و ۱ اتم اکسیژن تشکیل شده است؛ به همین دلیل فرمول آن H₂O است. عدد کوچک ۲ کنار H یعنی دو اتم هیدروژن داریم؛ برای اکسیژن عددی نوشته نشده، پس یک اتم اکسیژن داریم."},
+  {keys:["مولکول چیست","مولکول"],answer:"مولکول از اتصال شیمیایی دو یا چند اتم به وجود می‌آید. اتم‌ها می‌توانند یکسان باشند، مثل O₂، یا متفاوت باشند، مثل H₂O. پس هر مولکول از اتم‌ها ساخته شده است."},
+  {keys:["پیوند شیمیایی","پیوند"],answer:"پیوند شیمیایی نیرویی است که اتم‌ها را کنار هم نگه می‌دارد و باعث تشکیل مولکول یا ترکیب می‌شود. اتم‌ها با پیوند خوردن می‌توانند به حالت پایدارتر برسند. نمونهٔ ساده: اتصال دو اتم هیدروژن به یک اتم اکسیژن در آب."},
+  {keys:["مخلوط چیست","مخلوط","ماده خالص"],answer:"مادهٔ خالص ترکیب یا عنصری با ترکیب و ویژگی مشخص است؛ مثل آب خالص یا آهن. مخلوط از کنار هم قرار گرفتن دو یا چند ماده بدون تشکیل مادهٔ جدید ساخته می‌شود؛ مثل آب‌نمک و هوا. اجزای بسیاری از مخلوط‌ها را می‌توان با روش‌های فیزیکی جدا کرد."},
+  {keys:["محلول","حل شونده","حلال","حل شدن"],answer:"محلول نوعی مخلوط همگن است. حلال ماده‌ای است که معمولاً مقدار بیشتری دارد و حل‌شونده در آن پخش می‌شود. در آب‌نمک، آب حلال و نمک حل‌شونده است. محلول در همهٔ قسمت‌ها ترکیب یکنواختی دارد."},
+  {keys:["تغییر شیمیایی","واکنش شیمیایی","تغییر فیزیکی","تغییر فیزیکی و شیمیایی"],answer:"در تغییر فیزیکی، جنس ماده عوض نمی‌شود؛ مثل خرد شدن قند یا ذوب شدن یخ. در تغییر شیمیایی، ماده یا مواد تازه‌ای با ویژگی‌های جدید به وجود می‌آیند؛ مثل زنگ زدن آهن یا سوختن چوب."},
+  {keys:["نشانه واکنش","نشانه های واکنش","رسوب","گاز","تغییر رنگ"],answer:"نشانه‌های احتمالی واکنش شیمیایی شامل تولید گاز، تشکیل رسوب، تغییر رنگ، آزاد یا جذب شدن گرما و نور است. البته هر تغییر رنگ یا ایجاد حبابی الزاماً به معنی واکنش شیمیایی نیست؛ باید شرایط را هم بررسی کرد."},
+  {keys:["قانون پایستگی جرم","پایستگی جرم"],answer:"طبق قانون پایستگی جرم، در یک واکنش شیمیایی در سامانهٔ بسته، مجموع جرم واکنش‌دهنده‌ها با مجموع جرم فرآورده‌ها برابر است. یعنی ماده از بین نمی‌رود و از هیچ به وجود نمی‌آید؛ اتم‌ها فقط دوباره آرایش پیدا می‌کنند."},
+  {keys:["فرمول شیمیایی","خواندن فرمول","زیروند"],answer:"فرمول شیمیایی نوع و تعداد اتم‌های سازندهٔ ماده را نشان می‌دهد. در H₂O عدد ۲ یعنی دو اتم هیدروژن و نبودن عدد کنار O یعنی یک اتم اکسیژن. عددی که جلوی فرمول می‌آید، تعداد مولکول‌ها را نشان می‌دهد؛ مثلاً 2H₂O یعنی دو مولکول آب."},
+  {keys:["فلز و نافلز","فلزها","نافلزها"],answer:"فلزها معمولاً رسانای خوب گرما و برق‌اند، جلای فلزی دارند و اغلب چکش‌خوارند؛ مانند مس و آهن. نافلزها معمولاً رسانایی کمتری دارند و ویژگی‌های متنوعی نشان می‌دهند؛ مانند گوگرد و اکسیژن. این‌ها ویژگی‌های عمومی‌اند و استثنا هم وجود دارد."},
+  {keys:["رسانایی","رسانای برق","رسانای گرما","هدایت الکتریکی"],answer:"رسانایی الکتریکی یعنی توانایی عبور جریان برق از ماده. بسیاری از فلزها مانند مس رسانای خوب برق هستند؛ اما موادی مانند پلاستیک و لاستیک معمولاً نارسانا هستند. آب خالص رسانایی بسیار کمی دارد، ولی آب دارای یون‌های حل‌شده می‌تواند برق را هدایت کند."},
+  {keys:["پلیمر","بسپار","پلاستیک","درشت مولکول"],answer:"پلیمر یا بسپار مولکول بسیار بزرگی است که از اتصال واحدهای کوچک‌تر و تکرارشونده به نام مونومر ساخته می‌شود. پلاستیک‌ها، بسیاری از الیاف و موادی مانند نشاسته و پروتئین نمونه‌هایی از مواد پلیمری طبیعی یا مصنوعی‌اند."},
+  {keys:["جدول تناوبی","جدول عناصر"],answer:"جدول تناوبی عناصر را بر اساس افزایش عدد اتمی مرتب می‌کند. هر خانه معمولاً نماد عنصر، نام آن و عدد اتمی را نشان می‌دهد. عنصرهای یک ستون (گروه) معمولاً برخی ویژگی‌های شیمیایی مشابهی دارند."},
+  {keys:["هیدروژن","اکسیژن","کربن","نیتروژن","سدیم","کلر"],answer:"این نام یکی از عنصرهای جدول تناوبی است. برای شناخت هر عنصر باید نماد و عدد اتمی آن را بدانیم: هیدروژن H با عدد اتمی ۱، کربن C با ۶، نیتروژن N با ۷، اکسیژن O با ۸، سدیم Na با ۱۱ و کلر Cl با ۱۷."},
+  {keys:["اسید و باز","اسید","باز چیست","ph","پی اچ"],answer:"اسیدها و بازها دو گروه از مواد با ویژگی‌های متفاوت‌اند. در تعریف ساده، محلول اسیدی pH کمتر از ۷ و محلول بازی pH بیشتر از ۷ دارد؛ محلول خنثی مانند آب خالص در شرایط معمول pH نزدیک ۷ دارد. مواد ناشناخته را هرگز نچش و بدون نظارت آزمایش نکن."},
+  {keys:["چگالی","جرم حجمی"],answer:"چگالی نشان می‌دهد در حجم معینی از یک ماده چه مقدار جرم وجود دارد. فرمول آن چگالی = جرم ÷ حجم است. اگر دو جسم حجم یکسان داشته باشند، جسمی که جرم بیشتری دارد چگال‌تر است."},
+  {keys:["سلام","درود","خوبی","چه خبر"],answer:"سلام دانشمند جوان! 👋 آماده‌ام دربارهٔ علوم و شیمی پایه نهم با هم یاد بگیریم. سؤالت رو بپرس؛ سعی می‌کنم ساده و با مثال توضیح بدم."},
+  {keys:["ممنون","مرسی","متشکرم"],answer:"خواهش می‌کنم! 🧪 هر وقت آماده بودی سؤال بعدی رو بپرس."}
+ ];
+ function normalize(s){
+  return String(s||"").toLowerCase().replace(/[\u064B-\u065F\u0670]/g,"").replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[؟?!.,،؛:()\-]/g," ").replace(/\s+/g," ").trim();
+ }
+ function answerQuestion(q){
+  const n=normalize(q);
+  if(n.length<2)return "سؤالت خیلی کوتاهه؛ لطفاً کمی واضح‌تر بنویس.";
+  let best=null,bestScore=0;
+  for(const item of knowledge){
+   let score=0;
+   for(const key of item.keys){const k=normalize(key);if(n.includes(k))score+=Math.max(1,k.split(" ").length);}
+   if(score>bestScore){bestScore=score;best=item;}
+  }
+  if(best&&bestScore>0)return best.answer+"\n\nاگر دوست داری، می‌تونم همین مبحث رو با یک مثال یا سؤال امتحانی هم تمرین کنم.";
+  return "این سؤال در دانش‌نامهٔ فعلی علوم نهم من پیدا نشد و نمی‌خوام جواب اشتباه بدم. 🤔\n\nلطفاً سؤال رو با واژه‌های دقیق‌تر بنویس؛ مثلاً «عدد جرمی چطور حساب می‌شود؟» یا «تفاوت تغییر فیزیکی و شیمیایی چیست؟»\n\nمن فعلاً فقط برای مباحث آموزشی علوم و شیمی پایه نهم تنظیم شده‌ام.";
+ }
  function bubble(role,text){
-   const row=document.createElement("div");row.className="ai-message "+(role==="user"?"user":"assistant");
-   const avatar=document.createElement("span");avatar.className="ai-avatar";avatar.textContent=role==="user"?"👤":"🧠";
-   const body=document.createElement("div");body.className="ai-bubble";
-   if(role!=="user"){const name=document.createElement("b");name.textContent="مولکولا AI";body.appendChild(name);}
-   const p=document.createElement("p");p.textContent=text;body.appendChild(p);row.append(avatar,body);chat.appendChild(row);chat.scrollTop=chat.scrollHeight;return row;
+  const row=document.createElement("div");row.className="ai-message "+(role==="user"?"user":"assistant");
+  const avatar=document.createElement("span");avatar.className="ai-avatar";avatar.textContent=role==="user"?"👤":"🧠";
+  const body=document.createElement("div");body.className="ai-bubble";
+  if(role!=="user"){const name=document.createElement("b");name.textContent="مولکولا AI";body.appendChild(name);}
+  const p=document.createElement("p");p.style.whiteSpace="pre-line";p.textContent=text;body.appendChild(p);
+  row.append(avatar,body);chat.appendChild(row);chat.scrollTop=chat.scrollHeight;return row;
  }
  document.getElementById("aiSuggestions")?.addEventListener("click",e=>{
-   const b=e.target.closest("[data-prompt]");if(!b)return;input.value=b.dataset.prompt;input.focus();
+  const b=e.target.closest("[data-prompt]");if(!b)return;input.value=b.dataset.prompt;input.focus();
  });
- form.addEventListener("submit",async e=>{
-   e.preventDefault();const question=input.value.trim();if(!question)return;
-   bubble("user",question);input.value="";send.disabled=true;
-   if(!endpoint){
-     bubble("assistant","سؤال خوبی پرسیدی! رابط گفتگو آماده است، اما برای اینکه بتوانم پاسخ تازه و هوشمند تولید کنم، باید سرویس AI به یک بک‌اند امن متصل شود. این اتصال هنوز انجام نشده؛ کلید محرمانه نباید داخل کد سایت قرار بگیرد.");
-     send.disabled=false;return;
-   }
-   const loading=bubble("assistant","دارم سؤال را بررسی می‌کنم…");
-   try{
-     const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:question,history})});
-     if(!response.ok)throw new Error("HTTP "+response.status);
-     const data=await response.json();const answer=String(data.reply||data.message||data.output||"پاسخی دریافت نشد.");
-     loading.querySelector("p").textContent=answer;
-     history.push({role:"user",content:question},{role:"assistant",content:answer});
-     if(history.length>16)history.splice(0,history.length-16);
-   }catch(err){loading.querySelector("p").textContent="فعلاً ارتباط با سرویس برقرار نشد. کمی بعد دوباره امتحان کن.";}
-   finally{send.disabled=false;input.focus();}
+ form.addEventListener("submit",e=>{
+  e.preventDefault();const question=input.value.trim();if(!question)return;
+  bubble("user",question);input.value="";send.disabled=true;
+  const response=answerQuestion(question);
+  window.setTimeout(()=>{bubble("assistant",response);send.disabled=false;input.focus();},180);
  });
 })();
 </script>
