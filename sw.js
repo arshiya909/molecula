@@ -11,6 +11,15 @@ self.addEventListener("activate", event => {
     caches.keys()
       .then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))))
       .then(() => self.clients.claim())
+      // Reload open app windows once so even older installed copies switch to the new build.
+      .then(() => self.clients.matchAll({ type: "window", includeUncontrolled: true }))
+      .then(windows => Promise.all(windows.map(client => {
+        try {
+          const clientUrl = new URL(client.url);
+          if (clientUrl.origin === self.location.origin) return client.navigate(client.url);
+        } catch (_) {}
+        return Promise.resolve();
+      })))
   );
 });
 
