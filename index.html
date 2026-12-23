@@ -309,6 +309,22 @@ body{background:radial-gradient(ellipse at 12% 0%,#dbeafe 0%,#f8fbff 52%,#eaf3ff
 .element-detail p{color:#c1d2e6;font-size:13px;margin-top:5px}
 @media(max-width:680px){.atom-lab-grid,.molecule-lab-result{grid-template-columns:1fr}.periodic-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.atom-canvas{min-height:220px}}
 @media(max-width:390px){.periodic-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Daily missions — bright Molecula theme */
+.mission-box{margin-top:14px;padding:15px;border:1px solid #bfdbfe;border-radius:16px;background:linear-gradient(145deg,#fff,#eff6ff);color:#172554;box-shadow:0 6px 20px #2563eb0d}
+.mission-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;color:#1e3a8a}
+.mission-heading span{font-size:11px;color:#2563eb;background:#dbeafe;border-radius:20px;padding:5px 9px;font-weight:800}
+.mission-list{display:grid;gap:8px}
+.mission-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 11px;background:#fff;border:1px solid #dbeafe;border-radius:12px}
+.mission-main{display:flex;align-items:center;gap:9px;min-width:0}
+.mission-icon{width:32px;height:32px;flex:0 0 32px;display:grid;place-items:center;border-radius:10px;background:#eff6ff;font-size:17px}
+.mission-title{font-size:12px;font-weight:800;color:#1e3a8a}
+.mission-progress{font-size:10px;color:#64748b;margin-top:3px}
+.mission-reward{font-size:11px;font-weight:900;color:#b45309;white-space:nowrap}
+.mission-item.done{border-color:#86efac;background:#f0fdf4}
+.mission-item.done .mission-icon{background:#dcfce7}
+.mission-item.done .mission-title{color:#15803d}
+.mission-foot{font-size:10px;color:#64748b;margin-top:9px}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -469,7 +485,7 @@ body{background:radial-gradient(ellipse at 12% 0%,#dbeafe 0%,#f8fbff 52%,#eaf3ff
 </div>
 <button class="challenge-btn" id="challengeInfoBtn">جزئیات</button>
 </div>
-<div class="badge-row" id="badgeRow"></div>
+<div class="mission-box" id="missionBox"><div class="mission-heading"><b>🎯 مأموریت‌های امروز</b><span id="missionSummary">۰ از ۳ کامل</span></div><div class="mission-list" id="missionList"></div><p class="mission-foot">با تکمیل هر مأموریت، ۱۰ امتیاز اضافه می‌گیری.</p></div><div class="badge-row" id="badgeRow"></div>
 </div>
 </div>
 <div class="panel" id="moleculeResultPanel">
@@ -581,6 +597,7 @@ const ene=['','','اتن (اتیلن)','پروپن (پروپیلن)','بوتن',
 const yne=['','','اتین (استیلن)','پروپین','بوتین','پنتین','هگزین','هپتین','اوکتین','نونین','دکین','آندکین','دودکین'];
 let playerName='',score=0,builds=0,quizUnlocked=false,currentQ=null,qIndex=0,builtSet=new Set(),lastKey='';
 let level=1, ownedThemes=['default'], activeTheme='default';
+let missionDay='',missionProgress={build:0,quiz:0,challenge:0},missionClaimed=[];
 let earnedBadges=[], quizCorrect=0, dailyDone='', raceActive=false, raceTime=0, racePoints=0, raceInterval=null, certShown=false;
 const BADGES=[
 {id:'first',name:'اولین مولکول',emoji:'🧪',check:()=>builds>=1},
@@ -608,7 +625,7 @@ const THEMES=[
 {id:'ocean',name:'اقیانوس',emoji:'🌊',price:30,desc:'آبی عمیق',cls:'theme-ocean'}
 ];
 function saveProgress(){
-try{localStorage.setItem('molLab',JSON.stringify({playerName,score,builds,quizUnlocked,level,ownedThemes,activeTheme,built:[...builtSet],earnedBadges,quizCorrect,dailyDone,certShown,racePoints}));}catch(e){}
+try{localStorage.setItem('molLab',JSON.stringify({playerName,score,builds,quizUnlocked,level,ownedThemes,activeTheme,built:[...builtSet],earnedBadges,quizCorrect,dailyDone,certShown,racePoints,missionDay,missionProgress,missionClaimed}));}catch(e){}
 }
 function loadProgress(){
 try{
@@ -618,6 +635,7 @@ playerName=d.playerName||'';score=d.score||0;builds=d.builds||0;quizUnlocked=!!d
 level=d.level||1;ownedThemes=d.ownedThemes||['default'];activeTheme=d.activeTheme||'default';
 if(d.built)builtSet=new Set(d.built);
 earnedBadges=d.earnedBadges||[];quizCorrect=d.quizCorrect||0;dailyDone=d.dailyDone||'';certShown=!!d.certShown;racePoints=d.racePoints||0;
+missionDay=d.missionDay||'';missionProgress=d.missionProgress||{build:0,quiz:0,challenge:0};missionClaimed=d.missionClaimed||[];
 return !!playerName;
 }catch(e){return false;}
 }
@@ -672,12 +690,20 @@ const done=dailyDone===todayKey();
 txt.textContent=done ? ('✓ انجام شد: '+ch.name) : ('بساز: '+ch.name+' (C='+fa(ch.c)+' ، H='+fa(ch.h)+') · پاداش +۱۵');
 if(box){box.classList.toggle('done',done);}
 }
+const DAILY_MISSIONS=[
+{id:'build',icon:'🧪',title:'یک مولکول جدید بساز',target:1,unit:'مولکول'},
+{id:'quiz',icon:'🧠',title:'به ۲ سؤال درست پاسخ بده',target:2,unit:'پاسخ'},
+{id:'challenge',icon:'🏆',title:'چالش روزانه را کامل کن',target:1,unit:'چالش'}
+];
+function ensureMissionDay(){const today=todayKey();if(missionDay!==today){missionDay=today;missionProgress={build:0,quiz:0,challenge:0};missionClaimed=[];}if(!missionProgress||typeof missionProgress!=='object')missionProgress={build:0,quiz:0,challenge:0};if(!Array.isArray(missionClaimed))missionClaimed=[];}
+function updateMissionUI(){const list=$('missionList');if(!list)return;ensureMissionDay();let completed=0;list.innerHTML=DAILY_MISSIONS.map(m=>{const count=Math.min(m.target,Number(missionProgress[m.id])||0);const done=missionClaimed.includes(m.id);if(done)completed++;return '<div class="mission-item '+(done?'done':'')+'"><div class="mission-main"><span class="mission-icon">'+(done?'✓':m.icon)+'</span><div><div class="mission-title">'+m.title+'</div><div class="mission-progress">'+(done?'تکمیل شد':fa(count)+' از '+fa(m.target)+' '+m.unit)+'</div></div></div><span class="mission-reward">'+(done?'دریافت شد':'+۱۰ ⭐')+'</span></div>';}).join('');const summary=$('missionSummary');if(summary)summary.textContent=fa(completed)+' از ۳ کامل';}
+function progressMission(id,amount=1){ensureMissionDay();const mission=DAILY_MISSIONS.find(m=>m.id===id);if(!mission||missionClaimed.includes(id))return;missionProgress[id]=Math.min(mission.target,(Number(missionProgress[id])||0)+amount);if(missionProgress[id]>=mission.target){missionClaimed.push(id);updateMissionUI();toast('🎉 مأموریت کامل شد: '+mission.title+' · +۱۰ امتیاز');addScore(10);}else updateMissionUI();saveProgress();}
 function tryCompleteDaily(c,h){
 const ch=getDailyChallenge();
 if(dailyDone===todayKey())return;
 if(c===ch.c && h===ch.h){
 dailyDone=todayKey();
-addScore(15);
+addScore(15);progressMission('challenge');
 toast('📅 چالش روزانه کامل شد! +۱۵');
 updateChallengeUI();
 checkBadges();
@@ -742,7 +768,7 @@ if(quizUnlocked){$('quizBadge').style.display='inline';}
 $('intro').classList.add('hide');
 $('intro').style.display='none';
 $('app').classList.add('show');
-renderShop();
+renderShop();updateMissionUI();
 toast('دوباره خوش اومدی '+playerName+'! 👋');
 }
 })();
@@ -767,7 +793,7 @@ const key=c+'-'+h+'-'+o;
 if(key===lastKey){return;}
 lastKey=key;
 const isNew=!builtSet.has(key);
-if(isNew){builtSet.add(key);builds++;}
+if(isNew){builtSet.add(key);builds++;progressMission('build');}
 $('buildBar').style.width=Math.min(100,(builds/2)*100)+'%';
 if(isNew){
 if(builds===1){$('buildHint').textContent='عالی '+playerName+'! یک مولکول جدید دیگه بساز تا آزمون باز بشه.';addScore(5);toast('🎉 +۵ امتیاز · ساخت جدید');tryCompleteDaily(c,h);if($('liveHint'))$('liveHint').textContent='آفرین! مولکول جدید ثبت شد و امتیاز گرفتی';}
@@ -779,7 +805,7 @@ $('build').onclick=build;
 const questions=[{q:'فرمول عمومی آلکان‌ها کدام است؟',opts:['CₙH₂ₙ₊₂','CₙH₂ₙ','CₙH₂ₙ₋₂','CₙHₙ'],ans:0},{q:'فرمول عمومی آلکن‌ها کدام است؟',opts:['CₙH₂ₙ₊₂','CₙH₂ₙ','CₙH₂ₙ₋₂','CₙHₙ'],ans:1},{q:'فرمول عمومی آلکین‌ها کدام است؟',opts:['CₙH₂ₙ₊₂','CₙH₂ₙ','CₙH₂ₙ₋₂','CₙHₙ'],ans:2},{q:'نام مولکول C₃H₈ چیست؟',opts:['پروپان','پروپن','پروپین','بوتان'],ans:0},{q:'نام مولکول C₂H₄ چیست؟',opts:['اتان','اتن (اتیلن)','اتین','متان'],ans:1},{q:'نام مولکول C₂H₂ چیست؟',opts:['اتان','اتن','اتین (استیلن)','پروپان'],ans:2},{q:'متان چند اتم هیدروژن دارد؟',opts:['۲','۳','۴','۶'],ans:2},{q:'در آلکان‌ها نوع پیوند کربن-کربن چگونه است؟',opts:['یگانه','دوگانه','سه‌گانه','چهارگانه'],ans:0},{q:'کدام مولکول آلکن است؟',opts:['C₃H₈','C₂H₄','C₂H₆','CH₄'],ans:1},{q:'کدام مولکول آلکین است؟',opts:['C₂H₆','C₂H₄','C₂H₂','C₃H₈'],ans:2},{q:'فرمول مولکولی بوتان چیست؟',opts:['C₄H₁₀','C₄H₈','C₄H₆','C₃H₈'],ans:0},{q:'هر کربن حداکثر چند پیوند تشکیل می‌دهد؟',opts:['۲','۳','۴','۵'],ans:2},{q:'نام C₅H₁₂ چیست؟',opts:['پنتان','پنتن','پنتین','بوتان'],ans:0},{q:'اتیلن (اتن) چه کاربردی دارد؟',opts:['سوخت اصلی','ماده اولیه پلاستیک‌ها','گاز نجیب','اسید'],ans:1},{q:'ساده‌ترین هیدروکربن کدام است؟',opts:['اتان','متان','پروپان','اتن'],ans:1}];
 function shuffle(a){return a.map(v=>({v,s:Math.random()})).sort((x,y)=>x.s-y.s).map(x=>x.v);}
 function pickQuestion(){return questions[Math.floor(Math.random()*questions.length)];}
-function renderQuestion(target,qObj){const {q,opts,ans}=qObj;const area=target==='mini'?{text:$('qText'),opts:$('qOpts'),feed:$('qFeed'),next:$('nextQ'),num:$('qNum')}:{text:$('mainQText'),opts:$('mainQOpts'),feed:$('mainQFeed'),next:$('mainNextQ'),num:$('mainQNum')};area.text.textContent=q;area.feed.className='feedback';area.feed.style.display='none';area.next.classList.remove('show');area.num.textContent='سوال '+fa(++qIndex);const order=shuffle([0,1,2,3]);area.opts.innerHTML='';order.forEach(i=>{const btn=document.createElement('button');btn.className='q-opt';btn.textContent=opts[i];btn.onclick=()=>{[...area.opts.children].forEach(b=>b.disabled=true);if(i===ans){btn.classList.add('correct');playReward();area.feed.textContent=`آفرین ${playerName}! درست بود 🎉`;area.feed.className='feedback ok';quizCorrect++;addScore(10);toast('+۱۰ امتیاز');confetti();checkBadges();}else{playWrong();btn.classList.add('wrong');const correctBtn=[...area.opts.children][order.indexOf(ans)];if(correctBtn)correctBtn.classList.add('correct');area.feed.textContent='اشتباه بود. پاسخ درست مشخص شده.';area.feed.className='feedback bad';toast('این بار نشد، ادامه بده!',true);}area.next.classList.add('show');};area.opts.appendChild(btn);});}
+function renderQuestion(target,qObj){const {q,opts,ans}=qObj;const area=target==='mini'?{text:$('qText'),opts:$('qOpts'),feed:$('qFeed'),next:$('nextQ'),num:$('qNum')}:{text:$('mainQText'),opts:$('mainQOpts'),feed:$('mainQFeed'),next:$('mainNextQ'),num:$('mainQNum')};area.text.textContent=q;area.feed.className='feedback';area.feed.style.display='none';area.next.classList.remove('show');area.num.textContent='سوال '+fa(++qIndex);const order=shuffle([0,1,2,3]);area.opts.innerHTML='';order.forEach(i=>{const btn=document.createElement('button');btn.className='q-opt';btn.textContent=opts[i];btn.onclick=()=>{[...area.opts.children].forEach(b=>b.disabled=true);if(i===ans){btn.classList.add('correct');playReward();area.feed.textContent=`آفرین ${playerName}! درست بود 🎉`;area.feed.className='feedback ok';quizCorrect++;addScore(10);progressMission('quiz');toast('+۱۰ امتیاز');confetti();checkBadges();}else{playWrong();btn.classList.add('wrong');const correctBtn=[...area.opts.children][order.indexOf(ans)];if(correctBtn)correctBtn.classList.add('correct');area.feed.textContent='اشتباه بود. پاسخ درست مشخص شده.';area.feed.className='feedback bad';toast('این بار نشد، ادامه بده!',true);}area.next.classList.add('show');};area.opts.appendChild(btn);});}
 function showMiniQuiz(){$('miniQuiz').classList.add('show');currentQ=pickQuestion();renderQuestion('mini',currentQ);$('miniQuiz').scrollIntoView({behavior:'smooth',block:'nearest'});}
 $('nextQ').onclick=()=>{currentQ=pickQuestion();renderQuestion('mini',currentQ);};
 $('startQuiz').onclick=()=>{$('startQuiz').style.display='none';$('mainQuiz').style.display='block';qIndex=0;currentQ=pickQuestion();renderQuestion('main',currentQ);};
@@ -816,7 +842,7 @@ toast('تم عوض شد ✨');
 };
 
 tables();selectMol(0);
-renderShop();updateLevelUI();
+renderShop();updateLevelUI();updateMissionUI();
 
 (function boot(){
 if(loadProgress()){
