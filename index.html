@@ -534,6 +534,7 @@ body{background:radial-gradient(ellipse at 12% 0%,#dbeafe 0%,#f8fbff 52%,#eaf3ff
 
 <button class="tab" data-tab="flashcards">فلش‌کارت هوشمند 🗂️</button>
 <button class="tab" data-tab="league">لیگ من 🏅</button>
+<button class="tab" data-tab="onlineLeaderboard">رتبه‌بندی آنلاین 🏆</button>
 <button class="tab" data-tab="storyMode">مأموریت داستانی 🧭</button>
 <button class="tab" data-tab="virtualLab">آزمایشگاه مجازی 🧪</button>
 </nav>
@@ -619,6 +620,29 @@ body{background:radial-gradient(ellipse at 12% 0%,#dbeafe 0%,#f8fbff 52%,#eaf3ff
   <p class="note" id="leagueNext">برای رسیدن به لیگ بعدی تلاش کن!</p>
   <div class="cards" id="leagueTiers" style="margin-top:14px"></div>
   <button class="advanced-btn" id="leagueRefresh" type="button">به‌روزرسانی لیگ ↻</button>
+ </div>
+</section>
+<section class="view" id="onlineLeaderboard">
+ <div class="panel">
+  <h2>🏆 رتبه‌بندی آنلاین مولکولا</h2>
+  <p class="hint">امتیاز دانش‌آموزان مولکولا را به‌صورت آنلاین ببین و با بقیه رقابت کن.</p>
+  <div class="field">
+   <label for="onlinePlayerName">نام نمایشی شما (حداکثر ۲۰ حرف)</label>
+   <input id="onlinePlayerName" maxlength="20" autocomplete="nickname" placeholder="مثلاً دانشمند مولکولا">
+  </div>
+  <div class="fields">
+   <button class="primary" id="onlineSaveName" type="button">ثبت نام و امتیاز من</button>
+   <button class="advanced-btn" id="onlineRefresh" type="button">به‌روزرسانی ↻</button>
+  </div>
+  <div class="note" id="onlineLeaderboardStatus" role="status" aria-live="polite">در حال آماده‌سازی اتصال امن...</div>
+  <div class="advanced-stat" style="margin:14px 0">
+   <b id="onlineMyScore">۰</b><small>امتیاز ثبت‌شده من</small>
+  </div>
+  <h3>۱۰ دانشمند برتر</h3>
+  <div id="onlineLeaderboardList" class="cards" style="margin-top:12px">
+   <div class="note">هنوز اطلاعاتی دریافت نشده است.</div>
+  </div>
+  <p class="hint">رتبه‌ها با امتیاز ثبت‌شده در حساب ناشناس این دستگاه به‌روزرسانی می‌شوند. پاک‌کردن داده‌های مرورگر ممکن است شناسه ناشناس را از بین ببرد.</p>
  </div>
 </section>
 <section class="view" id="storyMode">
@@ -1665,5 +1689,116 @@ if ("serviceWorker" in navigator) {
   startCards();refreshLeague();updateStory();
 })();
 </script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getDatabase, ref, set, onValue, query, orderByChild, limitToLast, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyAU5CrszsCQZ_dI7YsaBTj1avu5xBmLZH4",
+ authDomain: "worldwarf2.firebaseapp.com",
+ databaseURL: "https://worldwarf2-default-rtdb.asia-southeast1.firebasedatabase.app",
+ projectId: "worldwarf2",
+ storageBucket: "worldwarf2.firebasestorage.app",
+ messagingSenderId: "809792350546",
+ appId: "1:809792350546:web:3a1ff757369d8918f7b28b",
+ measurementId: "G-1F22X08H9H"
+};
+const $ = id => document.getElementById(id);
+const status = message => { if($("onlineLeaderboardStatus")) $("onlineLeaderboardStatus").textContent=message; };
+const fa = value => Number(value||0).toLocaleString("fa-IR");
+const readProgress = () => { try { return JSON.parse(localStorage.getItem("molLab")||"{}"); } catch (_) { return {}; } };
+const cleanName = value => String(value||"").replace(/[<>\u0000-\u001f]/g,"").trim().slice(0,20);
+let auth, db, currentUid=null, writeTimer=null, latestRows=[];
+
+function showRows(rows){
+ const host=$("onlineLeaderboardList");
+ if(!host) return;
+ if(!rows.length){host.innerHTML='<div class="note">هنوز بازیکنی امتیازش را ثبت نکرده است. اولین نفر باش! 🌟</div>';return;}
+ host.replaceChildren();
+ rows.forEach((entry,index)=>{
+  const card=document.createElement("div");
+  card.className="note";
+  card.style.cssText="display:flex;align-items:center;justify-content:space-between;gap:12px;margin:7px 0";
+  const left=document.createElement("strong");
+  left.textContent=(index===0?"🥇 ":index===1?"🥈 ":index===2?"🥉 ":fa(index+1)+" ") + cleanName(entry.name||"دانشمند");
+  const right=document.createElement("b");
+  right.textContent=fa(entry.score)+" امتیاز";
+  card.append(left,right);
+  host.append(card);
+ });
+}
+function localData(){
+ const p=readProgress();
+ return {name:cleanName($("onlinePlayerName")?.value||p.playerName||""),score:Math.max(0,Math.floor(Number(p.score)||0))};
+}
+async function publishScore(){
+ if(!currentUid) return;
+ const data=localData();
+ $("onlineMyScore").textContent=fa(data.score);
+ if(!data.name){status("برای ثبت در رتبه‌بندی، نام نمایشی‌ات را وارد کن و «ثبت نام و امتیاز من» را بزن.");return;}
+ try{
+  await set(ref(db,"leaderboard/"+currentUid),{name:data.name,score:data.score,updatedAt:serverTimestamp()});
+  status("امتیاز شما با موفقیت در رتبه‌بندی آنلاین ثبت شد. ✅");
+ }catch(error){showError(error);}
+}
+function schedulePublish(){
+ clearTimeout(writeTimer);
+ writeTimer=setTimeout(publishScore,900);
+}
+function showError(error){
+ const code=error?.code||"";
+ if(code.includes("operation-not-allowed")) status("ورود ناشناس فعال نیست. در Firebase Console بخش Authentication، روش Anonymous را فعال کن.");
+ else if(code.includes("permission-denied")||code.includes("PERMISSION_DENIED")) status("دسترسی دیتابیس رد شد. قوانین Realtime Database را مطابق راهنمای تنظیمات منتشر کن.");
+ else if(code.includes("network")||code.includes("unavailable")||code.includes("timeout")) status("به سرور Firebase وصل نشدیم. ممکن است اینترنت یا دسترسی شبکه به Firebase محدود باشد؛ اتصال را با اینترنت دیگری هم امتحان کن.");
+ else status("خطای Firebase: "+(error?.message||code||"نامشخص"));
+}
+async function start(){
+ try{
+  const app=initializeApp(firebaseConfig);
+  auth=getAuth(app);
+  db=getDatabase(app);
+  status("در حال اتصال به Firebase و ورود ناشناس...");
+  const credential=await signInAnonymously(auth);
+  currentUid=credential.user.uid;
+  window.__moleculaFirebaseReady=true;
+  const leaderboardQuery=query(ref(db,"leaderboard"),orderByChild("score"),limitToLast(100));
+  onValue(leaderboardQuery,snapshot=>{
+   const values=[];
+   snapshot.forEach(child=>values.push(child.val()||{}));
+   values.sort((a,b)=>(Number(b.score)||0)-(Number(a.score)||0));
+   latestRows=values.slice(0,10);
+   showRows(latestRows);
+   status("اتصال برقرار است؛ رتبه‌ها به‌صورت زنده به‌روزرسانی می‌شوند. 🟢");
+  },showError);
+  const p=readProgress();
+  $("onlinePlayerName").value=cleanName(p.playerName||"");
+  $("onlineMyScore").textContent=fa(p.score||0);
+  await publishScore();
+ }catch(error){showError(error);}
+}
+$("onlineSaveName")?.addEventListener("click",()=>{
+ const name=cleanName($("onlinePlayerName").value);
+ if(!name){status("لطفاً یک نام نمایشی وارد کن.");return;}
+ const p=readProgress();p.playerName=name;
+ try{localStorage.setItem("molLab",JSON.stringify(p));}catch(_){}
+ $("onlinePlayerName").value=name;
+ publishScore();
+});
+$("onlineRefresh")?.addEventListener("click",()=>{if(currentUid)publishScore();else status("هنوز اتصال برقرار نشده است.");});
+window.addEventListener("molecula:progress",schedulePublish);
+const initial=readProgress();
+if($("onlinePlayerName")) $("onlinePlayerName").value=cleanName(initial.playerName||"");
+start();
+</script>
+<script>
+setTimeout(()=>{
+ if(!window.__moleculaFirebaseReady){
+  const el=document.getElementById("onlineLeaderboardStatus");
+  if(el && /آماده‌سازی|در حال اتصال/.test(el.textContent)) el.textContent="کتابخانه اتصال Firebase بارگذاری نشد. ممکن است دامنه gstatic.com یا سرویس Firebase در شبکه محدود باشد.";
+ }
+},15000);
+</script>
+
 </body>
 </html>
