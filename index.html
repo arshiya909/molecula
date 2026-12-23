@@ -403,6 +403,26 @@ body{background:radial-gradient(ellipse at 12% 0%,#dbeafe 0%,#f8fbff 52%,#eaf3ff
 .molecule3d-legend i{width:12px;height:12px;border-radius:50%;display:inline-block}
 @media(max-width:600px){.molecule3d-stage{height:300px}.molecule3d-atom{width:38px;height:38px;margin:-19px 0 0 -19px}.molecule3d-atom.H{width:27px;height:27px;margin:-13px 0 0 -13px}}
 
+
+/* MOLECULA: new learning features */
+#fcCard{background:linear-gradient(145deg,#163452,#10243a);border:1px solid #54e4df55;color:var(--text);cursor:pointer;border-radius:18px}
+#fcCard:focus-visible,.tab:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#fcAnswer{color:#e8f5ff;white-space:normal}
+#fcAgain,#fcKnow{font-size:13px}
+#fcAgain{background:linear-gradient(100deg,#fbbf24,#fb923c);color:#18202a}
+#fcKnow{background:linear-gradient(100deg,#34d399,#22c55e);color:#08251b}
+.story-stage{border:1px solid #ffffff20;background:#ffffff08;border-radius:14px;padding:13px;display:flex;flex-direction:column;gap:8px}
+.story-stage.done{border-color:#2ecc7180;background:#2ecc7112}
+.story-stage.locked{opacity:.55}
+.story-stage b{color:var(--gold)}
+.story-stage small{color:var(--muted);line-height:1.8}
+.story-stage button{border:0;border-radius:10px;padding:9px;background:linear-gradient(100deg,var(--cyan),var(--blue));color:#092034;font:inherit;font-weight:800}
+#labStage{background:radial-gradient(circle,#244563,#0a192a);border:1px solid #54e4df33;border-radius:18px;position:relative;overflow:hidden}
+#labVisual{filter:drop-shadow(0 5px 12px #0008)}
+#labVisual.play{animation:labPulse 1s ease-in-out 2}
+@keyframes labPulse{50%{transform:scale(1.18) rotate(-5deg);filter:drop-shadow(0 0 20px #54e4df)}}
+@media(max-width:600px){#fcCard{min-height:160px!important}.story-stage{min-width:0}}
+
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -509,6 +529,10 @@ body{background:radial-gradient(ellipse at 12% 0%,#dbeafe 0%,#f8fbff 52%,#eaf3ff
 <button class="tab" data-tab="molecule3d">مولکول سه‌بعدی 🧬</button>
 <button class="tab" data-tab="progress">پرونده پیشرفت 📊</button>
 
+<button class="tab" data-tab="flashcards">فلش‌کارت هوشمند 🗂️</button>
+<button class="tab" data-tab="league">لیگ من 🏅</button>
+<button class="tab" data-tab="storyMode">مأموریت داستانی 🧭</button>
+<button class="tab" data-tab="virtualLab">آزمایشگاه مجازی 🧪</button>
 </nav>
 
 <section class="view" id="smartquiz">
@@ -568,6 +592,58 @@ body{background:radial-gradient(ellipse at 12% 0%,#dbeafe 0%,#f8fbff 52%,#eaf3ff
  </div>
 </section>
 
+<section class="view" id="flashcards">
+ <div class="panel">
+  <h2>🗂️ فلش‌کارت هوشمند</h2>
+  <p class="hint">کارت را بخوان، جواب را ببین و مشخص کن بلدی یا نیاز به مرور داری. کارت‌های سخت دوباره در همین نوبت برمی‌گردند.</p>
+  <div class="head"><b id="fcCounter">کارت ۱</b><span id="fcMastered">بلدم: ۰</span></div>
+  <div class="progress-track"><span id="fcBar"></span></div>
+  <button class="molcard" id="fcCard" type="button" style="display:block;width:100%;min-height:180px;text-align:center;margin:14px 0;padding:24px">
+   <small id="fcLabel">سؤال</small><div id="fcQuestion" style="font-size:21px;font-weight:900;line-height:2;margin:16px 0">برای شروع آماده‌ای؟</div><div id="fcAnswer" hidden class="note"></div><small id="fcTap">برای دیدن پاسخ لمس کن</small>
+  </button>
+  <div class="fields"><button class="primary" id="fcAgain" type="button" style="margin:0">🔁 نیاز به مرور</button><button class="primary" id="fcKnow" type="button" style="margin:0">✅ بلدم</button></div>
+  <button class="advanced-btn" id="fcRestart" type="button" style="margin-top:12px">شروع دوباره کارت‌ها ↻</button>
+  <p class="note" id="fcMessage" aria-live="polite">با هر پاسخ، کارت بعدی نمایش داده می‌شود.</p>
+ </div>
+</section>
+<section class="view" id="league">
+ <div class="panel">
+  <h2>🏅 لیگ شخصی مولکولا</h2>
+  <p class="hint">این لیگ بر اساس امتیاز ذخیره‌شده روی همین دستگاه محاسبه می‌شود؛ رتبه‌بندی آنلاین یا مقایسه با کاربران دیگر نیست.</p>
+  <div class="advanced-stat" style="margin:14px 0"><b id="leagueIcon">🥉</b><small id="leagueName">لیگ برنزی</small></div>
+  <h3 id="leaguePoints">امتیاز: ۰</h3>
+  <div class="progress-track"><span id="leagueBar"></span></div>
+  <p class="note" id="leagueNext">برای رسیدن به لیگ بعدی تلاش کن!</p>
+  <div class="cards" id="leagueTiers" style="margin-top:14px"></div>
+  <button class="advanced-btn" id="leagueRefresh" type="button">به‌روزرسانی لیگ ↻</button>
+ </div>
+</section>
+<section class="view" id="storyMode">
+ <div class="panel">
+  <h2>🧭 مأموریت داستانی: نجات آزمایشگاه</h2>
+  <p class="hint">یک اختلال علمی، آزمایشگاه مولکولا را از کار انداخته! با یادگیری مفاهیم و اجرای شبیه‌سازی‌ها، مرحله‌به‌مرحله آن را فعال کن.</p>
+  <div class="note" id="storyNarrative">پروفسور مولکولا به کمک تو نیاز دارد. اولین مأموریت را کامل کن تا درهای آزمایشگاه باز شوند.</div>
+  <div id="storyStages" class="cards" style="margin-top:14px"></div>
+  <p class="hint" id="storyProgress" style="margin-top:12px">مرحله ۱ از ۴</p>
+ </div>
+</section>
+<section class="view" id="virtualLab">
+ <div class="panel">
+  <h2>🧪 آزمایشگاه مجازی پیشرفته</h2>
+  <p class="hint">یک آزمایش انتخاب کن و اجرای شبیه‌سازی را بزن تا مشاهده، معادله و توضیح علمی را ببینی. این بخش کاملاً مجازی است؛ مواد را در دنیای واقعی با هم ترکیب نکن.</p>
+  <div class="field"><label for="virtualExperiment">انتخاب آزمایش</label><select id="virtualExperiment">
+   <option value="vinegar">سرکه و جوش‌شیرین</option><option value="neutral">خنثی‌سازی اسید و باز</option><option value="rust">زنگ‌زدن آهن</option><option value="peroxide">تجزیه آب‌اکسیژنه</option><option value="water">تشکیل مولکول آب</option>
+  </select></div>
+  <div class="molecule3d-stage" id="labStage" style="min-height:180px;display:grid;place-items:center;margin:14px 0">
+   <div id="labVisual" style="font-size:54px;text-align:center">🧫 + 🧪</div>
+   <div id="labVisualCaption" style="font-weight:800">آماده اجرای آزمایش</div>
+  </div>
+  <button class="primary" id="runExperiment" type="button">▶ اجرای شبیه‌سازی</button>
+  <div class="note" id="labObservation" aria-live="polite">پس از اجرای شبیه‌سازی، نتیجه اینجا نمایش داده می‌شود.</div>
+  <div class="note" id="labEquation" dir="ltr" style="text-align:center;font-size:17px;font-weight:900">—</div>
+  <p class="hint" id="labCount">آزمایش‌های اجراشده: ۰</p>
+ </div>
+</section>
 <section class="view" id="moleculaAI">
 <div class="panel ai-shell">
 <div class="ai-top">
@@ -1514,5 +1590,75 @@ if ("serviceWorker" in navigator) {
 
 
 
+<script>
+(()=> {
+ const $=id=>document.getElementById(id);
+ const KEY='moleculaExtraV1';
+ const data={cardsDone:[],labRuns:0,storyDone:[],experiments:{},lastLab:''};
+ try{Object.assign(data,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}
+ const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){}};
+ const fa=n=>String(n).replace(/\\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+ const cards=[
+  ['atomic-number','عدد اتمی چیست؟','تعداد پروتون‌های موجود در هسته اتم.'],
+  ['mass-number','عدد جرمی چگونه محاسبه می‌شود؟','از جمع تعداد پروتون‌ها و نوترون‌ها به دست می‌آید.'],
+  ['electron','بار الکترون چیست؟','الکترون بار منفی دارد.'],
+  ['neutral','در اتم خنثی چه رابطه‌ای برقرار است؟','تعداد پروتون‌ها با تعداد الکترون‌ها برابر است.'],
+  ['isotope','ایزوتوپ چیست؟','اتم‌های یک عنصر با تعداد پروتون برابر و تعداد نوترون متفاوت.'],
+  ['molecule','مولکول چیست؟','ذره‌ای از اتصال دو یا چند اتم با پیوند شیمیایی.'],
+  ['water','فرمول شیمیایی آب چیست؟','H₂O؛ هر مولکول آب دو اتم هیدروژن و یک اتم اکسیژن دارد.'],
+  ['mixture','مخلوط همگن چیست؟','مخلوطی که اجزای آن به طور یکنواخت پخش شده‌اند؛ مانند آب‌نمک.'],
+  ['polymer','پلیمر از چه ساخته می‌شود؟','از اتصال واحدهای کوچک‌تری به نام مونومر ساخته می‌شود.'],
+  ['chemical','نشانه‌های یک تغییر شیمیایی چیست؟','ممکن است تولید گاز، تغییر رنگ، تشکیل رسوب یا تغییر انرژی دیده شود.'],
+  ['conserve','قانون پایستگی جرم چه می‌گوید؟','در واکنش شیمیایی، مجموع جرم واکنش‌دهنده‌ها با مجموع جرم فرآورده‌ها برابر است.'],
+  ['conduct','چرا فلزها معمولاً رسانای برق‌اند؟','زیرا الکترون‌های آزاد می‌توانند در ساختار فلز حرکت کنند.']
+ ];
+ let queue=[],pos=0,revealed=false;
+ const shuffle=a=>{const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;};
+ function renderCard(){
+  if(!queue.length){$('fcQuestion').textContent='همه کارت‌های این دور تمام شدند! 🎉';$('fcAnswer').hidden=true;$('fcTap').textContent='می‌توانی دوباره شروع کنی';$('fcCounter').textContent='پایان دور';$('fcAgain').disabled=true;$('fcKnow').disabled=true;$('fcBar').style.width='100%';return;}
+  const c=cards[queue[pos]];$('fcCounter').textContent='کارت '+fa(pos+1)+' از '+fa(queue.length);$('fcMastered').textContent='بلدم: '+fa(data.cardsDone.length);$('fcQuestion').textContent=c[1];$('fcAnswer').textContent=c[2];$('fcAnswer').hidden=true;$('fcLabel').textContent='سؤال';$('fcTap').textContent='برای دیدن پاسخ لمس کن';$('fcBar').style.width=(pos/queue.length*100)+'%';revealed=false;$('fcAgain').disabled=false;$('fcKnow').disabled=false;
+ }
+ function startCards(){queue=shuffle(cards.map((_,i)=>i));pos=0;renderCard();$('fcMessage').textContent='کارت‌های این دور مخلوط شدند. کارت‌هایی که نیاز به مرور دارند دوباره می‌آیند.';}
+ $('fcCard').addEventListener('click',()=>{if(!queue.length)return;revealed=!revealed;$('fcAnswer').hidden=!revealed;$('fcLabel').textContent=revealed?'پاسخ':'سؤال';$('fcTap').textContent=revealed?'حالا بگو بلدی یا نیاز به مرور داری':'برای دیدن پاسخ لمس کن';});
+ $('fcKnow').addEventListener('click',()=>{if(!queue.length||!revealed)return;const id=cards[queue[pos]][0];if(!data.cardsDone.includes(id)){data.cardsDone.push(id);if(window.addScore)window.addScore(2);}persist();pos++;renderCard();updateStory();});
+ $('fcAgain').addEventListener('click',()=>{if(!queue.length||!revealed)return;const current=queue[pos];queue.push(current);pos++;renderCard();$('fcMessage').textContent='این کارت به انتهای صف برگشت تا دوباره مرورش کنی.';});
+ $('fcRestart').addEventListener('click',startCards);
+ const tiers=[{min:0,max:99,name:'برنزی',icon:'🥉'},{min:100,max:249,name:'نقره‌ای',icon:'🥈'},{min:250,max:499,name:'طلایی',icon:'🥇'},{min:500,max:Infinity,name:'الماسی',icon:'💎'}];
+ function scoreNow(){try{return Math.max(0,Number(JSON.parse(localStorage.getItem('molLab')||'{}').score)||0);}catch(e){return 0;}}
+ function refreshLeague(){
+  const score=scoreNow(),idx=tiers.findIndex(t=>score>=t.min&&score<=t.max),tier=tiers[idx]||tiers[0],next=tiers[idx+1];
+  $('leagueIcon').textContent=tier.icon;$('leagueName').textContent='لیگ '+tier.name;$('leaguePoints').textContent='امتیاز فعلی: '+fa(score);
+  $('leagueBar').style.width=next?Math.min(100,(score-tier.min)/(next.min-tier.min)*100)+'%':'100%';
+  $('leagueNext').textContent=next?'برای رسیدن به لیگ '+next.name+' به '+fa(Math.max(0,next.min-score))+' امتیاز دیگر نیاز داری.':'تبریک! به بالاترین لیگ رسیدی.';
+  $('leagueTiers').innerHTML=tiers.map((t,i)=>'<div class="story-stage '+(i<=idx?'done':'locked')+'"><b>'+t.icon+' لیگ '+t.name+'</b><small>'+(t.max===Infinity?'۵۰۰ امتیاز به بالا':fa(t.min)+' تا '+fa(t.max)+' امتیاز')+'</small>'+(i===idx?'<small>لیگ فعلی تو</small>':'')+'</div>').join('');
+ }
+ const stages=[
+  {title:'۱. روشن کردن هسته آزمایشگاه',desc:'سه فلش‌کارت را درست یاد بگیر.',need:()=>data.cardsDone.length>=3,goal:'۳ کارت یادگرفته‌شده',story:'عالی! هسته اصلی آزمایشگاه روشن شد. اما هنوز دستگاه واکنش‌ها خاموش است.'},
+  {title:'۲. فعال‌سازی دستگاه واکنش',desc:'دو شبیه‌سازی شیمیایی اجرا کن.',need:()=>data.labRuns>=2,goal:'۲ آزمایش مجازی',story:'دستگاه واکنش فعال شد! حالا باید دانش شیمی را برای باز کردن آرشیو بازیابی کنی.'},
+  {title:'۳. بازیابی آرشیو علمی',desc:'هشت فلش‌کارت را یاد بگیر.',need:()=>data.cardsDone.length>=8,goal:'۸ کارت یادگرفته‌شده',story:'آرشیو برگشت! آخرین مرحله، آزمایش نهایی برای راه‌اندازی کامل مرکز است.'},
+  {title:'۴. نجات آزمایشگاه',desc:'چهار شبیه‌سازی اجرا کن و دست‌کم یک آزمون هوشمند را کامل کن.',need:()=>data.labRuns>=4&&(()=>{try{return (JSON.parse(localStorage.getItem('moleculaAdvancedV1')||'{}').tests||0)>=1;}catch(e){return false;}})(),goal:'۴ آزمایش + ۱ آزمون',story:'تو آزمایشگاه مولکولا را نجات دادی! دانشمند افتخاری شدی. 🏆'}
+ ];
+ function updateStory(){
+  const done=data.storyDone.length;
+  $('storyStages').innerHTML=stages.map((st,i)=>{const complete=data.storyDone.includes(i),open=i===0||data.storyDone.includes(i-1);const ready=open&&st.need();return '<div class="story-stage '+(complete?'done':open?'':'locked')+'"><b>'+(complete?'✅ ':open?'🔓 ':'🔒 ')+st.title+'</b><small>'+st.desc+'</small><small>هدف: '+st.goal+'</small>'+(complete?'<small>مرحله تکمیل شد!</small>':open?'<button type="button" data-claim="'+i+'" '+(ready?'':'disabled')+'>'+(ready?'دریافت جایزه و ادامه':'هنوز شرایط کامل نشده')+'</button>':'<small>پس از مرحله قبلی باز می‌شود.</small>')+'</div>';}).join('');
+  $('storyProgress').textContent='مرحله '+fa(Math.min(done+1,4))+' از ۴ · '+fa(done)+' مرحله کامل';
+  $('storyNarrative').textContent=done?stages[done-1].story:'پروفسور مولکولا به کمک تو نیاز دارد. اولین مأموریت را کامل کن تا درهای آزمایشگاه باز شوند.';
+  $('storyStages').querySelectorAll('[data-claim]').forEach(btn=>btn.addEventListener('click',()=>{const i=Number(btn.dataset.claim);if(i!==data.storyDone.length||!stages[i].need())return;data.storyDone.push(i);persist();if(window.addScore)window.addScore(20);updateStory();toast('مرحله کامل شد! ۲۰ امتیاز جایزه گرفتی.');}));
+ }
+ const experiments={
+  vinegar:{name:'سرکه و جوش‌شیرین',icons:'🧪 + 🥄 → 🫧',caption:'حباب‌های گاز کربن‌دی‌اکسید دیده می‌شوند.',observation:'در این شبیه‌سازی، با واکنش اسید استیک و سدیم هیدروژن‌کربنات، گاز کربن‌دی‌اکسید آزاد می‌شود و حباب ایجاد می‌کند.',eq:'CH₃COOH + NaHCO₃ → CH₃COONa + H₂O + CO₂'},
+  neutral:{name:'خنثی‌سازی اسید و باز',icons:'🟥 + 🟦 → 🟪',caption:'اسید و باز به نمک و آب تبدیل می‌شوند.',observation:'در واکنش خنثی‌سازی، یون‌های هیدروژن و هیدروکسید آب تشکیل می‌دهند. در این مدل ساده، اسید و باز به نمک و آب تبدیل می‌شوند.',eq:'HCl + NaOH → NaCl + H₂O'},
+  rust:{name:'زنگ‌زدن آهن',icons:'🔩 + 💧 + 🌬️ → 🟤',caption:'لایه‌ای از زنگ آهن شکل می‌گیرد.',observation:'آهن در حضور اکسیژن و رطوبت به‌تدریج اکسید می‌شود و زنگ آهن تشکیل می‌دهد. این فرایند معمولاً زمان‌بر است.',eq:'4Fe + 3O₂ → 2Fe₂O₃'},
+  peroxide:{name:'تجزیه آب‌اکسیژنه',icons:'🧪 → 💧 + 🫧',caption:'آب و گاز اکسیژن تولید می‌شود.',observation:'در این مدل آموزشی، آب‌اکسیژنه به آب و اکسیژن تجزیه می‌شود. سرعت این واکنش می‌تواند با کاتالیزگر افزایش یابد.',eq:'2H₂O₂ → 2H₂O + O₂'},
+  water:{name:'تشکیل مولکول آب',icons:'💨 + 💨 → 💧',caption:'اتم‌ها در مدل به مولکول آب تبدیل می‌شوند.',observation:'در واکنش تشکیل آب، هیدروژن و اکسیژن با نسبت مناسب واکنش می‌دهند. مدل فقط نمایش مفهومی واکنش است.',eq:'2H₂ + O₂ → 2H₂O'}
+ };
+ $('runExperiment').addEventListener('click',()=>{const key=$('virtualExperiment').value,e=experiments[key];if(!e)return;data.labRuns++;data.experiments[key]=(data.experiments[key]||0)+1;data.lastLab=key;persist();$('labVisual').textContent=e.icons;$('labVisual').classList.remove('play');void $('labVisual').offsetWidth;$('labVisual').classList.add('play');$('labVisualCaption').textContent=e.caption;$('labObservation').textContent=e.observation;$('labEquation').textContent=e.eq;$('labCount').textContent='آزمایش‌های اجراشده: '+fa(data.labRuns);if(window.addScore)window.addScore(5);updateStory();toast('شبیه‌سازی انجام شد؛ ۵ امتیاز گرفتی!');});
+  $('leagueRefresh').addEventListener('click',refreshLeague);
+  window.addEventListener('molecula:progress',refreshLeague);
+  document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.tab==='league')refreshLeague();if(b.dataset.tab==='storyMode')updateStory();}));
+  $('labCount').textContent='آزمایش‌های اجراشده: '+fa(data.labRuns);
+  startCards();refreshLeague();updateStory();
+})();
+</script>
 </body>
 </html>
