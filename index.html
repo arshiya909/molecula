@@ -371,6 +371,37 @@ body{background:radial-gradient(ellipse at 12% 0%,#dbeafe 0%,#f8fbff 52%,#eaf3ff
 .install-status{grid-column:1/-1;margin-top:-5px}
 @media(max-width:650px){.install-card{grid-template-columns:auto 1fr}.install-action{grid-column:1/-1;width:100%}.install-steps{grid-template-columns:1fr}}
 
+
+/* Advanced learning tools */
+.advanced-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.advanced-stat{padding:16px;border:1px solid #bfdbfe;background:#f8fbff;border-radius:16px;text-align:center;color:#1e3a8a}
+.advanced-stat b{display:block;font-size:25px;color:#1d4ed8}
+.advanced-stat small{color:#64748b}
+.progress-track{height:10px;background:#dbeafe;border-radius:20px;overflow:hidden;margin:8px 0 14px}
+.progress-track span{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#14b8a6);width:0;transition:width .3s}
+.advanced-btn{border:1px solid #bfdbfe;background:#eff6ff;color:#1e40af;border-radius:12px;padding:10px 14px;font:inherit;font-weight:800;cursor:pointer}
+.advanced-btn:disabled{opacity:.55;cursor:not-allowed}
+.quiz-choice{display:block;width:100%;text-align:right;padding:13px;border:1px solid #cbd5e1;background:#fff;color:#1e293b;border-radius:12px;margin:8px 0;font:inherit;cursor:pointer}
+.quiz-choice:disabled{cursor:default}
+.quiz-choice.good{border-color:#16a34a;background:#dcfce7;color:#166534}
+.quiz-choice.bad{border-color:#dc2626;background:#fee2e2;color:#991b1b}
+.molecule3d-stage{height:360px;max-width:100%;overflow:hidden;position:relative;border-radius:18px;background:radial-gradient(circle at 50% 42%,#e0f2fe,#eff6ff 55%,#dbeafe);border:1px solid #bfdbfe;touch-action:pan-y;cursor:grab;perspective:900px}
+.molecule3d-stage:active{cursor:grabbing}
+.molecule3d-world{position:absolute;left:50%;top:50%;width:1px;height:1px;transform-style:preserve-3d;transform:translate(-50%,-50%) rotateX(-15deg) rotateY(25deg);transition:transform .12s}
+.molecule3d-atom{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:900;border:2px solid #ffffffaa;box-shadow:inset -7px -8px 12px #0005,0 8px 14px #0003;transform-style:preserve-3d}
+.molecule3d-atom.C{background:radial-gradient(circle at 30% 25%,#64748b,#111827 70%)}
+.molecule3d-atom.H{width:30px;height:30px;margin:-15px 0 0 -15px;background:radial-gradient(circle at 30% 25%,#fff,#94a3b8 75%);color:#334155;font-size:11px}
+.molecule3d-atom.O{background:radial-gradient(circle at 30% 25%,#fca5a5,#dc2626 70%)}
+.molecule3d-atom.N{background:radial-gradient(circle at 30% 25%,#93c5fd,#2563eb 70%)}
+.molecule3d-atom.S{background:radial-gradient(circle at 30% 25%,#fde68a,#ca8a04 70%)}
+.molecule3d-bond{position:absolute;height:9px;margin-top:-4px;border-radius:10px;background:linear-gradient(180deg,#cbd5e1,#64748b);transform-origin:0 50%;box-shadow:0 2px 4px #0003}
+.molecule3d-bond.double:after,.molecule3d-bond.triple:after{content:"";position:absolute;left:0;right:0;top:4px;height:3px;border-radius:5px;background:#94a3b8}
+.molecule3d-bond.triple:before{content:"";position:absolute;left:0;right:0;top:-4px;height:3px;border-radius:5px;background:#94a3b8}
+.molecule3d-legend{display:flex;gap:12px;flex-wrap:wrap;color:#475569;font-size:12px;margin-top:10px}
+.molecule3d-legend span{display:flex;align-items:center;gap:5px}
+.molecule3d-legend i{width:12px;height:12px;border-radius:50%;display:inline-block}
+@media(max-width:600px){.molecule3d-stage{height:300px}.molecule3d-atom{width:38px;height:38px;margin:-19px 0 0 -19px}.molecule3d-atom.H{width:27px;height:27px;margin:-13px 0 0 -13px}}
+
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -473,7 +504,68 @@ body{background:radial-gradient(ellipse at 12% 0%,#dbeafe 0%,#f8fbff 52%,#eaf3ff
 <button class="tab" data-tab="periodic">جدول تناوبی</button>
 <button class="tab" data-tab="moleculelab">سازنده مولکول 🧬</button>
 <button class="tab" data-tab="moleculaAI">دستیار هوشمند 🤖</button>
+<button class="tab" data-tab="smartquiz">آزمون هوشمند 🧠</button>
+<button class="tab" data-tab="molecule3d">مولکول سه‌بعدی 🧬</button>
+<button class="tab" data-tab="progress">پرونده پیشرفت 📊</button>
+
 </nav>
+
+<section class="view" id="smartquiz">
+ <div class="panel">
+  <h2>🧠 آزمون هوشمند ۱۰ سؤالی</h2>
+  <p class="hint">هر بار ۱۰ سؤال متفاوت از بانک سؤال‌های علوم و شیمی مولکولا. پاسخ‌ها را همان لحظه بررسی می‌کنی و نتیجه در پرونده‌ات ذخیره می‌شود.</p>
+  <div id="smartQuizIntro">
+   <div class="advanced-grid"><div class="advanced-stat"><b>۱۰</b><small>سؤال در هر آزمون</small></div><div class="advanced-stat"><b>۱۰</b><small>امتیاز هر پاسخ درست</small></div><div class="advanced-stat"><b>⏱️</b><small>بدون عجله و زمان‌سنج</small></div></div>
+   <button class="primary" id="smartQuizStart">شروع آزمون جدید 🚀</button>
+  </div>
+  <div id="smartQuizRun" hidden>
+   <div class="head"><b id="smartQuizCount">سؤال ۱ از ۱۰</b><span id="smartQuizScore">درست: ۰</span></div>
+   <div class="progress-track"><span id="smartQuizBar"></span></div>
+   <h3 id="smartQuizQuestion" style="line-height:2;margin:16px 0"></h3>
+   <div id="smartQuizOptions"></div>
+   <p id="smartQuizFeedback" class="note" aria-live="polite" hidden></p>
+   <button class="primary" id="smartQuizNext" hidden>سؤال بعدی ←</button>
+  </div>
+  <div id="smartQuizResult" hidden>
+   <h2>نتیجه آزمون 🎉</h2><div class="advanced-stat"><b id="smartQuizPercent">۰٪</b><small id="smartQuizResultText">نتیجه</small></div>
+   <button class="primary" id="smartQuizAgain">آزمون دوباره</button>
+  </div>
+ </div>
+</section>
+<section class="view" id="molecule3d">
+ <div class="panel">
+  <h2>🧬 آزمایشگاه نمایش سه‌بعدی مولکول</h2>
+  <p class="hint">مولکول را انتخاب کن و با کشیدن انگشت یا ماوس بچرخان. مدل‌ها آموزشی و ساده‌شده‌اند و اندازه و زاویه‌ها دقیقاً مقیاس واقعی نیستند.</p>
+  <div class="field"><label for="molecule3dSelect">انتخاب مولکول</label><select id="molecule3dSelect">
+   <option value="water">آب · H₂O</option><option value="co2">دی‌اکسید کربن · CO₂</option><option value="methane">متان · CH₄</option><option value="ammonia">آمونیاک · NH₃</option><option value="oxygen">اکسیژن · O₂</option><option value="ethene">اتن · C₂H₄</option>
+  </select></div>
+  <div class="molecule3d-stage" id="molecule3dStage" aria-label="مدل سه‌بعدی تعاملی؛ برای چرخاندن بکش">
+   <div class="molecule3d-world" id="molecule3dWorld"></div>
+  </div>
+  <div class="molecule3d-legend"><span><i style="background:#111827"></i> کربن</span><span><i style="background:#dc2626"></i> اکسیژن</span><span><i style="background:#2563eb"></i> نیتروژن</span><span><i style="background:#cbd5e1"></i> هیدروژن</span></div>
+  <div class="note" id="molecule3dInfo">آب: دو اتم هیدروژن و یک اتم اکسیژن.</div>
+  <button class="advanced-btn" id="molecule3dReset" type="button">بازنشانی زاویه ↻</button>
+ </div>
+</section>
+<section class="view" id="progress">
+ <div class="panel">
+  <h2>📊 پرونده پیشرفت یادگیری</h2>
+  <p class="hint">آمار از فعالیت‌های ذخیره‌شده روی همین دستگاه محاسبه می‌شود؛ با پاک‌کردن داده‌های مرورگر ممکن است بازنشانی شود.</p>
+  <div class="advanced-grid">
+   <div class="advanced-stat"><b id="progressPoints">۰</b><small>امتیاز فعلی</small></div>
+   <div class="advanced-stat"><b id="progressLevel">۱</b><small>سطح</small></div>
+   <div class="advanced-stat"><b id="progressBuilds">۰</b><small>ساخت مولکول</small></div>
+   <div class="advanced-stat"><b id="progressCorrect">۰</b><small>پاسخ درست ثبت‌شده</small></div>
+   <div class="advanced-stat"><b id="progressTests">۰</b><small>آزمون کامل‌شده</small></div>
+   <div class="advanced-stat"><b id="progressBest">۰٪</b><small>بهترین نتیجه آزمون</small></div>
+  </div>
+  <h3>دقت در آزمون‌های هوشمند</h3><div class="progress-track"><span id="progressAccuracyBar"></span></div>
+  <p class="hint" id="progressAccuracy">هنوز آزمون هوشمندی کامل نکرده‌ای.</p>
+  <h3 style="margin-top:20px">آخرین فعالیت</h3><p class="note" id="progressLast">هنوز آزمون هوشمندی ثبت نشده است.</p>
+  <button class="advanced-btn" id="progressRefresh" type="button">به‌روزرسانی آمار ↻</button>
+ </div>
+</section>
+
 <section class="view" id="moleculaAI">
 <div class="panel ai-shell">
 <div class="ai-top">
@@ -1286,6 +1378,82 @@ if ("serviceWorker" in navigator) {
 </script>
 
 
+
+
+<script>
+(()=> {
+ const $=id=>document.getElementById(id);
+ const storeKey='moleculaAdvancedV1';
+ let stats={tests:0,total:0,correct:0,best:0,last:''};
+ try{const saved=JSON.parse(localStorage.getItem(storeKey)||'null');if(saved&&typeof saved==='object')stats={...stats,...saved};}catch(e){}
+ const fa=n=>String(n).replace(/\\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+ const persist=()=>{try{localStorage.setItem(storeKey,JSON.stringify(stats));}catch(e){}};
+ const questions=window.moleculaQuestionBank||[];
+ // Existing question bank is exposed below through a safe fallback list when needed.
+ const bank=[
+  {q:'عدد اتمی برابر چیست؟',opts:['تعداد پروتون‌ها','تعداد نوترون‌ها','پروتون + نوترون','تعداد لایه‌ها'],ans:0},
+  {q:'عدد جرمی از چه راهی به دست می‌آید؟',opts:['پروتون + نوترون','پروتون + الکترون','نوترون − پروتون','فقط الکترون‌ها'],ans:0},
+  {q:'فرمول مولکول آب کدام است؟',opts:['CO₂','H₂O','O₂','NH₃'],ans:1},
+  {q:'در اتم خنثی تعداد کدام ذرات برابر است؟',opts:['پروتون و الکترون','پروتون و نوترون','نوترون و الکترون','همه ذرات'],ans:0},
+  {q:'کدام مورد تغییر شیمیایی است؟',opts:['ذوب یخ','خرد شدن قند','زنگ زدن آهن','تبخیر آب'],ans:2},
+  {q:'کدام ماده معمولاً رسانای خوب برق است؟',opts:['پلاستیک','مس','لاستیک','چوب خشک'],ans:1},
+  {q:'فرمول عمومی آلکان‌ها چیست؟',opts:['CₙH₂ₙ₊₂','CₙH₂ₙ','CₙH₂ₙ₋₂','CₙHₙ'],ans:0},
+  {q:'کدام ذره بار منفی دارد؟',opts:['پروتون','نوترون','الکترون','هسته'],ans:2},
+  {q:'در H₂O چند اتم هیدروژن وجود دارد؟',opts:['۱','۲','۳','۴'],ans:1},
+  {q:'pH کمتر از ۷ معمولاً نشان‌دهنده چیست؟',opts:['محلول اسیدی','محلول بازی','محلول خنثی','فلز'],ans:0},
+  {q:'پلیمر از اتصال واحدهای کوچک‌تر به نام چه ساخته می‌شود؟',opts:['ایزوتوپ','مونومر','پروتون','یون'],ans:1},
+  {q:'قانون پایستگی جرم در واکنش شیمیایی چه می‌گوید؟',opts:['جرم از بین می‌رود','جرم فرآورده‌ها و واکنش‌دهنده‌ها برابر است','جرم همیشه زیاد می‌شود','اتم‌ها ناپدید می‌شوند'],ans:1},
+  {q:'کدام مورد مخلوط همگن است؟',opts:['آب‌نمک یکنواخت','شن و آب','روغن و آب','خاک'],ans:0},
+  {q:'نماد شیمیایی اکسیژن چیست؟',opts:['Ox','O','Og','C'],ans:1},
+  {q:'چگالی از تقسیم چه چیزی بر حجم به دست می‌آید؟',opts:['جرم','دما','زمان','طول'],ans:0}
+ ];
+ let run=[],index=0,right=0,answered=false;
+ function start(){run=bank.slice().sort(()=>Math.random()-.5).slice(0,10);index=0;right=0;answered=false;$('smartQuizIntro').hidden=true;$('smartQuizResult').hidden=true;$('smartQuizRun').hidden=false;render();}
+ function render(){
+  const q=run[index];answered=false;$('smartQuizCount').textContent='سؤال '+fa(index+1)+' از ۱۰';$('smartQuizScore').textContent='درست: '+fa(right);$('smartQuizBar').style.width=(index/10*100)+'%';$('smartQuizQuestion').textContent=q.q;$('smartQuizFeedback').hidden=true;$('smartQuizNext').hidden=true;$('smartQuizOptions').innerHTML='';
+  q.opts.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.className='quiz-choice';b.textContent=v;b.addEventListener('click',()=>choose(i,b));$('smartQuizOptions').appendChild(b);});
+ }
+ function choose(i,btn){
+  if(answered)return;answered=true;const q=run[index];[...$('smartQuizOptions').children].forEach((b,j)=>{b.disabled=true;if(j===q.ans)b.classList.add('good');});const ok=i===q.ans;if(ok){right++;if(typeof window.addScore==='function')window.addScore(10);else{try{const scoreEl=$('score');if(scoreEl)scoreEl.textContent=fa((parseInt((scoreEl.textContent||'0').replace(/[^0-9]/g,''),10)||0)+10);}catch(e){}}btn.classList.add('good');}
+  else btn.classList.add('bad');$('smartQuizScore').textContent='درست: '+fa(right);$('smartQuizFeedback').hidden=false;$('smartQuizFeedback').textContent=ok?'آفرین! پاسخ درست بود؛ ۱۰ امتیاز گرفتی.':'این پاسخ درست نبود. پاسخ صحیح با رنگ سبز مشخص شده است.';$('smartQuizNext').hidden=false;$('smartQuizNext').textContent=index===9?'دیدن نتیجه':'سؤال بعدی ←';
+ }
+ function finish(){
+  stats.tests++;stats.total+=10;stats.correct+=right;const pct=Math.round(right*10);stats.best=Math.max(Number(stats.best)||0,pct);stats.last=new Date().toLocaleDateString('fa-IR');persist();
+  $('smartQuizRun').hidden=true;$('smartQuizResult').hidden=false;$('smartQuizPercent').textContent=fa(pct)+'٪';$('smartQuizResultText').textContent=fa(right)+' پاسخ درست از ۱۰ سؤال · '+(pct>=80?'عالی بود! 🌟':pct>=50?'خوب پیش رفتی؛ ادامه بده!':'با مرور دوباره بهتر می‌شی!');refreshProgress();
+ }
+ function next(){if(!answered)return;if(index===9){finish();return;}index++;render();}
+ function refreshProgress(){
+  const get=(id,fallback)=>{try{return typeof window[id]==='number'?window[id]:fallback;}catch(e){return fallback;}};
+  const points=Number(get('score',0))||0,builds=Number(get('builds',0))||0,correct=Number(get('quizCorrect',0))||0,level=Number(get('level',1))||1;
+  $('progressPoints').textContent=fa(points);$('progressLevel').textContent=fa(level);$('progressBuilds').textContent=fa(builds);$('progressCorrect').textContent=fa(correct);$('progressTests').textContent=fa(stats.tests);$('progressBest').textContent=fa(stats.best)+'٪';
+  const pct=stats.total?Math.round(stats.correct/stats.total*100):0;$('progressAccuracyBar').style.width=pct+'%';$('progressAccuracy').textContent=stats.total?'دقت کل آزمون‌ها: '+fa(pct)+'٪ ('+fa(stats.correct)+' پاسخ درست از '+fa(stats.total)+')':'هنوز آزمون هوشمندی کامل نکرده‌ای.';
+  $('progressLast').textContent=stats.last?'آخرین آزمون ثبت‌شده: '+stats.last+' · '+fa(stats.tests)+' آزمون کامل‌شده':'هنوز آزمون هوشمندی ثبت نشده است.';
+ }
+ $('smartQuizStart').addEventListener('click',start);$('smartQuizAgain').addEventListener('click',()=>{$('smartQuizIntro').hidden=false;$('smartQuizResult').hidden=true;});$('smartQuizNext').addEventListener('click',next);$('progressRefresh').addEventListener('click',refreshProgress);
+ const models={
+  water:{name:'آب · H₂O',info:'دو پیوند O–H؛ شکل خمیدهٔ مولکول آب.',atoms:[['O',0,0,0],['H',-75,35,0],['H',75,35,0]],bonds:[[0,1],[0,2]]},
+  co2:{name:'دی‌اکسید کربن · CO₂',info:'ساختار خطی O=C=O با دو پیوند دوگانه.',atoms:[['O',-90,0,0],['C',0,0,0],['O',90,0,0]],bonds:[[0,1,2],[1,2,2]]},
+  methane:{name:'متان · CH₄',info:'یک کربن مرکزی با چهار هیدروژن در آرایش چهاروجهی ساده‌شده.',atoms:[['C',0,0,0],['H',-65,-55,55],['H',65,-55,-55],['H',-65,55,-55],['H',65,55,55]],bonds:[[0,1],[0,2],[0,3],[0,4]]},
+  ammonia:{name:'آمونیاک · NH₃',info:'یک نیتروژن مرکزی و سه هیدروژن؛ مدل هرمی ساده‌شده.',atoms:[['N',0,-15,0],['H',-70,55,35],['H',70,55,35],['H',0,55,-70]],bonds:[[0,1],[0,2],[0,3]]},
+  oxygen:{name:'اکسیژن · O₂',info:'دو اتم اکسیژن با پیوند دوگانه به هم متصل‌اند.',atoms:[['O',-45,0,0],['O',45,0,0]],bonds:[[0,1,2]]},
+  ethene:{name:'اتن · C₂H₄',info:'دو اتم کربن با پیوند دوگانه و چهار هیدروژن.',atoms:[['C',-45,0,0],['C',45,0,0],['H',-90,-55,0],['H',-90,55,0],['H',90,-55,0],['H',90,55,0]],bonds:[[0,1,2],[0,2],[0,3],[1,4],[1,5]]}
+ };
+ let rotX=-15,rotY=25,drag=null;
+ function render3d(){
+  const m=models[$('molecule3dSelect').value]||models.water,w=$('molecule3dWorld');w.innerHTML='';
+  m.bonds.forEach(([a,b,order])=>{const p=m.atoms[a],q=m.atoms[b],dx=q[1]-p[1],dy=q[2]-p[2],dz=q[3]-p[3],len=Math.sqrt(dx*dx+dy*dy+dz*dz),ang=Math.atan2(dy,dx)*180/Math.PI;const rod=document.createElement('div');rod.className='molecule3d-bond '+(order===2?'double':order===3?'triple':'');rod.style.width=len+'px';rod.style.left=p[1]+'px';rod.style.top=p[2]+'px';rod.style.transform='rotate('+ang+'deg) translateZ('+(p[3]+q[3])/2+'px)';w.appendChild(rod);});
+  m.atoms.forEach(([el,x,y,z])=>{const atom=document.createElement('div');atom.className='molecule3d-atom '+el;atom.textContent=el;atom.style.left=x+'px';atom.style.top=y+'px';atom.style.transform='translateZ('+z+'px)';w.appendChild(atom);});
+  w.style.transform='translate(-50%,-50%) rotateX('+rotX+'deg) rotateY('+rotY+'deg)';$('molecule3dInfo').textContent=m.name+' — '+m.info;
+ }
+ const stage=$('molecule3dStage');
+ stage.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,id:e.pointerId};stage.setPointerCapture(e.pointerId);});
+ stage.addEventListener('pointermove',e=>{if(!drag)return;rotY+=(e.clientX-drag.x)*.7;rotX=Math.max(-80,Math.min(80,rotX-(e.clientY-drag.y)*.7));drag.x=e.clientX;drag.y=e.clientY;render3d();});
+ stage.addEventListener('pointerup',()=>drag=null);stage.addEventListener('pointercancel',()=>drag=null);
+ $('molecule3dSelect').addEventListener('change',render3d);$('molecule3dReset').addEventListener('click',()=>{rotX=-15;rotY=25;render3d();});
+ document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.tab==='progress')refreshProgress();}));
+ render3d();refreshProgress();
+})();
+</script>
 
 </body>
 </html>
