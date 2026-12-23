@@ -325,6 +325,36 @@ body{background:radial-gradient(ellipse at 12% 0%,#dbeafe 0%,#f8fbff 52%,#eaf3ff
 .mission-item.done .mission-icon{background:#dcfce7}
 .mission-item.done .mission-title{color:#15803d}
 .mission-foot{font-size:10px;color:#64748b;margin-top:9px}
+
+/* MOLECULA AI — bright, student-friendly chat */
+.ai-shell{padding:clamp(15px,3vw,26px)!important}
+.ai-top{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-bottom:18px}
+.ai-mark{width:54px;height:54px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(135deg,#dbeafe,#eff6ff);font-size:28px;border:1px solid #bfdbfe}
+.ai-kicker{font-size:10px;letter-spacing:1.6px;color:#2563eb;font-weight:900}
+.ai-top h2{margin:2px 0 0!important;color:#1e3a8a}
+.ai-top .hint{margin:2px 0 0}
+.ai-status{margin-right:auto;border:1px solid #bbf7d0;background:#f0fdf4;color:#15803d;border-radius:30px;padding:6px 11px;font-size:11px;font-weight:800}
+.ai-status i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#22c55e;margin-left:5px}
+.ai-welcome{padding:15px 16px;border-radius:16px;background:linear-gradient(120deg,#eff6ff,#f8fbff);border:1px solid #dbeafe;color:#1e3a8a;line-height:1.9}
+.ai-welcome p{font-size:13px;color:#526783;margin-top:3px}
+.ai-suggestions{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}
+.ai-suggestions button{border:1px solid #bfdbfe;background:#fff;color:#1d4ed8;padding:8px 11px;border-radius:30px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.ai-suggestions button:hover{background:#eff6ff;border-color:#60a5fa}
+.ai-chat{display:flex;flex-direction:column;gap:12px;min-height:180px;max-height:430px;overflow:auto;padding:14px 4px;scroll-behavior:smooth}
+.ai-message{display:flex;align-items:flex-start;gap:8px;max-width:92%}
+.ai-message.user{align-self:flex-start;flex-direction:row-reverse}
+.ai-avatar{width:32px;height:32px;flex:0 0 32px;display:grid;place-items:center;border-radius:11px;background:#dbeafe}
+.ai-message.user .ai-avatar{background:#e0e7ff}
+.ai-bubble{padding:11px 13px;border-radius:15px;background:#f1f5f9;border:1px solid #e2e8f0;color:#1e293b;font-size:13px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere}
+.ai-message.user .ai-bubble{background:#eff6ff;border-color:#bfdbfe}
+.ai-bubble b{display:block;color:#1d4ed8;font-size:11px;margin-bottom:3px}
+.ai-compose{display:flex;align-items:flex-end;gap:8px;padding:8px;border:1px solid #bfdbfe;background:#fff;border-radius:17px;box-shadow:0 5px 18px #2563eb0b}
+.ai-compose textarea{flex:1;min-width:0;resize:vertical;max-height:110px;border:0;outline:0;background:transparent;color:#172554;font:inherit;font-size:13px;padding:8px;line-height:1.8}
+.ai-compose button{width:42px;height:42px;flex:0 0 42px;border:0;border-radius:13px;background:linear-gradient(135deg,#2563eb,#60a5fa);color:white;font-size:21px;cursor:pointer}
+.ai-compose button:disabled{opacity:.5;cursor:wait}
+.ai-footnote{font-size:11px;color:#64748b;line-height:1.8;margin-top:9px}
+@media(max-width:520px){.ai-status{margin-right:0}.ai-message{max-width:100%}.ai-chat{max-height:360px}}
+
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -408,7 +438,35 @@ body{background:radial-gradient(ellipse at 12% 0%,#dbeafe 0%,#f8fbff 52%,#eaf3ff
 <button class="tab" data-tab="atomlab">آزمایشگاه اتم ⚛️</button>
 <button class="tab" data-tab="periodic">جدول تناوبی</button>
 <button class="tab" data-tab="moleculelab">سازنده مولکول 🧬</button>
+<button class="tab" data-tab="moleculaAI">دستیار هوشمند 🤖</button>
 </nav>
+<section class="view" id="moleculaAI">
+<div class="panel ai-shell">
+<div class="ai-top">
+  <div class="ai-mark">🧠</div>
+  <div><div class="ai-kicker">MOLECULA INTELLIGENCE</div><h2>دستیار هوشمند مولکولا</h2><p class="hint">یک دانشمند همراه برای فهم ساده‌تر شیمی</p></div>
+  <span class="ai-status"><i></i> آمادهٔ گفتگو</span>
+</div>
+<div class="ai-welcome">
+  <b>سلام دانشمند جوان! 👋</b>
+  <p>من مفاهیم شیمی را ساده، دقیق و مرحله‌به‌مرحله توضیح می‌دهم. سؤالت را بنویس یا یکی از موضوع‌های زیر را انتخاب کن.</p>
+</div>
+<div class="ai-suggestions" id="aiSuggestions">
+  <button type="button" data-prompt="اتم چیست؟ با یک مثال ساده توضیح بده.">⚛️ اتم چیست؟</button>
+  <button type="button" data-prompt="تفاوت عنصر و ترکیب را ساده توضیح بده.">🧪 عنصر و ترکیب</button>
+  <button type="button" data-prompt="مولکول آب چگونه تشکیل می‌شود؟">💧 مولکول آب</button>
+  <button type="button" data-prompt="عدد اتمی و عدد جرمی چه تفاوتی دارند؟">🔬 عدد اتمی و جرمی</button>
+</div>
+<div class="ai-chat" id="aiChat" aria-live="polite">
+  <div class="ai-message assistant"><span class="ai-avatar">🧠</span><div class="ai-bubble"><b>مولکولا AI</b><p>برای شروع، یک سؤال شیمیایی از من بپرس. سعی می‌کنم جواب را با مثال‌های روزمره روشن کنم.</p></div></div>
+</div>
+<form class="ai-compose" id="aiForm">
+  <textarea id="aiInput" rows="1" maxlength="1200" placeholder="مثلاً چرا نمک در آب حل می‌شود؟" aria-label="متن سؤال"></textarea>
+  <button type="submit" id="aiSend" aria-label="ارسال سؤال">➤</button>
+</form>
+<p class="ai-footnote" id="aiNotice">اتصال پاسخ‌گوی هوش مصنوعی هنوز پیکربندی نشده است؛ رابط گفتگو آماده است و پس از اتصال امن سرویس، پاسخ‌های واقعی فعال می‌شوند.</p>
+</div>
+</section>
 <section class="view" id="atomlab">
 <div class="panel">
 <h2>⚛️ آزمایشگاه ساختار اتم</h2>
@@ -1059,6 +1117,48 @@ if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(err => console.warn("PWA offline support:", err));
   });
 }
+</script>
+
+
+<script>
+/* AI provider endpoint is intentionally blank until a secure backend is deployed.
+   Never put a private API key in this public GitHub Pages file. */
+(()=>{
+ const endpoint="";
+ const chat=document.getElementById("aiChat"),form=document.getElementById("aiForm");
+ const input=document.getElementById("aiInput"),send=document.getElementById("aiSend");
+ const notice=document.getElementById("aiNotice");
+ if(!chat||!form||!input||!send)return;
+ const history=[];
+ function bubble(role,text){
+   const row=document.createElement("div");row.className="ai-message "+(role==="user"?"user":"assistant");
+   const avatar=document.createElement("span");avatar.className="ai-avatar";avatar.textContent=role==="user"?"👤":"🧠";
+   const body=document.createElement("div");body.className="ai-bubble";
+   if(role!=="user"){const name=document.createElement("b");name.textContent="مولکولا AI";body.appendChild(name);}
+   const p=document.createElement("p");p.textContent=text;body.appendChild(p);row.append(avatar,body);chat.appendChild(row);chat.scrollTop=chat.scrollHeight;return row;
+ }
+ document.getElementById("aiSuggestions")?.addEventListener("click",e=>{
+   const b=e.target.closest("[data-prompt]");if(!b)return;input.value=b.dataset.prompt;input.focus();
+ });
+ form.addEventListener("submit",async e=>{
+   e.preventDefault();const question=input.value.trim();if(!question)return;
+   bubble("user",question);input.value="";send.disabled=true;
+   if(!endpoint){
+     bubble("assistant","سؤال خوبی پرسیدی! رابط گفتگو آماده است، اما برای اینکه بتوانم پاسخ تازه و هوشمند تولید کنم، باید سرویس AI به یک بک‌اند امن متصل شود. این اتصال هنوز انجام نشده؛ کلید محرمانه نباید داخل کد سایت قرار بگیرد.");
+     send.disabled=false;return;
+   }
+   const loading=bubble("assistant","دارم سؤال را بررسی می‌کنم…");
+   try{
+     const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:question,history})});
+     if(!response.ok)throw new Error("HTTP "+response.status);
+     const data=await response.json();const answer=String(data.reply||data.message||data.output||"پاسخی دریافت نشد.");
+     loading.querySelector("p").textContent=answer;
+     history.push({role:"user",content:question},{role:"assistant",content:answer});
+     if(history.length>16)history.splice(0,history.length-16);
+   }catch(err){loading.querySelector("p").textContent="فعلاً ارتباط با سرویس برقرار نشد. کمی بعد دوباره امتحان کن.";}
+   finally{send.disabled=false;input.focus();}
+ });
+})();
 </script>
 
 </body>
