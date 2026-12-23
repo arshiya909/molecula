@@ -1424,7 +1424,7 @@ if ("serviceWorker" in navigator) {
  function next(){if(!answered)return;if(index===9){finish();return;}index++;render();}
  function refreshProgress(){
   const get=(id,fallback)=>{try{return typeof window[id]==='number'?window[id]:fallback;}catch(e){return fallback;}};
-  const points=Number(get('score',0))||0,builds=Number(get('builds',0))||0,correct=Number(get('quizCorrect',0))||0,level=Number(get('level',1))||1;
+  const points=typeof score==='number'?score:0,builds=typeof window.builds==='number'?window.builds:(typeof builds==='number'?builds:0),correct=typeof quizCorrect==='number'?quizCorrect:0,level=typeof window.level==='number'?window.level:(typeof level==='number'?level:1);
   $('progressPoints').textContent=fa(points);$('progressLevel').textContent=fa(level);$('progressBuilds').textContent=fa(builds);$('progressCorrect').textContent=fa(correct);$('progressTests').textContent=fa(stats.tests);$('progressBest').textContent=fa(stats.best)+'٪';
   const pct=stats.total?Math.round(stats.correct/stats.total*100):0;$('progressAccuracyBar').style.width=pct+'%';$('progressAccuracy').textContent=stats.total?'دقت کل آزمون‌ها: '+fa(pct)+'٪ ('+fa(stats.correct)+' پاسخ درست از '+fa(stats.total)+')':'هنوز آزمون هوشمندی کامل نکرده‌ای.';
   $('progressLast').textContent=stats.last?'آخرین آزمون ثبت‌شده: '+stats.last+' · '+fa(stats.tests)+' آزمون کامل‌شده':'هنوز آزمون هوشمندی ثبت نشده است.';
