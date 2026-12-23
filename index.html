@@ -355,6 +355,21 @@ body{background:radial-gradient(ellipse at 12% 0%,#dbeafe 0%,#f8fbff 52%,#eaf3ff
 .ai-footnote{font-size:11px;color:#64748b;line-height:1.8;margin-top:9px}
 @media(max-width:520px){.ai-status{margin-right:0}.ai-message{max-width:100%}.ai-chat{max-height:360px}}
 
+
+.install-card{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;margin:0 0 16px;padding:17px 19px;border:1px solid #54e4df55;border-radius:20px;background:linear-gradient(120deg,#12324aee,#10243bee);box-shadow:0 10px 28px #0002}
+.install-icon{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:25px;background:#54e4df20}
+.install-copy h2{font-size:17px;margin-bottom:4px;color:var(--cyan)}
+.install-copy p,.install-status,.install-tip{font-size:12px;line-height:1.9;color:var(--muted)}
+.install-action{border:0;border-radius:13px;padding:11px 15px;background:linear-gradient(100deg,var(--cyan),var(--blue));color:#071426;font:inherit;font-weight:900;cursor:pointer;white-space:nowrap}
+.install-guide{grid-column:1/-1;border-top:1px solid #ffffff20;padding-top:10px;color:var(--text);font-size:13px}
+.install-guide summary{cursor:pointer;font-weight:800;color:var(--gold);padding:4px 0}
+.install-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.install-steps>div{background:#ffffff0b;border:1px solid #ffffff16;border-radius:12px;padding:11px}
+.install-steps b{display:block;margin-bottom:5px;color:var(--cyan)}
+.install-steps p{font-size:12px;line-height:1.9;color:#d4e2f1}
+.install-tip{margin-top:10px}
+.install-status{grid-column:1/-1;margin-top:-5px}
+@media(max-width:650px){.install-card{grid-template-columns:auto 1fr}.install-action{grid-column:1/-1;width:100%}.install-steps{grid-template-columns:1fr}}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -424,6 +439,24 @@ body{background:radial-gradient(ellipse at 12% 0%,#dbeafe 0%,#f8fbff 52%,#eaf3ff
 <div class="score-box"><div class="score-icon">⭐</div><div><div class="score-label">امتیاز</div><div class="score-value" id="score">۰</div></div></div>
 </div>
 </header>
+<section class="install-card" id="installCard" aria-label="نصب اپلیکیشن مولکولا">
+  <div class="install-icon">📲</div>
+  <div class="install-copy">
+    <h2>مولکولا رو به اپلیکیشن تبدیل کن!</h2>
+    <p>با نصب مولکولا روی گوشی یا کامپیوتر، مثل یک برنامهٔ معمولی سریع بازش کن.</p>
+  </div>
+  <button type="button" class="install-action" id="installAppBtn">📥 نصب مولکولا</button>
+  <details class="install-guide" id="installGuide">
+    <summary>آموزش نصب در گوشی و کامپیوتر</summary>
+    <div class="install-steps">
+      <div><b>🤖 اندروید (Chrome)</b><p>منوی سه‌نقطهٔ مرورگر را باز کن و «Install app» یا «افزودن به صفحه اصلی» را بزن؛ سپس نصب را تأیید کن.</p></div>
+      <div><b>🍎 آیفون و آیپد (Safari)</b><p>دکمهٔ Share را بزن، گزینهٔ «Add to Home Screen» را انتخاب کن و روی Add بزن.</p></div>
+      <div><b>💻 کامپیوتر</b><p>در Chrome یا Edge روی علامت نصب کنار نوار آدرس کلیک کن؛ یا از منوی مرورگر گزینهٔ «Install page as app» را انتخاب کن.</p></div>
+    </div>
+    <p class="install-tip">اگر گزینهٔ نصب را نمی‌بینی، صفحه را با Chrome یا Safari باز کن و مطمئن شو آدرس سایت با HTTPS شروع می‌شود.</p>
+  </details>
+  <p class="install-status" id="installStatus" role="status">نصب رایگان است و از همین سایت انجام می‌شود.</p>
+</section>
 <section class="hero">
 <div class="eyebrow">🧪 آزمایشگاه تعاملی شیمی</div>
 <h1 id="heroTitle">نام مولکول را حدس بزن!</h1>
@@ -1208,5 +1241,47 @@ if ("serviceWorker" in navigator) {
 })();
 </script>
 
+
+<script>
+(()=> {
+ const btn=document.getElementById("installAppBtn");
+ const guide=document.getElementById("installGuide");
+ const status=document.getElementById("installStatus");
+ const card=document.getElementById("installCard");
+ if(!btn||!guide||!status||!card)return;
+ let installPrompt=null;
+ const isStandalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
+ if(isStandalone){
+   btn.textContent="✓ مولکولا نصب شده";
+   btn.disabled=true;
+   status.textContent="مولکولا روی دستگاهت نصب شده؛ از صفحهٔ اصلی بازش کن. 💙";
+   guide.hidden=true;
+ }
+ window.addEventListener("beforeinstallprompt",event=>{
+   event.preventDefault();
+   installPrompt=event;
+   btn.textContent="📥 نصب مستقیم مولکولا";
+   status.textContent="دستگاهت آمادهٔ نصب مستقیم برنامه است.";
+ });
+ btn.addEventListener("click",async()=>{
+   if(installPrompt){
+     installPrompt.prompt();
+     const choice=await installPrompt.userChoice;
+     status.textContent=choice.outcome==="accepted"?"عالیه! نصب مولکولا شروع شد. 🎉":"هر وقت خواستی می‌تونی دوباره نصبش کنی.";
+     installPrompt=null;
+   }else{
+     guide.open=true;
+     status.textContent="روش مناسب دستگاهت رو از راهنمای بالا دنبال کن.";
+     guide.scrollIntoView({behavior:"smooth",block:"center"});
+   }
+ });
+ window.addEventListener("appinstalled",()=>{
+   btn.textContent="✓ مولکولا نصب شد";
+   btn.disabled=true;
+   status.textContent="تبریک! مولکولا با موفقیت نصب شد. 🎉";
+   guide.hidden=true;
+ });
+})();
+</script>
 </body>
 </html>
