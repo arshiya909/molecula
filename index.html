@@ -1666,14 +1666,7 @@ if ("serviceWorker" in navigator) {
 })();
 </script>
 
-<script>
-setTimeout(()=>{
- if(!window.__moleculaFirebaseReady){
-  const el=document.getElementById("onlineLeaderboardStatus");
-  if(el && /آماده‌سازی|در حال اتصال/.test(el.textContent)) el.textContent="کتابخانه اتصال Firebase بارگذاری نشد. ممکن است دامنه gstatic.com یا سرویس Firebase در شبکه محدود باشد.";
- }
-},15000);
-</script>
+
 
 </body>
 </html>
