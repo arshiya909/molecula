@@ -294,6 +294,21 @@ body{background:radial-gradient(ellipse at 12% 0%,#dbeafe 0%,#f8fbff 52%,#eaf3ff
 .guess-structure-wrap svg{width:100%;height:auto;max-height:220px;display:block}
 .structure-caption{text-align:center;color:#526783;font-size:12px;margin:3px 0 8px}
 .tab.locked{opacity:.35;filter:grayscale(1);cursor:not-allowed;pointer-events:none}
+ 
+/* Molecula v2 feature panels */
+.atom-lab-grid,.molecule-lab-result{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr);gap:16px;align-items:center;margin-top:14px}
+.atom-canvas{width:100%;min-height:260px;background:#09182b;border:1px solid #ffffff18;border-radius:16px}
+.periodic-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:16px}
+.element-tile{min-width:0;min-height:88px;border:1px solid #ffffff22;border-radius:13px;background:#ffffff09;color:var(--text);padding:8px 4px;cursor:pointer;font:inherit;transition:.2s}
+.element-tile:hover,.element-tile.selected{border-color:var(--cyan);background:#54e4df20;transform:translateY(-2px)}
+.element-tile b{display:block;font-size:21px;color:var(--gold);direction:ltr}
+.element-tile span{display:block;font-size:11px;color:var(--muted)}
+.element-tile small{font-size:10px;color:var(--muted)}
+.element-detail{margin-top:14px;padding:16px;border:1px solid #54e4df44;border-radius:15px;background:#54e4df0b;line-height:2}
+.element-detail .element-symbol{font-size:34px;font-weight:900;color:var(--gold);direction:ltr;display:inline-block;margin-left:12px}
+.element-detail p{color:#c1d2e6;font-size:13px;margin-top:5px}
+@media(max-width:680px){.atom-lab-grid,.molecule-lab-result{grid-template-columns:1fr}.periodic-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.atom-canvas{min-height:220px}}
+@media(max-width:390px){.periodic-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -374,7 +389,49 @@ body{background:radial-gradient(ellipse at 12% 0%,#dbeafe 0%,#f8fbff 52%,#eaf3ff
 <button class="tab" data-tab="tables">جدول‌های کتاب</button>
 <button class="tab" data-tab="quiz" id="quizTab">آزمون <span class="badge" id="quizBadge" style="display:none">!</span></button>
 <button class="tab" data-tab="shop">فروشگاه 🛍️</button>
+<button class="tab" data-tab="atomlab">آزمایشگاه اتم ⚛️</button>
+<button class="tab" data-tab="periodic">جدول تناوبی</button>
+<button class="tab" data-tab="moleculelab">سازنده مولکول 🧬</button>
 </nav>
+<section class="view" id="atomlab">
+<div class="panel">
+<h2>⚛️ آزمایشگاه ساختار اتم</h2>
+<p class="hint">تعداد پروتون، نوترون و الکترون را تغییر بده و مدل سادهٔ بور را ببین. این مدل آموزشی است و مقیاس واقعی ذرات را نشان نمی‌دهد.</p>
+<div class="atom-lab-grid">
+<div>
+<div class="fields">
+<div class="field"><label for="atomProtons">پروتون (+)</label><input id="atomProtons" type="number" min="1" max="20" value="6"></div>
+<div class="field"><label for="atomNeutrons">نوترون (۰)</label><input id="atomNeutrons" type="number" min="0" max="30" value="6"></div>
+<div class="field"><label for="atomElectrons">الکترون (−)</label><input id="atomElectrons" type="number" min="0" max="20" value="6"></div>
+</div>
+<button class="primary" id="drawAtom">ساخت اتم</button>
+<div class="note" id="atomSummary" aria-live="polite">کربن · عدد اتمی ۶ · اتم خنثی</div>
+</div>
+<svg id="atomCanvas" class="atom-canvas" viewBox="0 0 420 340" role="img" aria-label="مدل ساده اتم"></svg>
+</div>
+<p class="hint">نکته: عدد اتمی = تعداد پروتون‌ها؛ در اتم خنثی تعداد الکترون‌ها با پروتون‌ها برابر است.</p>
+</div>
+</section>
+<section class="view" id="periodic">
+<div class="panel">
+<h2>🧩 جدول تناوبی تعاملی</h2>
+<p class="hint">۲۰ عنصر نخست را انتخاب کن تا عدد اتمی، جرم تقریبی، آرایش لایه‌ای و کاربرد نمونه را ببینی.</p>
+<div class="periodic-grid" id="periodicGrid"></div>
+<div class="element-detail" id="elementDetail" aria-live="polite"><b>یک عنصر را انتخاب کن</b><p class="hint">اطلاعات عنصر اینجا نمایش داده می‌شود.</p></div>
+</div>
+</section>
+<section class="view" id="moleculelab">
+<div class="panel">
+<h2>🧬 سازنده و نمایشگر مولکول</h2>
+<p class="hint">یک مولکول را انتخاب کن تا فرمول، توضیح و مدل گلوله‌و‌میله‌ای آن را بررسی کنی.</p>
+<div class="field"><label for="moleculeSelect">انتخاب مولکول</label><select id="moleculeSelect"></select></div>
+<div class="molecule-lab-result">
+<div><div class="formula" id="makerFormula">H₂O</div><h2 id="makerName">آب</h2><p class="hint" id="makerDescription">دو اتم هیدروژن و یک اتم اکسیژن.</p></div>
+<svg id="makerCanvas" class="molecule" viewBox="0 0 700 300" role="img" aria-label="مدل مولکول انتخاب‌شده"></svg>
+</div>
+<div class="note">مدل‌ها نمایش آموزشی ساده‌شده‌اند؛ شکل فضایی واقعی بعضی مولکول‌ها پیچیده‌تر است.</div>
+</div>
+</section>
 <section class="view active" id="builder">
 <div class="grid">
 <div class="panel">
@@ -910,6 +967,62 @@ $('startRace')&&($('startRace').onclick=startRace);
   el('guessNameMode').onclick=()=>setMode('name');
   el('guessCountMode').onclick=()=>setMode('count');
   nextQuestion();
+})();
+
+
+/* Molecula v2: atom lab, interactive periodic table and molecule explorer */
+(function initMoleculaV2(){
+  const el=id=>document.getElementById(id);
+  const elements=[
+    ['هیدروژن','H',1,1,'۱','سوخت و ترکیب آب'],['هلیوم','He',2,4,'۲','بالن‌ها و خنک‌سازی'],['لیتیوم','Li',3,7,'۲، ۱','باتری‌های قابل شارژ'],['بریلیم','Be',4,9,'۲، ۲','آلیاژهای سبک'],['بور','B',5,11,'۲، ۳','شیشه‌های مقاوم به گرما'],
+    ['کربن','C',6,12,'۲، ۴','موجودات زنده و مواد آلی'],['نیتروژن','N',7,14,'۲، ۵','بخش اصلی هوای زمین'],['اکسیژن','O',8,16,'۲، ۶','تنفس و سوختن'],['فلوئور','F',9,19,'۲، ۷','ترکیبات مورد استفاده در بهداشت دندان'],['نئون','Ne',10,20,'۲، ۸','تابلوهای نورانی'],
+    ['سدیم','Na',11,23,'۲، ۸، ۱','ترکیباتی مانند نمک خوراکی'],['منیزیم','Mg',12,24,'۲، ۸، ۲','آلیاژهای سبک و بدن جانداران'],['آلومینیوم','Al',13,27,'۲، ۸، ۳','قوطی و سازه‌های سبک'],['سیلیسیم','Si',14,28,'۲، ۸، ۴','تراشه‌ها و شیشه'],['فسفر','P',15,31,'۲، ۸، ۵','کودها و مواد زیستی'],
+    ['گوگرد','S',16,32,'۲، ۸، ۶','ساخت اسید سولفوریک'],['کلر','Cl',17,35,'۲، ۸، ۷','ضدعفونی آب در ترکیبات کنترل‌شده'],['آرگون','Ar',18,40,'۲، ۸، ۸','گاز محافظ در جوشکاری'],['پتاسیم','K',19,39,'۲، ۸، ۸، ۱','کودها و عملکرد سلول‌ها'],['کلسیم','Ca',20,40,'۲، ۸، ۸، ۲','استخوان و دندان']
+  ];
+  const atomColors=['#54e4df','#ffd166','#85b5ff'];
+  function drawAtom(){
+    const p=Number(el('atomProtons').value),n=Number(el('atomNeutrons').value),e=Number(el('atomElectrons').value);
+    if(!Number.isInteger(p)||!Number.isInteger(n)||!Number.isInteger(e)||p<1||p>20||n<0||n>30||e<0||e>20){el('atomSummary').textContent='مقادیر مجاز: پروتون ۱ تا ۲۰، نوترون ۰ تا ۳۰ و الکترون ۰ تا ۲۰.';return;}
+    const shells=[];let left=e;[2,8,8,2].forEach(cap=>{const count=Math.min(cap,left);if(count>0)shells.push(count);left-=count;});
+    let svg='<rect width="420" height="340" rx="16" fill="#09182b"/>';
+    const cx=210,cy=170;
+    shells.forEach((count,i)=>{const radius=48+i*37;svg+=`<circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="#85b5ff55" stroke-width="1.5"/>`;for(let j=0;j<count;j++){const a=-Math.PI/2+2*Math.PI*j/count;const x=cx+radius*Math.cos(a),y=cy+radius*Math.sin(a);svg+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="#54e4df" stroke="#eaffff" stroke-width="1.5"/>`; }});
+    svg+='<circle cx="210" cy="170" r="32" fill="#172f4a" stroke="#ffd166" stroke-width="2"/>';
+    const particles=Math.min(p+n,24);
+    for(let i=0;i<particles;i++){const a=i*2.399,r= i===0?0:Math.min(22,5+Math.sqrt(i)*6),x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;const proton=i<Math.min(p,particles);svg+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" fill="${proton?atomColors[1]:atomColors[2]}" stroke="#fff8" stroke-width=".7"/>`;}
+    svg+='<text x="210" y="324" text-anchor="middle" fill="#c1d2e6" font-size="12">مدل بور · نمایش شماتیک</text>';
+    el('atomCanvas').innerHTML=svg;
+    const known=elements.find(x=>x[2]===p);
+    const charge=p-e,chargeText=charge===0?'خنثی':charge>0?'یون مثبت '+charge+'+':'یون منفی '+Math.abs(charge)+'−';
+    el('atomSummary').textContent=(known?known[0]+' · ':'')+'عدد اتمی '+p+' · عدد جرمی تقریبی '+(p+n)+' · '+chargeText+' · لایه‌ها: '+(shells.length?shells.join('، '):'بدون الکترون');
+  }
+  if(el('drawAtom')){el('drawAtom').addEventListener('click',drawAtom);['atomProtons','atomNeutrons','atomElectrons'].forEach(id=>el(id).addEventListener('change',drawAtom));drawAtom();}
+  function renderPeriodic(){
+    const grid=el('periodicGrid');if(!grid)return;
+    grid.innerHTML=elements.map(x=>`<button type="button" class="element-tile" data-z="${x[2]}" aria-label="${x[0]}"><small>${x[2]}</small><b>${x[1]}</b><span>${x[0]}</span></button>`).join('');
+    function show(z){
+      const x=elements.find(item=>item[2]===z);if(!x)return;
+      grid.querySelectorAll('.element-tile').forEach(b=>b.classList.toggle('selected',Number(b.dataset.z)===z));
+      el('elementDetail').innerHTML=`<span class="element-symbol">${x[1]}</span><b>${x[0]}</b><p>عدد اتمی: ${x[2]} · جرم اتمی تقریبی: ${x[3]}</p><p>آرایش الکترونی لایه‌ای: ${x[4]}</p><p>کاربرد یا اهمیت: ${x[5]}</p>`;
+      el('atomProtons').value=x[2];el('atomElectrons').value=x[2];el('atomNeutrons').value=Math.max(0,x[3]-x[2]);drawAtom();
+    }
+    grid.addEventListener('click',event=>{const b=event.target.closest('[data-z]');if(b)show(Number(b.dataset.z));});
+    show(6);
+  }
+  renderPeriodic();
+  const select=el('moleculeSelect');
+  if(select&&typeof mols!=='undefined'){
+    select.innerHTML=mols.map((m,i)=>`<option value="${i}">${m[0]} · ${m[1]}</option>`).join('');
+    function showMolecule(i){
+      const m=mols[i];if(!m)return;
+      el('makerFormula').textContent=m[1];el('makerName').textContent=m[0];el('makerDescription').textContent=m[2];
+      let drawing='';m[5].forEach(([a,b,o])=>{drawing+=bond(m[4][a],m[4][b],o);});
+      m[3].forEach((symbol,index)=>{drawing+=atom(m[4][index][0],m[4][index][1],symbol,symbol==='H'?17:24);});
+      setSvg(el('makerCanvas'),drawing);
+    }
+    select.addEventListener('change',()=>showMolecule(Number(select.value)));
+    showMolecule(0);
+  }
 })();
 
 </script>
