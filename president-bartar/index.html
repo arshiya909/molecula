@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f7fb"><title>رئیس‌جمهور برتر | شبیه‌ساز مدیریت کشور</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#172033;--muted:#758198;--line:#e7ebf2;--green:#16845b;--red:#d84b4b;--gold:#d59a27}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}header{background:#fff;border-bottom:1px solid var(--line);padding:16px max(18px,calc((100% - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:5}.brand{font-weight:900;font-size:19px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.wrap{max-width:1120px;margin:22px auto;padding:0 16px}.hero{background:linear-gradient(120deg,#123f35,#197b57);color:white;border-radius:20px;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.hero h1{margin:0 0 8px;font-size:25px}.hero p{margin:0;color:#d9eee5;font-size:13px}.date{background:#ffffff20;border:1px solid #ffffff35;padding:12px 16px;border-radius:13px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}.stat span{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:23px;margin-top:9px}.layout{display:grid;grid-template-columns:1.35fr .85fr;gap:14px}.panel h2{font-size:17px;margin:0 0 14px}.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.action{border:1px solid var(--line);background:#fff;border-radius:13px;padding:14px;text-align:right;cursor:pointer;font:inherit;transition:.15s}.action:hover{border-color:var(--green);transform:translateY(-2px)}.action b{display:block;margin-bottom:6px}.action small{color:var(--muted);line-height:1.8}.bar{height:9px;background:#edf0f5;border-radius:9px;overflow:hidden;margin:8px 0 14px}.bar i{display:block;height:100%;background:var(--green);border-radius:9px}.meter{font-size:12px;color:var(--muted);display:flex;justify-content:space-between}.news{border-bottom:1px solid var(--line);padding:10px 0;font-size:13px;line-height:1.8}.news:last-child{border:0}.btn{border:0;background:var(--green);color:white;border-radius:10px;padding:10px 14px;font-weight:bold;cursor:pointer}.btn.secondary{background:#eef5f1;color:var(--green)}.topright{display:flex;gap:8px;align-items:center}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#172033;color:#fff;padding:12px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.2s;z-index:9}#toast.show{opacity:1}.flag{font-size:32px;margin-left:10px}footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.hero h1{font-size:21px}}@media(max-width:390px){.actions{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><div class="brand">🏛️ رئیس‌جمهور برتر<small>PRESIDENT SUPREME · شبیه‌ساز مدیریت کشور</small></div><div class="topright"><button class="btn secondary" onclick="resetGame()">شروع دوباره</button></div></header>
+<main class="wrap">
+<section class="hero"><div><h1><span class="flag">🇮🇷</span>جمهوری آریانا</h1><p>کشورت را اداره کن، تصمیم‌های مهم بگیر و آینده را بساز.</p></div><div class="date">📅 دوره ریاست‌جمهوری<br><b id="day">روز ۱ · سال ۱۴۰۵</b></div></section>
+<section class="grid">
+<div class="stat"><span>💰 خزانه ملی</span><strong id="money">۱۲۵ میلیارد</strong></div>
+<div class="stat"><span>😊 رضایت مردم</span><strong id="happiness">۶۸٪</strong></div>
+<div class="stat"><span>📈 اقتصاد</span><strong id="economy">۵۵٪</strong></div>
+<div class="stat"><span>🛡️ امنیت</span><strong id="security">۷۲٪</strong></div>
+</section>
+<div class="layout"><section class="panel"><h2>🏢 هیئت دولت · اقدامات اجرایی</h2><div class="actions">
+<button class="action" onclick="act('road')"><b>🛣️ توسعه زیرساخت</b><small>ساخت جاده و راه‌آهن · هزینه ۸ میلیارد</small></button>
+<button class="action" onclick="act('jobs')"><b>🏭 حمایت از تولید</b><small>ایجاد شغل و رونق صنعت · هزینه ۶ میلیارد</small></button>
+<button class="action" onclick="act('health')"><b>🏥 تقویت درمان</b><small>بهبود خدمات سلامت · هزینه ۵ میلیارد</small></button>
+<button class="action" onclick="act('education')"><b>🎓 سرمایه‌گذاری آموزشی</b><small>مدرسه و دانشگاه بهتر · هزینه ۴ میلیارد</small></button>
+<button class="action" onclick="act('security')"><b>🛡️ ارتقای امنیت</b><small>تقویت زیرساخت امنیتی · هزینه ۷ میلیارد</small></button>
+<button class="action" onclick="act('tax')"><b>📊 اصلاح مالیات</b><small>افزایش درآمد خزانه · اثر بر رضایت مردم</small></button>
+<button class="action" onclick="act('trade')"><b>🌐 توافق تجاری</b><small>گسترش تجارت خارجی · هزینه ۳ میلیارد</small></button>
+<button class="action" onclick="nextDay()"><b>⏩ پایان روز</b><small>گزارش روزانه و تغییر شرایط کشور</small></button>
+</div></section>
+<aside><section class="panel"><h2>📊 وضعیت کشور</h2><div class="meter"><span>رضایت مردم</span><b id="hLabel">۶۸٪</b></div><div class="bar"><i id="hBar" style="width:68%"></i></div><div class="meter"><span>قدرت اقتصادی</span><b id="eLabel">۵۵٪</b></div><div class="bar"><i id="eBar" style="width:55%"></i></div><div class="meter"><span>امنیت ملی</span><b id="sLabel">۷۲٪</b></div><div class="bar"><i id="sBar" style="width:72%"></i></div></section>
+<section class="panel" style="margin-top:14px"><h2>📰 اخبار و گزارش‌ها</h2><div id="log"><div class="news">🇮🇷 دولت جدید کار خود را آغاز کرد. مردم منتظر تصمیم‌های شما هستند.</div></div></section></aside></div>
+</main><footer>رئیس‌جمهور برتر · نسخه آزمایشی مستقل · پیشرفت بازی در همین مرورگر ذخیره می‌شود.</footer><div id="toast"></div>
+<script>
+const initial={day:1,money:125,h:68,e:55,s:72,log:['🇮🇷 دولت جدید کار خود را آغاز کرد. مردم منتظر تصمیم‌های شما هستند.']};let g;try{g=JSON.parse(localStorage.getItem('presidentSupreme'))||{...initial}}catch{g={...initial}}
+const fa=n=>new Intl.NumberFormat('fa-IR').format(n);function save(){localStorage.setItem('presidentSupreme',JSON.stringify(g));render()}function note(t){g.log.unshift(t);g.log=g.log.slice(0,7);toast(t)}function toast(t){let x=document.getElementById('toast');x.textContent=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),2100)}
+function render(){document.getElementById('day').textContent='روز '+fa(g.day)+' · سال ۱۴۰۵';document.getElementById('money').textContent=fa(g.money)+' میلیارد';[['happiness',g.h],['economy',g.e],['security',g.s]].forEach(([id,v])=>document.getElementById(id).textContent=fa(v)+'٪');[['h',g.h],['e',g.e],['s',g.s]].forEach(([k,v])=>{document.getElementById(k+'Label').textContent=fa(v)+'٪';document.getElementById(k+'Bar').style.width=v+'%'});document.getElementById('log').innerHTML=g.log.map(x=>'<div class="news">'+x+'</div>').join('')}
+function act(type){let a={road:[8,0,3,0,'🛣️ پروژه‌های زیرساختی آغاز شد.'],jobs:[6,2,5,0,'🏭 حمایت از تولید، فرصت‌های شغلی تازه ایجاد کرد.'],health:[5,4,0,0,'🏥 بودجه درمان افزایش یافت.'],education:[4,3,1,0,'🎓 سرمایه‌گذاری آموزشی تصویب شد.'],security:[7,0,0,6,'🛡️ امنیت ملی تقویت شد.'],tax:[0,-4,2,0,'📊 اصلاح مالیاتی اجرا شد؛ درآمد خزانه افزایش یافت.'],trade:[3,1,4,0,'🌐 توافق تجاری تازه‌ای امضا شد.']}[type];if(g.money<a[0])return toast('خزانه برای این تصمیم کافی نیست!');g.money-=a[0];g.h=Math.max(0,Math.min(100,g.h+a[1]));g.e=Math.max(0,Math.min(100,g.e+a[2]));g.s=Math.max(0,Math.min(100,g.s+a[3]));note(a[4]);save()}
+function nextDay(){g.day++;let income=Math.max(1,Math.round(g.e/12));g.money+=income;let change=Math.random()<.5?1:-1;g.h=Math.max(0,Math.min(100,g.h+change));note('📋 گزارش روز '+fa(g.day)+': درآمد ملی '+fa(income)+' میلیارد به خزانه اضافه شد.');save()}
+function resetGame(){if(confirm('همه پیشرفت‌ها پاک و بازی از ابتدا شروع شود؟')){g={...initial,log:[...initial.log]};save();toast('بازی از ابتدا آغاز شد.')}}
+render();
+</script></body></html>
