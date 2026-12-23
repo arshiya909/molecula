@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "Molecula | آزمایشگاه هوشمند شیمی",
+  "short_name": "Molecula",
+  "description": "آزمایشگاه تعاملی علوم نهم؛ یادگیری مولکول‌ها و شیمی",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101c32",
+  "theme_color": "#101c32",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
