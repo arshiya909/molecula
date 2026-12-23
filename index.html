@@ -1432,7 +1432,28 @@ if ("serviceWorker" in navigator) {
   {q:'چگالی از تقسیم چه چیزی بر حجم به دست می‌آید؟',opts:['جرم','دما','زمان','طول'],ans:0}
  ];
  let run=[],index=0,right=0,answered=false;
- function start(){run=bank.slice().sort(()=>Math.random()-.5).slice(0,10);index=0;right=0;answered=false;$('smartQuizIntro').hidden=true;$('smartQuizResult').hidden=true;$('smartQuizRun').hidden=false;render();}
+ // حذف سؤال‌های کاملاً تکراری از بانک و مخلوط‌کردن منصفانه با Fisher–Yates
+ const uniqueBank=[...new Map(bank.map(q=>[q.q.trim().replace(/\\s+/g,' '),q])).values()];
+ function shuffled(source){
+  const copy=source.slice();
+  for(let i=copy.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));
+   [copy[i],copy[j]]=[copy[j],copy[i]];
+  }
+  return copy;
+ }
+ function start(){
+  if(uniqueBank.length<10){
+   $('smartQuizIntro').hidden=false;
+   $('smartQuizRun').hidden=true;
+   $('smartQuizResult').hidden=true;
+   toast('برای ساخت آزمون، حداقل ۱۰ سؤال متفاوت لازم است.',true);
+   return;
+  }
+  run=shuffled(uniqueBank).slice(0,10);
+  index=0;right=0;answered=false;
+  $('smartQuizIntro').hidden=true;$('smartQuizResult').hidden=true;$('smartQuizRun').hidden=false;render();
+ }
  function render(){
   const q=run[index];answered=false;$('smartQuizCount').textContent='سؤال '+fa(index+1)+' از ۱۰';$('smartQuizScore').textContent='درست: '+fa(right);$('smartQuizBar').style.width=(index/10*100)+'%';$('smartQuizQuestion').textContent=q.q;$('smartQuizFeedback').hidden=true;$('smartQuizNext').hidden=true;$('smartQuizOptions').innerHTML='';
   q.opts.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.className='quiz-choice';b.textContent=v;b.addEventListener('click',()=>choose(i,b));$('smartQuizOptions').appendChild(b);});
