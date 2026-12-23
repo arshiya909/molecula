@@ -1,4 +1,4 @@
-const CACHE_NAME = "molecula-v22";
+const CACHE_NAME = "molecula-v23";
 const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon.svg"];
 
 self.addEventListener("install", event => {
