@@ -1106,14 +1106,21 @@ function showQuestionDeckEnd(target){
  const opts=$(mini?'qOpts':'mainQOpts');
  const feed=$(mini?'qFeed':'mainQFeed');
  if(text)text.textContent='آفرین! همه سؤال‌های این دور را پاسخ دادی. 🎉';
- if(opts)opts.innerHTML='';
- if(feed){feed.textContent='این دور تمام شد؛ برای دور تازه دوباره شروع کن.';feed.style.display='block';}
+ if(opts){
+  opts.innerHTML='';
+  const restart=document.createElement('button');
+  restart.type='button';restart.className='q-opt';
+  restart.textContent='🔄 شروع دور تازه';
+  restart.onclick=()=>{resetQuestionDeck();qIndex=0;currentQ=pickQuestion();if(currentQ)renderQuestion(target,currentQ);};
+  opts.appendChild(restart);
+ }
+ if(feed){feed.textContent='این دور تمام شد؛ سؤال‌ها تکرار نمی‌شوند. اگر آماده‌ای، دور تازه را شروع کن.';feed.style.display='block';}
  if(next)next.classList.remove('show');
 }
 function renderQuestion(target,qObj){const {q,opts,ans}=qObj;const area=target==='mini'?{text:$('qText'),opts:$('qOpts'),feed:$('qFeed'),next:$('nextQ'),num:$('qNum')}:{text:$('mainQText'),opts:$('mainQOpts'),feed:$('mainQFeed'),next:$('mainNextQ'),num:$('mainQNum')};area.text.textContent=q;area.feed.className='feedback';area.feed.style.display='none';area.next.classList.remove('show');area.num.textContent='سوال '+fa(++qIndex);const order=shuffle([0,1,2,3]);area.opts.innerHTML='';order.forEach(i=>{const btn=document.createElement('button');btn.className='q-opt';btn.textContent=opts[i];btn.onclick=()=>{[...area.opts.children].forEach(b=>b.disabled=true);if(i===ans){btn.classList.add('correct');playReward();area.feed.textContent=`آفرین ${playerName}! درست بود 🎉`;area.feed.className='feedback ok';quizCorrect++;addScore(10);progressMission('quiz');toast('+۱۰ امتیاز');confetti();checkBadges();}else{playWrong();btn.classList.add('wrong');const correctBtn=[...area.opts.children][order.indexOf(ans)];if(correctBtn)correctBtn.classList.add('correct');area.feed.textContent='اشتباه بود. پاسخ درست مشخص شده.';area.feed.className='feedback bad';toast('این بار نشد، ادامه بده!',true);}area.next.classList.add('show');};area.opts.appendChild(btn);});}
 function showMiniQuiz(){
  $('miniQuiz').classList.add('show');
- if(!questionDeck.length||questionDeckIndex>=questionDeck.length)resetQuestionDeck();
+ if(!questionDeck.length)resetQuestionDeck();
  currentQ=pickQuestion();
  if(currentQ)renderQuestion('mini',currentQ);else showQuestionDeckEnd('mini');
  $('miniQuiz').scrollIntoView({behavior:'smooth',block:'nearest'});
