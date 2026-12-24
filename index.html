@@ -876,7 +876,7 @@ const BADGES=[
 {id:'race',name:'مسابقه',emoji:'⏱️',check:()=>racePoints>=20}
 ];
 const CHALLENGES=[
-{c:1,h:4,name:'متان'},{c:2,h:6,name:'اتان'},{c:3,h:8,name:'پروپان'},{c:2,h:4,name:'اتن'},{c:2,h:2,name:'اتین'},{c:4,h:10,name:'بوتان'},{c:3,h:6,name:'پروپن'}
+{c:1,h:2,name:'ساخت آب (H₂O)'},{c:1,h:1,name:'شناخت اتم اکسیژن'},{c:1,h:3,name:'شناخت مولکول آمونیاک'},{c:1,h:0,name:'بررسی دی‌اکسید کربن'}
 ];
 function todayKey(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
 function getDailyChallenge(){const day=new Date().getDate();return CHALLENGES[day%CHALLENGES.length];}
@@ -1068,14 +1068,56 @@ else if(quizUnlocked&&builds>=2&&isNew){setTimeout(showMiniQuiz,600);}
 }
 }
 $('build').onclick=build;
-const questions=[{q:'فرمول عمومی آلکان‌ها کدام است؟',opts:['CₙH₂ₙ₊₂','CₙH₂ₙ','CₙH₂ₙ₋₂','CₙHₙ'],ans:0},{q:'فرمول عمومی آلکن‌ها کدام است؟',opts:['CₙH₂ₙ₊₂','CₙH₂ₙ','CₙH₂ₙ₋₂','CₙHₙ'],ans:1},{q:'فرمول عمومی آلکین‌ها کدام است؟',opts:['CₙH₂ₙ₊₂','CₙH₂ₙ','CₙH₂ₙ₋₂','CₙHₙ'],ans:2},{q:'نام مولکول C₃H₈ چیست؟',opts:['پروپان','پروپن','پروپین','بوتان'],ans:0},{q:'نام مولکول C₂H₄ چیست؟',opts:['اتان','اتن (اتیلن)','اتین','متان'],ans:1},{q:'نام مولکول C₂H₂ چیست؟',opts:['اتان','اتن','اتین (استیلن)','پروپان'],ans:2},{q:'متان چند اتم هیدروژن دارد؟',opts:['۲','۳','۴','۶'],ans:2},{q:'در آلکان‌ها نوع پیوند کربن-کربن چگونه است؟',opts:['یگانه','دوگانه','سه‌گانه','چهارگانه'],ans:0},{q:'کدام مولکول آلکن است؟',opts:['C₃H₈','C₂H₄','C₂H₆','CH₄'],ans:1},{q:'کدام مولکول آلکین است؟',opts:['C₂H₆','C₂H₄','C₂H₂','C₃H₈'],ans:2},{q:'فرمول مولکولی بوتان چیست؟',opts:['C₄H₁₀','C₄H₈','C₄H₆','C₃H₈'],ans:0},{q:'هر کربن حداکثر چند پیوند تشکیل می‌دهد؟',opts:['۲','۳','۴','۵'],ans:2},{q:'نام C₅H₁₂ چیست؟',opts:['پنتان','پنتن','پنتین','بوتان'],ans:0},{q:'اتیلن (اتن) چه کاربردی دارد؟',opts:['سوخت اصلی','ماده اولیه پلاستیک‌ها','گاز نجیب','اسید'],ans:1},{q:'ساده‌ترین هیدروکربن کدام است؟',opts:['اتان','متان','پروپان','اتن'],ans:1}];
+const questions=[
+{q:'عدد اتمی یک عنصر نشان‌دهنده چیست؟',opts:['تعداد پروتون‌ها','تعداد نوترون‌ها','مجموع پروتون و نوترون','تعداد لایه‌ها'],ans:0},
+{q:'ذره‌ای با بار الکتریکی منفی کدام است؟',opts:['پروتون','نوترون','الکترون','هسته'],ans:2},
+{q:'کدام ذره در هسته اتم قرار دارد؟',opts:['الکترون و پروتون','پروتون و نوترون','فقط الکترون','فقط نوترون'],ans:1},
+{q:'مولکول آب از چه اتم‌هایی ساخته شده است؟',opts:['دو هیدروژن و یک اکسیژن','دو اکسیژن و یک هیدروژن','یک کربن و دو اکسیژن','دو هیدروژن و دو اکسیژن'],ans:0},
+{q:'کدام مورد یک تغییر شیمیایی است؟',opts:['ذوب شدن یخ','خرد شدن قند','زنگ زدن آهن','تبخیر آب'],ans:2},
+{q:'در یک تغییر فیزیکی چه اتفاقی می‌افتد؟',opts:['ماده‌ای تازه حتماً ساخته می‌شود','حالت یا شکل ماده تغییر می‌کند','اتم‌ها نابود می‌شوند','جرم از بین می‌رود'],ans:1},
+{q:'کدام گزینه مخلوط همگن است؟',opts:['آب و روغن','آب‌نمک یکنواخت','شن و آب','خاک'],ans:1},
+{q:'در محلول آب‌نمک، آب چه نقشی دارد؟',opts:['حل‌شونده','حلال','رسوب','عنصر'],ans:1},
+{q:'کدام گزینه درباره پلیمرها درست است؟',opts:['از واحدهای کوچک تکرارشونده ساخته می‌شوند','همه فلز هستند','فقط در طبیعت وجود دارند','همیشه گازند'],ans:0},
+{q:'کدام ماده رسانای خوب جریان برق است؟',opts:['لاستیک','پلاستیک','مس','چوب خشک'],ans:2},
+{q:'عدد جرمی اتم از مجموع کدام ذرات به دست می‌آید؟',opts:['پروتون و نوترون','پروتون و الکترون','نوترون و الکترون','فقط پروتون'],ans:0},
+{q:'کدام نشانه می‌تواند نشان‌دهنده وقوع واکنش شیمیایی باشد؟',opts:['تغییر شکل ظرف','تولید گاز یا تشکیل رسوب','بریدن کاغذ','شکستن شیشه'],ans:1},
+{q:'در واکنش شیمیایی، طبق قانون پایستگی جرم چه چیزی ثابت می‌ماند؟',opts:['رنگ مواد','جرم کل مواد','حجم هر ماده','دمای مواد'],ans:1},
+{q:'کدام گزینه عنصر است؟',opts:['آب','نمک خوراکی','اکسیژن','دی‌اکسید کربن'],ans:2},
+{q:'ذره‌ای که بار الکتریکی ندارد چیست؟',opts:['پروتون','الکترون','نوترون','یون مثبت'],ans:2}
+];
 function shuffle(a){return a.map(v=>({v,s:Math.random()})).sort((x,y)=>x.s-y.s).map(x=>x.v);}
-function pickQuestion(){return questions[Math.floor(Math.random()*questions.length)];}
+let questionDeck=[],questionDeckIndex=0;
+function resetQuestionDeck(){questionDeck=shuffle(questions.slice());questionDeckIndex=0;}
+function pickQuestion(){
+ if(questionDeckIndex>=questionDeck.length)return null;
+ return questionDeck[questionDeckIndex++];
+}
+function showQuestionDeckEnd(target){
+ const mini=target==='mini';
+ const next=$(mini?'nextQ':'mainNextQ');
+ const text=$(mini?'qText':'mainQText');
+ const opts=$(mini?'qOpts':'mainQOpts');
+ const feed=$(mini?'qFeed':'mainQFeed');
+ if(text)text.textContent='آفرین! همه سؤال‌های این دور را پاسخ دادی. 🎉';
+ if(opts)opts.innerHTML='';
+ if(feed){feed.textContent='این دور تمام شد؛ برای دور تازه دوباره شروع کن.';feed.style.display='block';}
+ if(next)next.classList.remove('show');
+}
 function renderQuestion(target,qObj){const {q,opts,ans}=qObj;const area=target==='mini'?{text:$('qText'),opts:$('qOpts'),feed:$('qFeed'),next:$('nextQ'),num:$('qNum')}:{text:$('mainQText'),opts:$('mainQOpts'),feed:$('mainQFeed'),next:$('mainNextQ'),num:$('mainQNum')};area.text.textContent=q;area.feed.className='feedback';area.feed.style.display='none';area.next.classList.remove('show');area.num.textContent='سوال '+fa(++qIndex);const order=shuffle([0,1,2,3]);area.opts.innerHTML='';order.forEach(i=>{const btn=document.createElement('button');btn.className='q-opt';btn.textContent=opts[i];btn.onclick=()=>{[...area.opts.children].forEach(b=>b.disabled=true);if(i===ans){btn.classList.add('correct');playReward();area.feed.textContent=`آفرین ${playerName}! درست بود 🎉`;area.feed.className='feedback ok';quizCorrect++;addScore(10);progressMission('quiz');toast('+۱۰ امتیاز');confetti();checkBadges();}else{playWrong();btn.classList.add('wrong');const correctBtn=[...area.opts.children][order.indexOf(ans)];if(correctBtn)correctBtn.classList.add('correct');area.feed.textContent='اشتباه بود. پاسخ درست مشخص شده.';area.feed.className='feedback bad';toast('این بار نشد، ادامه بده!',true);}area.next.classList.add('show');};area.opts.appendChild(btn);});}
-function showMiniQuiz(){$('miniQuiz').classList.add('show');currentQ=pickQuestion();renderQuestion('mini',currentQ);$('miniQuiz').scrollIntoView({behavior:'smooth',block:'nearest'});}
-$('nextQ').onclick=()=>{currentQ=pickQuestion();renderQuestion('mini',currentQ);};
-$('startQuiz').onclick=()=>{$('startQuiz').style.display='none';$('mainQuiz').style.display='block';qIndex=0;currentQ=pickQuestion();renderQuestion('main',currentQ);};
-$('mainNextQ').onclick=()=>{currentQ=pickQuestion();renderQuestion('main',currentQ);};
+function showMiniQuiz(){
+ $('miniQuiz').classList.add('show');
+ if(!questionDeck.length||questionDeckIndex>=questionDeck.length)resetQuestionDeck();
+ currentQ=pickQuestion();
+ if(currentQ)renderQuestion('mini',currentQ);else showQuestionDeckEnd('mini');
+ $('miniQuiz').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+$('nextQ').onclick=()=>{currentQ=pickQuestion();if(currentQ)renderQuestion('mini',currentQ);else showQuestionDeckEnd('mini');};
+$('startQuiz').onclick=()=>{
+ $('startQuiz').style.display='none';$('mainQuiz').style.display='block';
+ qIndex=0;resetQuestionDeck();currentQ=pickQuestion();
+ if(currentQ)renderQuestion('main',currentQ);else showQuestionDeckEnd('main');
+};
+$('mainNextQ').onclick=()=>{currentQ=pickQuestion();if(currentQ)renderQuestion('main',currentQ);else showQuestionDeckEnd('main');};
 const mols=[['آب','H₂O','دو اتم هیدروژن و یک اتم اکسیژن. مایع حیات.',['O','H','H'],[[350,145],[265,205],[435,205]],[[0,1,1],[0,2,1]]],['آمونیاک (گاز)','NH₃','یک اتم نیتروژن و سه اتم هیدروژن.',['N','H','H','H'],[[350,145],[350,55],[265,205],[435,205]],[[0,1,1],[0,2,1],[0,3,1]]],['اسید سولفوریک','H₂SO₄','یک گوگرد، چهار اکسیژن و دو هیدروژن؛ نمایش آموزشی ساده‌شده.',['S','O','O','O','O','H','H'],[[350,145],[260,90],[440,90],[260,205],[440,205],[185,235],[515,235]],[[0,1,2],[0,2,2],[0,3,1],[0,4,1],[3,5,1],[4,6,1]]],['دی‌اکسید کربن','CO₂','ساختار خطی O=C=O.',['O','C','O'],[[230,145],[350,145],[470,145]],[[0,1,2],[1,2,2]]],['متان','CH₄','ساده‌ترین هیدروکربن.',['C','H','H','H','H'],[[350,145],[350,55],[260,145],[440,145],[350,235]],[[0,1,1],[0,2,1],[0,3,1],[0,4,1]]],['اتان','C₂H₆','دو کربن با پیوند یگانه.',['C','C','H','H','H','H','H','H'],[[300,145],[400,145],[300,55],[235,205],[300,235],[400,55],[465,205],[400,235]],[[0,1,1],[0,2,1],[0,3,1],[0,4,1],[1,5,1],[1,6,1],[1,7,1]]],['اتن (اتیلن)','C₂H₄','دو کربن با پیوند دوگانه.',['C','C','H','H','H','H'],[[300,145],[400,145],[300,55],[300,235],[400,55],[400,235]],[[0,1,2],[0,2,1],[0,3,1],[1,4,1],[1,5,1]]],['اتین (استیلن)','C₂H₂','دو کربن با پیوند سه‌گانه.',['C','C','H','H'],[[300,145],[400,145],[210,145],[490,145]],[[0,1,3],[0,2,1],[1,3,1]]],['اتیلن گلیکول','C₂H₆O₂','ساختار ساده‌شده HO–CH₂–CH₂–OH.',['C','C','O','O','H','H','H','H','H','H'],[[300,145],[400,145],[210,145],[490,145],[300,65],[300,225],[250,195],[400,65],[400,225],[540,195]],[[0,1,1],[0,2,1],[1,3,1],[0,4,1],[0,5,1],[0,6,1],[1,7,1],[1,8,1],[3,9,1]]],['هیدروژن','H','عنصر شماره ۱ · سبک‌ترین عنصر.',['H'],[[350,150]],[]],['هلیوم','He','عنصر شماره ۲ · گاز نجیب.',['He'],[[350,150]],[]],['لیتیوم','Li','عنصر شماره ۳ · فلز قلیایی.',['Li'],[[350,150]],[]],['بریلیوم','Be','عنصر شماره ۴.',['Be'],[[350,150]],[]],['بور','B','عنصر شماره ۵ · شبه‌فلز.',['B'],[[350,150]],[]],['کربن','C','عنصر شماره ۶ · پایه شیمی آلی.',['C'],[[350,150]],[]],['نیتروژن','N','عنصر شماره ۷.',['N'],[[350,150]],[]],['اکسیژن','O','عنصر شماره ۸.',['O'],[[350,150]],[]],['فلوئور','F','عنصر شماره ۹.',['F'],[[350,150]],[]],['نئون','Ne','عنصر شماره ۱۰.',['Ne'],[[350,150]],[]],['سدیم','Na','عنصر شماره ۱۱.',['Na'],[[350,150]],[]],['منیزیم','Mg','عنصر شماره ۱۲.',['Mg'],[[350,150]],[]],['آلومینیوم','Al','عنصر شماره ۱۳.',['Al'],[[350,150]],[]],['سیلیسیم','Si','عنصر شماره ۱۴.',['Si'],[[350,150]],[]],['فسفر','P','عنصر شماره ۱۵.',['P'],[[350,150]],[]],['گوگرد','S','عنصر شماره ۱۶.',['S'],[[350,150]],[]],['کلر','Cl','عنصر شماره ۱۷.',['Cl'],[[350,150]],[]],['آرگون','Ar','عنصر شماره ۱۸.',['Ar'],[[350,150]],[]],['پتاسیم','K','عنصر شماره ۱۹.',['K'],[[350,150]],[]],['کلسیم','Ca','عنصر شماره ۲۰ · در استخوان و دندان.',['Ca'],[[350,150]],[]]];
 function model(m){let s='';m[5].forEach(([a,b,o])=>s+=bond(m[4][a],m[4][b],o));const isSingle=m[3].length===1;m[3].forEach((a,i)=>{const r=isSingle?38:(a==='H'?17:24);s+=atom(...m[4][i],a,r);});return s;}
 function selectMol(i){const m=mols[i];$('libFormula').textContent=m[1];$('libName').textContent=m[0];$('libDesc').textContent=m[2];setSvg($('libMolecule'),model(m));}
