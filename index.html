@@ -253,6 +253,11 @@ body{background:radial-gradient(ellipse at 15% 0%,#dbeafe 0%,#f8fbff 48%,#eaf2ff
 .confetti-piece{box-shadow:0 2px 5px #1e3a8a22}
 
 
+/* Keep the first-page answer choices visible on small screens and during initialization. */
+#guessOptions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;min-height:48px;visibility:visible;opacity:1}
+#guessOptions .guess-option{display:block;min-width:0;width:100%;visibility:visible;opacity:1;position:relative;z-index:2;white-space:normal;line-height:1.7}
+@media(max-width:480px){#guessOptions{grid-template-columns:1fr}}
+
 /* Bright ice-blue guess-game edition */
 :root{--cyan:#2563eb;--blue:#60a5fa;--gold:#d97706;--bg:#edf5ff;--panel:#fff;--text:#172554;--muted:#64748b}
 body{background:radial-gradient(ellipse at 12% 0%,#dbeafe 0%,#f8fbff 52%,#eaf3ff 100%);color:#172554}
@@ -732,7 +737,7 @@ header,.hero,.top-hero{background:linear-gradient(120deg,#062b4d 0%,#075985 48%,
   <p class="guess-instruction" id="guessInstruction">فرمول را ببین و نام درست مولکول را حدس بزن!</p>
   <div class="guess-formula" id="guessFormula">CH₄</div>
   <div class="guess-structure-wrap" id="guessStructureWrap" hidden><div class="structure-caption">ساختار مولکول را ببین و تعداد اتم‌ها را حدس بزن</div><svg id="guessStructure" viewBox="0 0 700 300" role="img" aria-label="ساختار مولکول"></svg></div>
-  <div class="guess-options" id="guessOptions"></div>
+  <div class="guess-options" id="guessOptions" aria-live="polite"><button type="button" class="guess-option">متان</button><button type="button" class="guess-option">اتان</button><button type="button" class="guess-option">پروپان</button><button type="button" class="guess-option">بوتان</button></div>
   <div class="guess-feedback" id="guessFeedback" aria-live="polite"></div>
   <button class="primary guess-next" id="guessNext" type="button" hidden>سؤال بعدی ←</button>
   <div class="guess-reward">⭐ پاسخ درست: ۲۰ امتیاز <span>🎁 هر ۳ پاسخ درست پیاپی: ۱۵ امتیاز اضافه؛ ۵ و ۱۰ پاسخ پیاپی جایزه ویژه دارند!</span></div>
