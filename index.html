@@ -479,7 +479,7 @@ body{background:radial-gradient(ellipse at 12% 0%,#dbeafe 0%,#f8fbff 52%,#eaf3ff
 <div class="tutorial-step">
 <span class="tut-icon">📚</span>
 <div class="tut-title">کتابخانه و جدول‌ها</div>
-<div class="tut-text">در بخش <b>کتابخانه</b> می‌توانی مولکول‌های معروف و عناصر ۱ تا ۲۰ را ببینی.<br>در بخش <b>جدول‌های کتاب</b> هم لیست آلکان‌ها، آلکن‌ها و آلکین‌ها آماده است.</div>
+<div class="tut-text">در بخش <b>کتابخانه</b> می‌توانی مولکول‌های معروف و عناصر ۱ تا ۲۰ را ببینی.<br>در بخش <b>جدول‌های کتاب</b> می‌توانی ساختار و فرمول آلکن‌ها را بررسی کنی.</div>
 <button class="intro-btn primary" id="btnStart">شروع آزمایشگاه ✨</button>
 </div></div>
 </div></div>
@@ -565,7 +565,7 @@ body{background:radial-gradient(ellipse at 12% 0%,#dbeafe 0%,#f8fbff 52%,#eaf3ff
   <h2>🧬 آزمایشگاه نمایش سه‌بعدی مولکول</h2>
   <p class="hint">مولکول را انتخاب کن و با کشیدن انگشت یا ماوس بچرخان. مدل‌ها آموزشی و ساده‌شده‌اند و اندازه و زاویه‌ها دقیقاً مقیاس واقعی نیستند.</p>
   <div class="field"><label for="molecule3dSelect">انتخاب مولکول</label><select id="molecule3dSelect">
-   <option value="water">آب · H₂O</option><option value="co2">دی‌اکسید کربن · CO₂</option><option value="methane">متان · CH₄</option><option value="ammonia">آمونیاک · NH₃</option><option value="oxygen">اکسیژن · O₂</option><option value="ethene">اتن · C₂H₄</option>
+   <option value="water">آب · H₂O</option><option value="co2">دی‌اکسید کربن · CO₂</option><option value="ammonia">آمونیاک · NH₃</option><option value="oxygen">اکسیژن · O₂</option><option value="ethene">اتن · C₂H₄</option>
    <option value="hydrogen">هیدروژن · H₂</option><option value="nitrogen">نیتروژن · N₂</option><option value="ozone">اوزون · O₃</option><option value="peroxide">آب‌اکسیژنه · H₂O₂</option><option value="hcl">هیدروژن کلرید · HCl</option><option value="h2s">هیدروژن سولفید · H₂S</option><option value="so2">دی‌اکسید گوگرد · SO₂</option><option value="methanol">متانول · CH₄O</option><option value="ethanol">اتانول · C₂H₆O</option><option value="benzene">بنزن · C₆H₆</option><option value="acetic">اسید استیک · C₂H₄O₂</option>
   </select></div>
   <div class="molecule3d-stage" id="molecule3dStage" aria-label="مدل سه‌بعدی تعاملی؛ برای چرخاندن بکش">
@@ -721,7 +721,7 @@ body{background:radial-gradient(ellipse at 12% 0%,#dbeafe 0%,#f8fbff 52%,#eaf3ff
   <div class="guess-top"><span>مرحلهٔ حدس</span><b id="guessProgress">سؤال ۱</b></div>
   <div class="guess-modes"><button type="button" class="guess-mode active" id="guessNameMode">حدس نام مولکول</button><button type="button" class="guess-mode" id="guessCountMode">حدس تعداد اتم‌ها</button></div>
   <p class="guess-instruction" id="guessInstruction">فرمول را ببین و نام درست مولکول را حدس بزن!</p>
-  <div class="guess-formula" id="guessFormula">CH₄</div>
+  <div class="guess-formula" id="guessFormula">C₂H₄</div>
   <div class="guess-structure-wrap" id="guessStructureWrap" hidden><div class="structure-caption">ساختار مولکول را ببین و تعداد اتم‌ها را حدس بزن</div><svg id="guessStructure" viewBox="0 0 700 300" role="img" aria-label="ساختار مولکول"></svg></div>
   <div class="guess-options" id="guessOptions"></div>
   <div class="guess-feedback" id="guessFeedback" aria-live="polite"></div>
@@ -735,11 +735,11 @@ body{background:radial-gradient(ellipse at 12% 0%,#dbeafe 0%,#f8fbff 52%,#eaf3ff
 <div class="field"><label>تعداد هیدروژن (H)</label><input id="hydrogen" type="number" min="0" max="26" value="8"></div>
 </div>
 <div class="field" style="margin-top:12px"><label>نوع پیوند</label>
-<select id="family"><option value="auto">تشخیص خودکار</option><option value="alkane">آلکان · یگانه</option><option value="alkene">آلکن · دوگانه</option><option value="alkyne">آلکین · سه‌گانه</option></select>
+<select id="family"><option value="auto">تشخیص خودکار</option><option value="alkene">آلکن · دوگانه</option></select>
 </div>
 <button class="primary" id="build">ساخت مولکول ✨</button>
 <p class="hint">محدوده: ۱ تا ۱۲ کربن · مدل‌ها زنجیری و ساده‌شده هستند.</p>
-<div class="note"><b>فرمول‌های عمومی:</b><br>آلکان: CₙH₂ₙ₊₂ &nbsp;·&nbsp; آلکن: CₙH₂ₙ &nbsp;·&nbsp; آلکین: CₙH₂ₙ₋₂</div>
+<div class="note"><b>فرمول عمومی آلکن‌ها:</b><br>CₙH₂ₙ · دارای یک پیوند دوگانه بین اتم‌های کربن</div>
 <div class="build-progress"><span id="buildBar"></span></div>
 <p class="hint fun" style="margin-top:6px" id="buildHint">بعد از ۲ ساخت جدید موفق، آزمون فعال می‌شود.</p>
 <div class="live-hint" id="liveHint">هر مولکول جدید = امتیاز + سرگرمی بیشتر ✨</div>
@@ -754,15 +754,15 @@ body{background:radial-gradient(ellipse at 12% 0%,#dbeafe 0%,#f8fbff 52%,#eaf3ff
 </div>
 </div>
 <div class="panel" id="moleculeResultPanel">
-<div class="head"><h2>🧬 مدل گلوله‌و‌میله‌ای</h2><b class="eyebrow" id="kind">آلکان</b></div>
-<div class="formula" id="formula">C₃H₈</div>
+<div class="head"><h2>🧬 مدل گلوله‌و‌میله‌ای</h2><b class="eyebrow" id="kind">آلکن</b></div>
+<div class="formula" id="formula">C₂H₄</div>
 <svg id="molecule" class="molecule" viewBox="0 0 700 300"></svg>
 <div class="info">
-<div><small>نام</small><b id="name">پروپان</b></div>
-<div><small>کربن</small><b id="cCount">۳</b></div>
-<div><small>هیدروژن</small><b id="hCount">۸</b></div>
+<div><small>نام</small><b id="name">اتن</b></div>
+<div><small>کربن</small><b id="cCount">۲</b></div>
+<div><small>هیدروژن</small><b id="hCount">۴</b></div>
 </div>
-<div class="note" id="explain">پروپان از خانواده آلکان‌هاست و پیوندهای کربن آن یگانه است.</div>
+<div class="note" id="explain">اتن از خانواده آلکن‌هاست و بین دو اتم کربن آن یک پیوند دوگانه وجود دارد.</div>
 <div class="quiz-panel" id="miniQuiz">
 <div class="quiz-header"><span class="quiz-title">🎯 سوال سریع</span><span style="color:var(--muted);font-size:12px" id="qNum">سوال ۱</span></div>
 <div class="quiz-q" id="qText"></div>
@@ -784,13 +784,9 @@ body{background:radial-gradient(ellipse at 12% 0%,#dbeafe 0%,#f8fbff 52%,#eaf3ff
 </section>
 <section class="view" id="tables">
 <div class="panel">
-<h2>جدول آلکان‌ها · پیوند یگانه</h2>
-<div class="tablewrap"><table><thead><tr><th>تعداد کربن</th><th>نام</th><th>فرمول مولکولی</th></tr></thead><tbody id="alkaneRows"></tbody></table></div>
 <h2>جدول آلکن‌ها · یک پیوند دوگانه</h2>
 <div class="tablewrap"><table><thead><tr><th>تعداد کربن</th><th>نام</th><th>فرمول مولکولی</th><th>نمونه ساختاری</th></tr></thead><tbody id="alkeneRows"></tbody></table></div>
-<h2>جدول آلکین‌ها · یک پیوند سه‌گانه</h2>
-<div class="tablewrap"><table><thead><tr><th>تعداد کربن</th><th>نام</th><th>فرمول مولکولی</th></tr></thead><tbody id="alkyneRows"></tbody></table></div>
-<div class="note">جدول، زنجیرهای ساده و راست‌زنجیر را نشان می‌دهد؛ بعضی فرمول‌ها می‌توانند ایزومر داشته باشند.</div>
+<div class="note">جدول، نمونه‌هایی از آلکن‌های زنجیری ساده را نشان می‌دهد.</div>
 </div></section>
 <section class="view" id="quiz">
 <div class="panel">
@@ -857,9 +853,7 @@ const soundToggle=document.getElementById('soundToggle');
 if(soundToggle)soundToggle.onclick=()=>{soundEnabled=!soundEnabled;soundToggle.textContent=soundEnabled?'🔊 صدا روشن':'🔇 صدا خاموش';soundToggle.classList.toggle('off',!soundEnabled);if(soundEnabled)playReward();};
 document.addEventListener('click',e=>{if(e.target.closest('button')&& !e.target.closest('#soundToggle'))playClick();});
 
-const alk=['','متان','اتان','پروپان','بوتان','پنتان','هگزان','هپتان','اوکتان','نونان','دکان','آندکان','دودکان'];
 const ene=['','','اتن (اتیلن)','پروپن (پروپیلن)','بوتن','پنتن','هگزن','هپتن','اوکتن','نونن','دکن','آندکن','دودکن'];
-const yne=['','','اتین (استیلن)','پروپین','بوتین','پنتین','هگزین','هپتین','اوکتین','نونین','دکین','آندکین','دودکین'];
 let playerName='',score=0,builds=0,quizUnlocked=false,currentQ=null,qIndex=0,builtSet=new Set(),lastKey='';
 let level=1, ownedThemes=['default'], activeTheme='default';
 let missionDay='',missionProgress={build:0,quiz:0,challenge:0},missionClaimed=[];
@@ -1051,7 +1045,7 @@ function atom(x,y,a,r){const isLight=a==='H'||a==='He'||a==='Ne'||a==='Ar';const
 function bond(p,q,o=1){let dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy)||1,px=-dy/l*5,py=dx/l*5,s='';for(let k=0;k<o;k++){let z=(k-(o-1)/2)*8;s+=`<line class="bond" x1="${p[0]+px*z/5}" y1="${p[1]+py*z/5}" x2="${q[0]+px*z/5}" y2="${q[1]+py*z/5}"/>`;}return s;}
 function setSvg(el,s){el.innerHTML='<defs><radialGradient id="molbg"><stop stop-color="#1c3c5c"/><stop offset="1" stop-color="#0b1a2d"/></radialGradient></defs><rect width="700" height="300" rx="16" fill="url(#molbg)"/>'+s;el.classList.remove('glow');void el.offsetWidth;el.classList.add('glow');}
 function chain(c,o){let pts=[],step=Math.min(115,570/Math.max(1,c-1)),start=(700-(c-1)*step)/2;for(let i=0;i<c;i++)pts.push([start+i*step,150+(i%2?24:-24)]);let val=pts.map(()=>4),s='';for(let i=0;i<c-1;i++){let z=o===1?1:(i===0?o:1);val[i]-=z;val[i+1]-=z;s+=bond(pts[i],pts[i+1],z);}pts.forEach((p,i)=>{for(let j=0;j<val[i];j++){let a=-Math.PI/2+2*Math.PI*j/val[i]+(i%2?.2:0);let q=[p[0]+Math.cos(a)*54,p[1]+Math.sin(a)*54];s+=bond(p,q)+atom(q[0],q[1],'H',16);}});pts.forEach(p=>s+=atom(p[0],p[1],'C',23));return s;}
-function build(){const btn=$('build');btn.classList.remove('ripple');void btn.offsetWidth;btn.classList.add('ripple');let c=+$('carbon').value,h=+$('hydrogen').value,k=$('family').value;if(!Number.isInteger(c)||!Number.isInteger(h)||c<1||c>12||h<0||h>26){alert('تعداد اتم‌ها را بین محدوده مجاز وارد کن.');return;}let o=0,kind='',nm='';if((k==='auto'||k==='alkane')&&h===2*c+2){o=1;kind='آلکان';nm=alk[c];}else if(c>=2&&(k==='auto'||k==='alkene')&&h===2*c){o=2;kind='آلکن';nm=ene[c];}else if(c>=2&&(k==='auto'||k==='alkyne')&&h===2*c-2){o=3;kind='آلکین';nm=yne[c];}$('formula').textContent=fml(c,h);$('cCount').textContent=fa(c);$('hCount').textContent=fa(h);$('kind').textContent=kind||'فرمول نامنطبق';$('name').textContent=nm||'قابل تشخیص نیست';if(!o){$('explain').textContent='این فرمول با فرمول عمومی آلکان، آلکن یا آلکین زنجیری ساده مطابق نیست.';setSvg($('molecule'),'<text x="350" y="160" fill="#ffd166" font-size="24" text-anchor="middle">فرمول را بررسی کن</text>');return;}$('explain').textContent=kind+'؛ '+(o===1?'تمام پیوندهای کربن-کربن یگانه‌اند.':o===2?'یک پیوند دوگانه در ابتدای زنجیر قرار دارد.':'یک پیوند سه‌گانه در ابتدای زنجیر قرار دارد.')+' هر کربن در مجموع چهار پیوند تشکیل می‌دهد.';setSvg($('molecule'),chain(c,o));
+function build(){const btn=$('build');btn.classList.remove('ripple');void btn.offsetWidth;btn.classList.add('ripple');let c=+$('carbon').value,h=+$('hydrogen').value,k=$('family').value;if(!Number.isInteger(c)||!Number.isInteger(h)||c<1||c>12||h<0||h>26){alert('تعداد اتم‌ها را بین محدوده مجاز وارد کن.');return;}let o=0,kind='',nm='';if(c>=2&&(k==='auto'||k==='alkene')&&h===2*c){o=2;kind='آلکن';nm=ene[c];}$('formula').textContent=fml(c,h);$('cCount').textContent=fa(c);$('hCount').textContent=fa(h);$('kind').textContent=kind||'فرمول نامنطبق';$('name').textContent=nm||'قابل تشخیص نیست';if(!o){$('explain').textContent='این فرمول با ساختار سادهٔ آلکن‌ها مطابقت ندارد.';setSvg($('molecule'),'<text x="350" y="160" fill="#ffd166" font-size="24" text-anchor="middle">فرمول را بررسی کن</text>');return;}$('explain').textContent=kind+'؛ یک پیوند دوگانه در ابتدای زنجیر قرار دارد. هر کربن در مجموع چهار پیوند تشکیل می‌دهد.';setSvg($('molecule'),chain(c,o));
 $('formula').classList.remove('success-flash');void $('formula').offsetWidth;$('formula').classList.add('success-flash');
 const rightPanel=$('molecule').closest('.panel');if(rightPanel){rightPanel.classList.remove('success-glow');void rightPanel.offsetWidth;rightPanel.classList.add('success-glow');burst(rightPanel);}
 const lh=$('liveHint');if(lh){lh.classList.add('show');lh.textContent='مدل ساخته شد! اگر مولکول جدید باشه امتیاز می‌گیری 🌟';}
@@ -1118,12 +1112,12 @@ $('startQuiz').onclick=()=>{
  if(currentQ)renderQuestion('main',currentQ);else showQuestionDeckEnd('main');
 };
 $('mainNextQ').onclick=()=>{currentQ=pickQuestion();if(currentQ)renderQuestion('main',currentQ);else showQuestionDeckEnd('main');};
-const mols=[['آب','H₂O','دو اتم هیدروژن و یک اتم اکسیژن. مایع حیات.',['O','H','H'],[[350,145],[265,205],[435,205]],[[0,1,1],[0,2,1]]],['آمونیاک (گاز)','NH₃','یک اتم نیتروژن و سه اتم هیدروژن.',['N','H','H','H'],[[350,145],[350,55],[265,205],[435,205]],[[0,1,1],[0,2,1],[0,3,1]]],['اسید سولفوریک','H₂SO₄','یک گوگرد، چهار اکسیژن و دو هیدروژن؛ نمایش آموزشی ساده‌شده.',['S','O','O','O','O','H','H'],[[350,145],[260,90],[440,90],[260,205],[440,205],[185,235],[515,235]],[[0,1,2],[0,2,2],[0,3,1],[0,4,1],[3,5,1],[4,6,1]]],['دی‌اکسید کربن','CO₂','ساختار خطی O=C=O.',['O','C','O'],[[230,145],[350,145],[470,145]],[[0,1,2],[1,2,2]]],['متان','CH₄','ساده‌ترین هیدروکربن.',['C','H','H','H','H'],[[350,145],[350,55],[260,145],[440,145],[350,235]],[[0,1,1],[0,2,1],[0,3,1],[0,4,1]]],['اتان','C₂H₆','دو کربن با پیوند یگانه.',['C','C','H','H','H','H','H','H'],[[300,145],[400,145],[300,55],[235,205],[300,235],[400,55],[465,205],[400,235]],[[0,1,1],[0,2,1],[0,3,1],[0,4,1],[1,5,1],[1,6,1],[1,7,1]]],['اتن (اتیلن)','C₂H₄','دو کربن با پیوند دوگانه.',['C','C','H','H','H','H'],[[300,145],[400,145],[300,55],[300,235],[400,55],[400,235]],[[0,1,2],[0,2,1],[0,3,1],[1,4,1],[1,5,1]]],['اتین (استیلن)','C₂H₂','دو کربن با پیوند سه‌گانه.',['C','C','H','H'],[[300,145],[400,145],[210,145],[490,145]],[[0,1,3],[0,2,1],[1,3,1]]],['اتیلن گلیکول','C₂H₆O₂','ساختار ساده‌شده HO–CH₂–CH₂–OH.',['C','C','O','O','H','H','H','H','H','H'],[[300,145],[400,145],[210,145],[490,145],[300,65],[300,225],[250,195],[400,65],[400,225],[540,195]],[[0,1,1],[0,2,1],[1,3,1],[0,4,1],[0,5,1],[0,6,1],[1,7,1],[1,8,1],[3,9,1]]],['هیدروژن','H','عنصر شماره ۱ · سبک‌ترین عنصر.',['H'],[[350,150]],[]],['هلیوم','He','عنصر شماره ۲ · گاز نجیب.',['He'],[[350,150]],[]],['لیتیوم','Li','عنصر شماره ۳ · فلز قلیایی.',['Li'],[[350,150]],[]],['بریلیوم','Be','عنصر شماره ۴.',['Be'],[[350,150]],[]],['بور','B','عنصر شماره ۵ · شبه‌فلز.',['B'],[[350,150]],[]],['کربن','C','عنصر شماره ۶ · پایه شیمی آلی.',['C'],[[350,150]],[]],['نیتروژن','N','عنصر شماره ۷.',['N'],[[350,150]],[]],['اکسیژن','O','عنصر شماره ۸.',['O'],[[350,150]],[]],['فلوئور','F','عنصر شماره ۹.',['F'],[[350,150]],[]],['نئون','Ne','عنصر شماره ۱۰.',['Ne'],[[350,150]],[]],['سدیم','Na','عنصر شماره ۱۱.',['Na'],[[350,150]],[]],['منیزیم','Mg','عنصر شماره ۱۲.',['Mg'],[[350,150]],[]],['آلومینیوم','Al','عنصر شماره ۱۳.',['Al'],[[350,150]],[]],['سیلیسیم','Si','عنصر شماره ۱۴.',['Si'],[[350,150]],[]],['فسفر','P','عنصر شماره ۱۵.',['P'],[[350,150]],[]],['گوگرد','S','عنصر شماره ۱۶.',['S'],[[350,150]],[]],['کلر','Cl','عنصر شماره ۱۷.',['Cl'],[[350,150]],[]],['آرگون','Ar','عنصر شماره ۱۸.',['Ar'],[[350,150]],[]],['پتاسیم','K','عنصر شماره ۱۹.',['K'],[[350,150]],[]],['کلسیم','Ca','عنصر شماره ۲۰ · در استخوان و دندان.',['Ca'],[[350,150]],[]]];
+const mols=[['آب','H₂O','دو اتم هیدروژن و یک اتم اکسیژن. مایع حیات.',['O','H','H'],[[350,145],[265,205],[435,205]],[[0,1,1],[0,2,1]]],['آمونیاک (گاز)','NH₃','یک اتم نیتروژن و سه اتم هیدروژن.',['N','H','H','H'],[[350,145],[350,55],[265,205],[435,205]],[[0,1,1],[0,2,1],[0,3,1]]],['اسید سولفوریک','H₂SO₄','یک گوگرد، چهار اکسیژن و دو هیدروژن؛ نمایش آموزشی ساده‌شده.',['S','O','O','O','O','H','H'],[[350,145],[260,90],[440,90],[260,205],[440,205],[185,235],[515,235]],[[0,1,2],[0,2,2],[0,3,1],[0,4,1],[3,5,1],[4,6,1]]],['دی‌اکسید کربن','CO₂','ساختار خطی O=C=O.',['O','C','O'],[[230,145],[350,145],[470,145]],[[0,1,2],[1,2,2]]],['اتن (اتیلن)','C₂H₄','دو کربن با پیوند دوگانه.',['C','C','H','H','H','H'],[[300,145],[400,145],[300,55],[300,235],[400,55],[400,235]],[[0,1,2],[0,2,1],[0,3,1],[1,4,1],[1,5,1]]],['اتیلن گلیکول','C₂H₆O₂','ساختار ساده‌شده HO–CH₂–CH₂–OH.',['C','C','O','O','H','H','H','H','H','H'],[[300,145],[400,145],[210,145],[490,145],[300,65],[300,225],[250,195],[400,65],[400,225],[540,195]],[[0,1,1],[0,2,1],[1,3,1],[0,4,1],[0,5,1],[0,6,1],[1,7,1],[1,8,1],[3,9,1]]],['هیدروژن','H','عنصر شماره ۱ · سبک‌ترین عنصر.',['H'],[[350,150]],[]],['هلیوم','He','عنصر شماره ۲ · گاز نجیب.',['He'],[[350,150]],[]],['لیتیوم','Li','عنصر شماره ۳ · فلز قلیایی.',['Li'],[[350,150]],[]],['بریلیوم','Be','عنصر شماره ۴.',['Be'],[[350,150]],[]],['بور','B','عنصر شماره ۵ · شبه‌فلز.',['B'],[[350,150]],[]],['کربن','C','عنصر شماره ۶ · پایه شیمی آلی.',['C'],[[350,150]],[]],['نیتروژن','N','عنصر شماره ۷.',['N'],[[350,150]],[]],['اکسیژن','O','عنصر شماره ۸.',['O'],[[350,150]],[]],['فلوئور','F','عنصر شماره ۹.',['F'],[[350,150]],[]],['نئون','Ne','عنصر شماره ۱۰.',['Ne'],[[350,150]],[]],['سدیم','Na','عنصر شماره ۱۱.',['Na'],[[350,150]],[]],['منیزیم','Mg','عنصر شماره ۱۲.',['Mg'],[[350,150]],[]],['آلومینیوم','Al','عنصر شماره ۱۳.',['Al'],[[350,150]],[]],['سیلیسیم','Si','عنصر شماره ۱۴.',['Si'],[[350,150]],[]],['فسفر','P','عنصر شماره ۱۵.',['P'],[[350,150]],[]],['گوگرد','S','عنصر شماره ۱۶.',['S'],[[350,150]],[]],['کلر','Cl','عنصر شماره ۱۷.',['Cl'],[[350,150]],[]],['آرگون','Ar','عنصر شماره ۱۸.',['Ar'],[[350,150]],[]],['پتاسیم','K','عنصر شماره ۱۹.',['K'],[[350,150]],[]],['کلسیم','Ca','عنصر شماره ۲۰ · در استخوان و دندان.',['Ca'],[[350,150]],[]]];
 function model(m){let s='';m[5].forEach(([a,b,o])=>s+=bond(m[4][a],m[4][b],o));const isSingle=m[3].length===1;m[3].forEach((a,i)=>{const r=isSingle?38:(a==='H'?17:24);s+=atom(...m[4][i],a,r);});return s;}
 function selectMol(i){const m=mols[i];$('libFormula').textContent=m[1];$('libName').textContent=m[0];$('libDesc').textContent=m[2];setSvg($('libMolecule'),model(m));}
 $('libraryCards').innerHTML=mols.map((m,i)=>`<button class="molcard" data-i="${i}"><b>${m[0]}</b><span>${m[1]}</span><small>نمایش مدل ←</small></button>`).join('');
 $('libraryCards').onclick=e=>{const b=e.target.closest('[data-i]');if(b)selectMol(+b.dataset.i);};
-function tables(){let a='',e='',y='';for(let n=1;n<=10;n++){a+=`<tr><td>${fa(n)}</td><td>${alk[n]}</td><td class="ltr">C${sub(n)}H${sub(2*n+2)}</td></tr>`;if(n>1){e+=`<tr><td>${fa(n)}</td><td>${ene[n]}</td><td class="ltr">C${sub(n)}H${sub(2*n)}</td><td class="ltr">${n===2?'CH₂=CH₂':n===3?'CH₃–CH=CH₂':'CH₃–(CH₂)'+sub(n-2)+'–CH=CH₂'}</td></tr>`;y+=`<tr><td>${fa(n)}</td><td>${yne[n]}</td><td class="ltr">C${sub(n)}H${sub(2*n-2)}</td></tr>`;}}$('alkaneRows').innerHTML=a;$('alkeneRows').innerHTML=e;$('alkyneRows').innerHTML=y;}
+function tables(){let e='';for(let n=2;n<=10;n++){e+=`<tr><td>${fa(n)}</td><td>${ene[n]}</td><td class="ltr">C${sub(n)}H${sub(2*n)}</td><td class="ltr">${n===2?'CH₂=CH₂':n===3?'CH₃–CH=CH₂':'CH₃–(CH₂)'+sub(n-2)+'–CH=CH₂'}</td></tr>`;} $('alkeneRows').innerHTML=e;}
 
 $('shopGrid').onclick=e=>{
 const buy=e.target.closest('[data-buy]');
@@ -1223,16 +1217,10 @@ $('startRace')&&($('startRace').onclick=startRace);
 /* Guess-first game: name mode + visual atom-count mode. */
 (function setupGuessGame(){
   const bank = [
-    {formula:'CH₄',name:'متان',family:'آلکان',c:1,h:4,bond:1,options:['متان','اتان','پروپان','بوتان']},
-    {formula:'C₂H₆',name:'اتان',family:'آلکان',c:2,h:6,bond:1,options:['اتن','اتان','اتین','متان']},
-    {formula:'C₃H₈',name:'پروپان',family:'آلکان',c:3,h:8,bond:1,options:['پروپن','بوتان','پروپان','پروپین']},
-    {formula:'C₄H₁₀',name:'بوتان',family:'آلکان',c:4,h:10,bond:1,options:['بوتان','بوتن','پنتان','پروپان']},
-    {formula:'C₂H₄',name:'اتن',family:'آلکن',c:2,h:4,bond:2,options:['اتان','اتین','اتن','متان']},
-    {formula:'C₃H₆',name:'پروپن',family:'آلکن',c:3,h:6,bond:2,options:['پروپان','پروپن','پروپین','بوتن']},
-    {formula:'C₂H₂',name:'اتین',family:'آلکین',c:2,h:2,bond:3,options:['اتان','اتن','اتین','متان']},
-    {formula:'C₃H₄',name:'پروپین',family:'آلکین',c:3,h:4,bond:3,options:['پروپان','پروپن','پروپین','بوتین']},
-    {formula:'C₅H₁₂',name:'پنتان',family:'آلکان',c:5,h:12,bond:1,options:['پنتان','پنتن','هگزان','بوتان']},
-    {formula:'C₆H₁₄',name:'هگزان',family:'آلکان',c:6,h:14,bond:1,options:['هپتان','هگزان','پنتان','هگزن']}
+    {formula:'C₂H₄',name:'اتن',family:'آلکن',c:2,h:4,bond:2,options:['اتن','پروپن','بوتن','پنتن']},
+    {formula:'C₃H₆',name:'پروپن',family:'آلکن',c:3,h:6,bond:2,options:['اتن','پروپن','بوتن','پنتن']},
+    {formula:'C₄H₈',name:'بوتن',family:'آلکن',c:4,h:8,bond:2,options:['اتن','پروپن','بوتن','پنتن']},
+    {formula:'C₅H₁₀',name:'پنتن',family:'آلکن',c:5,h:10,bond:2,options:['اتن','پروپن','بوتن','پنتن']}
   ];
   let current=null, questionNo=0, streak=0, answered=false, mode='name';
   const el=id=>document.getElementById(id), formula=el('guessFormula'), options=el('guessOptions');
@@ -1543,7 +1531,7 @@ if ("serviceWorker" in navigator) {
   {q:'در اتم خنثی تعداد کدام ذرات برابر است؟',opts:['پروتون و الکترون','پروتون و نوترون','نوترون و الکترون','همه ذرات'],ans:0},
   {q:'کدام مورد تغییر شیمیایی است؟',opts:['ذوب یخ','خرد شدن قند','زنگ زدن آهن','تبخیر آب'],ans:2},
   {q:'کدام ماده معمولاً رسانای خوب برق است؟',opts:['پلاستیک','مس','لاستیک','چوب خشک'],ans:1},
-  {q:'فرمول عمومی آلکان‌ها چیست؟',opts:['CₙH₂ₙ₊₂','CₙH₂ₙ','CₙH₂ₙ₋₂','CₙHₙ'],ans:0},
+  
   {q:'کدام ذره بار منفی دارد؟',opts:['پروتون','نوترون','الکترون','هسته'],ans:2},
   {q:'در H₂O چند اتم هیدروژن وجود دارد؟',opts:['۱','۲','۳','۴'],ans:1},
   {q:'pH کمتر از ۷ معمولاً نشان‌دهنده چیست؟',opts:['محلول اسیدی','محلول بازی','محلول خنثی','فلز'],ans:0},
