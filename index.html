@@ -253,11 +253,6 @@ body{background:radial-gradient(ellipse at 15% 0%,#dbeafe 0%,#f8fbff 48%,#eaf2ff
 .confetti-piece{box-shadow:0 2px 5px #1e3a8a22}
 
 
-/* Keep the first-page answer choices visible on small screens and during initialization. */
-#guessOptions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;min-height:48px;visibility:visible;opacity:1}
-#guessOptions .guess-option{display:block;min-width:0;width:100%;visibility:visible;opacity:1;position:relative;z-index:2;white-space:normal;line-height:1.7}
-@media(max-width:480px){#guessOptions{grid-template-columns:1fr}}
-
 /* Bright ice-blue guess-game edition */
 :root{--cyan:#2563eb;--blue:#60a5fa;--gold:#d97706;--bg:#edf5ff;--panel:#fff;--text:#172554;--muted:#64748b}
 body{background:radial-gradient(ellipse at 12% 0%,#dbeafe 0%,#f8fbff 52%,#eaf3ff 100%);color:#172554}
@@ -431,15 +426,6 @@ body{background:radial-gradient(ellipse at 12% 0%,#dbeafe 0%,#f8fbff 52%,#eaf3ff
 @keyframes labPulse{50%{transform:scale(1.18) rotate(-5deg);filter:drop-shadow(0 0 20px #54e4df)}}
 @media(max-width:600px){#fcCard{min-height:160px!important}.story-stage{min-width:0}}
 
-
-/* MOLECULA showcase theme: vivid science-lab atmosphere */
-body{background:radial-gradient(ellipse at 12% 0%,rgba(34,211,238,.18),transparent 38%),radial-gradient(ellipse at 92% 8%,rgba(139,92,246,.16),transparent 34%),linear-gradient(145deg,#f7fbff 0%,#eef7ff 48%,#f8f5ff 100%)!important}
-header,.hero,.top-hero{background:linear-gradient(120deg,#062b4d 0%,#075985 48%,#5b21b6 100%)!important;color:#fff!important;box-shadow:0 18px 45px rgba(15,55,100,.22)}
-.panel{border:1px solid rgba(59,130,246,.15);box-shadow:0 12px 32px rgba(30,64,120,.09);transition:transform .22s ease,box-shadow .22s ease}
-.panel:hover{transform:translateY(-2px);box-shadow:0 18px 38px rgba(30,64,120,.14)}
-.tab.active,.primary{background:linear-gradient(110deg,#0891b2,#2563eb 55%,#7c3aed)!important;color:#fff!important;box-shadow:0 7px 18px rgba(37,99,235,.22)}
-.advanced-stat{background:linear-gradient(145deg,#fff,#edf7ff);border:1px solid #dbeafe}
-@media(prefers-reduced-motion:no-preference){.primary,.tab.active{animation:sciencePulse 3.8s ease-in-out infinite}@keyframes sciencePulse{0%,100%{filter:saturate(1)}50%{filter:saturate(1.25) brightness(1.04)}}}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -579,7 +565,7 @@ header,.hero,.top-hero{background:linear-gradient(120deg,#062b4d 0%,#075985 48%,
   <h2>🧬 آزمایشگاه نمایش سه‌بعدی مولکول</h2>
   <p class="hint">مولکول را انتخاب کن و با کشیدن انگشت یا ماوس بچرخان. مدل‌ها آموزشی و ساده‌شده‌اند و اندازه و زاویه‌ها دقیقاً مقیاس واقعی نیستند.</p>
   <div class="field"><label for="molecule3dSelect">انتخاب مولکول</label><select id="molecule3dSelect">
-   <option value="water">آب · H₂O</option><option value="co2">دی‌اکسید کربن · CO₂</option><option value="methane">متان · CH₄</option><option value="ammonia">آمونیاک · NH₃</option><option value="oxygen">اکسیژن · O₂</option>
+   <option value="water">آب · H₂O</option><option value="co2">دی‌اکسید کربن · CO₂</option><option value="methane">متان · CH₄</option><option value="ammonia">آمونیاک · NH₃</option><option value="oxygen">اکسیژن · O₂</option><option value="ethene">اتن · C₂H₄</option>
    <option value="hydrogen">هیدروژن · H₂</option><option value="nitrogen">نیتروژن · N₂</option><option value="ozone">اوزون · O₃</option><option value="peroxide">آب‌اکسیژنه · H₂O₂</option><option value="hcl">هیدروژن کلرید · HCl</option><option value="h2s">هیدروژن سولفید · H₂S</option><option value="so2">دی‌اکسید گوگرد · SO₂</option><option value="methanol">متانول · CH₄O</option><option value="ethanol">اتانول · C₂H₆O</option><option value="benzene">بنزن · C₆H₆</option><option value="acetic">اسید استیک · C₂H₄O₂</option>
   </select></div>
   <div class="molecule3d-stage" id="molecule3dStage" aria-label="مدل سه‌بعدی تعاملی؛ برای چرخاندن بکش">
@@ -737,7 +723,7 @@ header,.hero,.top-hero{background:linear-gradient(120deg,#062b4d 0%,#075985 48%,
   <p class="guess-instruction" id="guessInstruction">فرمول را ببین و نام درست مولکول را حدس بزن!</p>
   <div class="guess-formula" id="guessFormula">CH₄</div>
   <div class="guess-structure-wrap" id="guessStructureWrap" hidden><div class="structure-caption">ساختار مولکول را ببین و تعداد اتم‌ها را حدس بزن</div><svg id="guessStructure" viewBox="0 0 700 300" role="img" aria-label="ساختار مولکول"></svg></div>
-  <div class="guess-options" id="guessOptions" aria-live="polite"><button type="button" class="guess-option">متان</button><button type="button" class="guess-option">اتان</button><button type="button" class="guess-option">پروپان</button><button type="button" class="guess-option">بوتان</button></div>
+  <div class="guess-options" id="guessOptions"></div>
   <div class="guess-feedback" id="guessFeedback" aria-live="polite"></div>
   <button class="primary guess-next" id="guessNext" type="button" hidden>سؤال بعدی ←</button>
   <div class="guess-reward">⭐ پاسخ درست: ۲۰ امتیاز <span>🎁 هر ۳ پاسخ درست پیاپی: ۱۵ امتیاز اضافه؛ ۵ و ۱۰ پاسخ پیاپی جایزه ویژه دارند!</span></div>
@@ -749,11 +735,11 @@ header,.hero,.top-hero{background:linear-gradient(120deg,#062b4d 0%,#075985 48%,
 <div class="field"><label>تعداد هیدروژن (H)</label><input id="hydrogen" type="number" min="0" max="26" value="8"></div>
 </div>
 <div class="field" style="margin-top:12px"><label>نوع پیوند</label>
-<select id="family"><option value="auto">تشخیص خودکار</option></select>
+<select id="family"><option value="auto">تشخیص خودکار</option><option value="alkane">آلکان · یگانه</option><option value="alkene">آلکن · دوگانه</option><option value="alkyne">آلکین · سه‌گانه</option></select>
 </div>
 <button class="primary" id="build">ساخت مولکول ✨</button>
 <p class="hint">محدوده: ۱ تا ۱۲ کربن · مدل‌ها زنجیری و ساده‌شده هستند.</p>
-<div class="note"><b>راهنما:</b><br>در این بخش، تعداد اتم‌ها را وارد کن و مدل ساده‌شده را ببین.</div>
+<div class="note"><b>فرمول‌های عمومی:</b><br>آلکان: CₙH₂ₙ₊₂ &nbsp;·&nbsp; آلکن: CₙH₂ₙ &nbsp;·&nbsp; آلکین: CₙH₂ₙ₋₂</div>
 <div class="build-progress"><span id="buildBar"></span></div>
 <p class="hint fun" style="margin-top:6px" id="buildHint">بعد از ۲ ساخت جدید موفق، آزمون فعال می‌شود.</p>
 <div class="live-hint" id="liveHint">هر مولکول جدید = امتیاز + سرگرمی بیشتر ✨</div>
@@ -768,7 +754,7 @@ header,.hero,.top-hero{background:linear-gradient(120deg,#062b4d 0%,#075985 48%,
 </div>
 </div>
 <div class="panel" id="moleculeResultPanel">
-<div class="head"><h2>🧬 مدل گلوله‌و‌میله‌ای</h2><b class="eyebrow" id="kind">مدل مولکولی</b></div>
+<div class="head"><h2>🧬 مدل گلوله‌و‌میله‌ای</h2><b class="eyebrow" id="kind">آلکان</b></div>
 <div class="formula" id="formula">C₃H₈</div>
 <svg id="molecule" class="molecule" viewBox="0 0 700 300"></svg>
 <div class="info">
@@ -776,7 +762,7 @@ header,.hero,.top-hero{background:linear-gradient(120deg,#062b4d 0%,#075985 48%,
 <div><small>کربن</small><b id="cCount">۳</b></div>
 <div><small>هیدروژن</small><b id="hCount">۸</b></div>
 </div>
-<div class="note" id="explain">مدل آموزشی یک مولکول با پیوندهای بین اتمی.</div>
+<div class="note" id="explain">پروپان از خانواده آلکان‌هاست و پیوندهای کربن آن یگانه است.</div>
 <div class="quiz-panel" id="miniQuiz">
 <div class="quiz-header"><span class="quiz-title">🎯 سوال سریع</span><span style="color:var(--muted);font-size:12px" id="qNum">سوال ۱</span></div>
 <div class="quiz-q" id="qText"></div>
@@ -871,7 +857,9 @@ const soundToggle=document.getElementById('soundToggle');
 if(soundToggle)soundToggle.onclick=()=>{soundEnabled=!soundEnabled;soundToggle.textContent=soundEnabled?'🔊 صدا روشن':'🔇 صدا خاموش';soundToggle.classList.toggle('off',!soundEnabled);if(soundEnabled)playReward();};
 document.addEventListener('click',e=>{if(e.target.closest('button')&& !e.target.closest('#soundToggle'))playClick();});
 
-
+const alk=['','متان','اتان','پروپان','بوتان','پنتان','هگزان','هپتان','اوکتان','نونان','دکان','آندکان','دودکان'];
+const ene=['','','اتن (اتیلن)','پروپن (پروپیلن)','بوتن','پنتن','هگزن','هپتن','اوکتن','نونن','دکن','آندکن','دودکن'];
+const yne=['','','اتین (استیلن)','پروپین','بوتین','پنتین','هگزین','هپتین','اوکتین','نونین','دکین','آندکین','دودکین'];
 let playerName='',score=0,builds=0,quizUnlocked=false,currentQ=null,qIndex=0,builtSet=new Set(),lastKey='';
 let level=1, ownedThemes=['default'], activeTheme='default';
 let missionDay='',missionProgress={build:0,quiz:0,challenge:0},missionClaimed=[];
@@ -1063,7 +1051,7 @@ function atom(x,y,a,r){const isLight=a==='H'||a==='He'||a==='Ne'||a==='Ar';const
 function bond(p,q,o=1){let dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy)||1,px=-dy/l*5,py=dx/l*5,s='';for(let k=0;k<o;k++){let z=(k-(o-1)/2)*8;s+=`<line class="bond" x1="${p[0]+px*z/5}" y1="${p[1]+py*z/5}" x2="${q[0]+px*z/5}" y2="${q[1]+py*z/5}"/>`;}return s;}
 function setSvg(el,s){el.innerHTML='<defs><radialGradient id="molbg"><stop stop-color="#1c3c5c"/><stop offset="1" stop-color="#0b1a2d"/></radialGradient></defs><rect width="700" height="300" rx="16" fill="url(#molbg)"/>'+s;el.classList.remove('glow');void el.offsetWidth;el.classList.add('glow');}
 function chain(c,o){let pts=[],step=Math.min(115,570/Math.max(1,c-1)),start=(700-(c-1)*step)/2;for(let i=0;i<c;i++)pts.push([start+i*step,150+(i%2?24:-24)]);let val=pts.map(()=>4),s='';for(let i=0;i<c-1;i++){let z=o===1?1:(i===0?o:1);val[i]-=z;val[i+1]-=z;s+=bond(pts[i],pts[i+1],z);}pts.forEach((p,i)=>{for(let j=0;j<val[i];j++){let a=-Math.PI/2+2*Math.PI*j/val[i]+(i%2?.2:0);let q=[p[0]+Math.cos(a)*54,p[1]+Math.sin(a)*54];s+=bond(p,q)+atom(q[0],q[1],'H',16);}});pts.forEach(p=>s+=atom(p[0],p[1],'C',23));return s;}
-function build(){const btn=$('build');btn.classList.remove('ripple');void btn.offsetWidth;btn.classList.add('ripple');let c=+$('carbon').value,h=+$('hydrogen').value,k='auto';if(!Number.isInteger(c)||!Number.isInteger(h)||c<1||c>12||h<0||h>26){alert('تعداد اتم‌ها را بین محدوده مجاز وارد کن.');return;}let o=0,kind='',nm='';if(c===1&&h===4){o=1;kind='متان';nm='متان';}else if(c===2&&h===6){o=1;kind='اتان';nm='اتان';}else if(c===3&&h===8){o=1;kind='پروپان';nm='پروپان';}$('formula').textContent=fml(c,h);$('cCount').textContent=fa(c);$('hCount').textContent=fa(h);$('kind').textContent=kind||'فرمول نامنطبق';$('name').textContent=nm||'قابل تشخیص نیست';if(!o){$('explain').textContent='این ترکیب در مدل‌های ساده فعلی قابل نمایش نیست. تعداد اتم‌ها را بررسی کن.';setSvg($('molecule'),'<text x="350" y="160" fill="#ffd166" font-size="24" text-anchor="middle">فرمول را بررسی کن</text>');return;}$('explain').textContent=kind+'؛ مدل ساده‌شده از اتم‌های کربن و هیدروژن نمایش داده شده است.';setSvg($('molecule'),chain(c,o));
+function build(){const btn=$('build');btn.classList.remove('ripple');void btn.offsetWidth;btn.classList.add('ripple');let c=+$('carbon').value,h=+$('hydrogen').value,k=$('family').value;if(!Number.isInteger(c)||!Number.isInteger(h)||c<1||c>12||h<0||h>26){alert('تعداد اتم‌ها را بین محدوده مجاز وارد کن.');return;}let o=0,kind='',nm='';if((k==='auto'||k==='alkane')&&h===2*c+2){o=1;kind='آلکان';nm=alk[c];}else if(c>=2&&(k==='auto'||k==='alkene')&&h===2*c){o=2;kind='آلکن';nm=ene[c];}else if(c>=2&&(k==='auto'||k==='alkyne')&&h===2*c-2){o=3;kind='آلکین';nm=yne[c];}$('formula').textContent=fml(c,h);$('cCount').textContent=fa(c);$('hCount').textContent=fa(h);$('kind').textContent=kind||'فرمول نامنطبق';$('name').textContent=nm||'قابل تشخیص نیست';if(!o){$('explain').textContent='این فرمول با فرمول عمومی آلکان، آلکن یا آلکین زنجیری ساده مطابق نیست.';setSvg($('molecule'),'<text x="350" y="160" fill="#ffd166" font-size="24" text-anchor="middle">فرمول را بررسی کن</text>');return;}$('explain').textContent=kind+'؛ '+(o===1?'تمام پیوندهای کربن-کربن یگانه‌اند.':o===2?'یک پیوند دوگانه در ابتدای زنجیر قرار دارد.':'یک پیوند سه‌گانه در ابتدای زنجیر قرار دارد.')+' هر کربن در مجموع چهار پیوند تشکیل می‌دهد.';setSvg($('molecule'),chain(c,o));
 $('formula').classList.remove('success-flash');void $('formula').offsetWidth;$('formula').classList.add('success-flash');
 const rightPanel=$('molecule').closest('.panel');if(rightPanel){rightPanel.classList.remove('success-glow');void rightPanel.offsetWidth;rightPanel.classList.add('success-glow');burst(rightPanel);}
 const lh=$('liveHint');if(lh){lh.classList.add('show');lh.textContent='مدل ساخته شد! اگر مولکول جدید باشه امتیاز می‌گیری 🌟';}
@@ -1111,21 +1099,14 @@ function showQuestionDeckEnd(target){
  const opts=$(mini?'qOpts':'mainQOpts');
  const feed=$(mini?'qFeed':'mainQFeed');
  if(text)text.textContent='آفرین! همه سؤال‌های این دور را پاسخ دادی. 🎉';
- if(opts){
-  opts.innerHTML='';
-  const restart=document.createElement('button');
-  restart.type='button';restart.className='q-opt';
-  restart.textContent='🔄 شروع دور تازه';
-  restart.onclick=()=>{resetQuestionDeck();qIndex=0;currentQ=pickQuestion();if(currentQ)renderQuestion(target,currentQ);};
-  opts.appendChild(restart);
- }
- if(feed){feed.textContent='این دور تمام شد؛ سؤال‌ها تکرار نمی‌شوند. اگر آماده‌ای، دور تازه را شروع کن.';feed.style.display='block';}
+ if(opts)opts.innerHTML='';
+ if(feed){feed.textContent='این دور تمام شد؛ برای دور تازه دوباره شروع کن.';feed.style.display='block';}
  if(next)next.classList.remove('show');
 }
 function renderQuestion(target,qObj){const {q,opts,ans}=qObj;const area=target==='mini'?{text:$('qText'),opts:$('qOpts'),feed:$('qFeed'),next:$('nextQ'),num:$('qNum')}:{text:$('mainQText'),opts:$('mainQOpts'),feed:$('mainQFeed'),next:$('mainNextQ'),num:$('mainQNum')};area.text.textContent=q;area.feed.className='feedback';area.feed.style.display='none';area.next.classList.remove('show');area.num.textContent='سوال '+fa(++qIndex);const order=shuffle([0,1,2,3]);area.opts.innerHTML='';order.forEach(i=>{const btn=document.createElement('button');btn.className='q-opt';btn.textContent=opts[i];btn.onclick=()=>{[...area.opts.children].forEach(b=>b.disabled=true);if(i===ans){btn.classList.add('correct');playReward();area.feed.textContent=`آفرین ${playerName}! درست بود 🎉`;area.feed.className='feedback ok';quizCorrect++;addScore(10);progressMission('quiz');toast('+۱۰ امتیاز');confetti();checkBadges();}else{playWrong();btn.classList.add('wrong');const correctBtn=[...area.opts.children][order.indexOf(ans)];if(correctBtn)correctBtn.classList.add('correct');area.feed.textContent='اشتباه بود. پاسخ درست مشخص شده.';area.feed.className='feedback bad';toast('این بار نشد، ادامه بده!',true);}area.next.classList.add('show');};area.opts.appendChild(btn);});}
 function showMiniQuiz(){
  $('miniQuiz').classList.add('show');
- if(!questionDeck.length)resetQuestionDeck();
+ if(!questionDeck.length||questionDeckIndex>=questionDeck.length)resetQuestionDeck();
  currentQ=pickQuestion();
  if(currentQ)renderQuestion('mini',currentQ);else showQuestionDeckEnd('mini');
  $('miniQuiz').scrollIntoView({behavior:'smooth',block:'nearest'});
